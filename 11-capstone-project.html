@@ -1,0 +1,715 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc 3.14" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>11 - Capstone Project</title>
+  <style>
+    /* Default styles provided by pandoc.
+    ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+    */
+    html {
+      color: #1a1a1a;
+      color: light-dark(#1a1a1a, #fdfdfd);
+      background-color: #fdfdfd;
+      background-color: light-dark(#fdfdfd, #1a1a1a);
+      color-scheme: light dark;
+    }
+    body {
+      margin: 0 auto;
+      max-width: 36em;
+      padding-left: 50px;
+      padding-right: 50px;
+      padding-top: 50px;
+      padding-bottom: 50px;
+      hyphens: auto;
+      overflow-wrap: break-word;
+      text-rendering: optimizeLegibility;
+      font-kerning: normal;
+    }
+    @media (max-width: 600px) {
+      body {
+        font-size: 0.9em;
+        padding: 12px;
+      }
+      h1 {
+        font-size: 1.8em;
+      }
+    }
+    p {
+      margin: 1em 0;
+    }
+    a, a:visited {
+      color: inherit;
+    }
+    img {
+      max-width: 100%;
+    }
+    svg {
+      height: auto;
+      max-width: 100%;
+    }
+    h1, h2, h3, h4, h5, h6 {
+      margin-top: 1.4em;
+    }
+    h5, h6 {
+      font-size: 1em;
+      font-style: italic;
+    }
+    h6 {
+      font-weight: normal;
+    }
+    ol, ul {
+      padding-left: 1.7em;
+      margin-top: 1em;
+    }
+    li > ol, li > ul {
+      margin-top: 0;
+    }
+    blockquote {
+      margin: 1em 0 1em 1.7em;
+      padding-left: 1em;
+      border-left: 2px solid;
+      border-color: #e6e6e6;
+      border-color: light-dark(#e6e6e6, #4c4c4c);
+      color: #606060;
+      color: light-dark(#606060, #b6b6b6);
+    }
+    code {
+      white-space: pre-wrap;
+      font-family: Menlo, Monaco, Consolas, 'Lucida Console', monospace;
+      font-size: 85%;
+      margin: 0;
+      hyphens: manual;
+    }
+    pre {
+      margin: 1em 0;
+      overflow: auto;
+    }
+    pre code {
+      padding: 0;
+      overflow: visible;
+      overflow-wrap: normal;
+    }
+    .sourceCode {
+     background-color: transparent;
+     overflow: visible;
+    }
+    hr {
+      border: none;
+      border-top: 1px solid currentColor;
+      height: 1px;
+      margin: 1em 0;
+    }
+    table {
+      margin: 1em 0;
+      border-collapse: collapse;
+      width: 100%;
+      overflow-x: auto;
+      display: block;
+      font-variant-numeric: lining-nums tabular-nums;
+    }
+    table caption {
+      margin-bottom: 0.75em;
+    }
+    tbody {
+      margin-top: 0.5em;
+      border-top: 1px solid currentColor;
+      border-bottom: 1px solid currentColor;
+    }
+    th {
+      border-top: 1px solid currentColor;
+      padding: 0.25em 0.5em 0.25em 0.5em;
+    }
+    td {
+      padding: 0.125em 0.5em 0.25em 0.5em;
+    }
+    header {
+      margin-bottom: 4em;
+      text-align: center;
+    }
+    #TOC li {
+      list-style: none;
+    }
+    #TOC ul {
+      padding-left: 1.3em;
+    }
+    #TOC > ul {
+      padding-left: 0;
+    }
+    #TOC a:not(:hover) {
+      text-decoration: none;
+    }
+    span.smallcaps{font-variant: small-caps;}
+    em, em em em, em em em em em {
+      font-style: italic;
+    }
+    em em, em em em em {
+      font-style: normal;
+    }
+    div.columns{display: flex; gap: 1.5em;}
+    div.column{flex: auto;}
+    @media screen {
+    div.columns{gap: min(4vw, 1.5em);}
+    div.column{overflow-x: auto;}
+    }
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    /* The extra [class] is a hack that increases specificity enough to
+       override a similar rule in reveal.js */
+    ul.task-list[class]{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      font-size: inherit;
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1.6em;
+      vertical-align: middle;
+    }
+    /* CSS for syntax highlighting */
+    html { -webkit-text-size-adjust: 100%; }
+    pre > code.sourceCode { white-space: pre; position: relative; }
+    pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+    pre > code.sourceCode > span:empty { height: 1.2em; }
+    .sourceCode { overflow: visible; }
+    code.sourceCode > span { color: inherit; text-decoration: inherit; }
+    div.sourceCode { margin: 1em 0; }
+    pre.sourceCode { margin: 0; }
+    @media screen {
+    div.sourceCode { overflow: auto; }
+    }
+    @media print {
+    pre > code.sourceCode { white-space: pre-wrap; }
+    pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+    }
+    pre.numberSource code
+      { counter-reset: source-line 0; }
+    pre.numberSource code > span
+      { position: relative; left: -4em; counter-increment: source-line; }
+    pre.numberSource code > span > a:first-child::before
+      { content: counter(source-line);
+        position: relative; left: -1em; text-align: right; vertical-align: baseline;
+        border: none; display: inline-block;
+        -webkit-touch-callout: none; -webkit-user-select: none;
+        -khtml-user-select: none; -moz-user-select: none;
+        -ms-user-select: none; user-select: none;
+        padding: 0 4px; width: 4em;
+        color: #aaaaaa;
+      }
+    pre.numberSource { margin-left: 3em; border-left: 1px solid #aaaaaa;  padding-left: 4px; }
+    div.sourceCode
+      {   }
+    @media screen {
+    pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+    }
+    code span.al { color: #ff0000; font-weight: bold; } /* Alert */
+    code span.an { color: #60a0b0; font-weight: bold; font-style: italic; } /* Annotation */
+    code span.at { color: #7d9029; } /* Attribute */
+    code span.bn { color: #40a070; } /* BaseN */
+    code span.bu { color: #008000; } /* BuiltIn */
+    code span.cf { color: #007020; font-weight: bold; } /* ControlFlow */
+    code span.ch { color: #4070a0; } /* Char */
+    code span.cn { color: #880000; } /* Constant */
+    code span.co { color: #60a0b0; font-style: italic; } /* Comment */
+    code span.cv { color: #60a0b0; font-weight: bold; font-style: italic; } /* CommentVar */
+    code span.do { color: #ba2121; font-style: italic; } /* Documentation */
+    code span.dt { color: #902000; } /* DataType */
+    code span.dv { color: #40a070; } /* DecVal */
+    code span.er { color: #ff0000; font-weight: bold; } /* Error */
+    code span.ex { } /* Extension */
+    code span.fl { color: #40a070; } /* Float */
+    code span.fu { color: #06287e; } /* Function */
+    code span.im { color: #008000; font-weight: bold; } /* Import */
+    code span.in { color: #60a0b0; font-weight: bold; font-style: italic; } /* Information */
+    code span.kw { color: #007020; font-weight: bold; } /* Keyword */
+    code span.op { color: #666666; } /* Operator */
+    code span.ot { color: #007020; } /* Other */
+    code span.pp { color: #bc7a00; } /* Preprocessor */
+    code span.sc { color: #4070a0; } /* SpecialChar */
+    code span.ss { color: #bb6688; } /* SpecialString */
+    code span.st { color: #4070a0; } /* String */
+    code span.va { color: #19177c; } /* Variable */
+    code span.vs { color: #4070a0; } /* VerbatimString */
+    code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } /* Warning */
+    @media print {
+      html {
+        color-scheme: light only;
+      }
+      html, body, pre, code {
+        background-color: transparent;
+      }
+      body, a, a:visited, blockquote {
+        color: black;
+      }
+      pre, code {
+        padding: 0;
+      }
+      p, h2, h3 {
+        orphans: 3;
+        widows: 3;
+      }
+      h2, h3, h4 {
+        page-break-after: avoid;
+      }
+    }  </style>
+  <style>
+  :root{--fg:#1f2328;--muted:#59636e;--bg:#fff;--code:#f6f8fa;--border:#d1d9e0;--accent:#714b67}
+  @media (prefers-color-scheme:dark){:root{--fg:#e6edf3;--muted:#9198a1;--bg:#0d1117;--code:#161b22;--border:#30363d;--accent:#c39bd3}}
+  html{background:var(--bg);color:var(--fg)}
+  body{font:16px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif;max-width:980px;margin:0 auto;padding:2rem 1.5rem 4rem;background:var(--bg);color:var(--fg)}
+  header#title-block-header{display:none}
+  h1{color:var(--accent);border-bottom:2px solid var(--accent);padding-bottom:.3em}
+  h2{border-bottom:1px solid var(--border);padding-bottom:.25em;margin-top:2.2em}
+  h3{margin-top:1.6em}
+  a{color:var(--accent)}
+  code{font:0.88em ui-monospace,SFMono-Regular,Menlo,monospace;background:var(--code);padding:.15em .35em;border-radius:4px}
+  pre{background:var(--code);border:1px solid var(--border);border-radius:6px;padding:1em;overflow:auto;line-height:1.45}
+  pre code{background:none;padding:0}
+  table{border-collapse:collapse;width:100%;margin:1em 0;display:block;overflow-x:auto}
+  th,td{border:1px solid var(--border);padding:.45em .75em;text-align:left;vertical-align:top}
+  th{background:var(--code)}
+  blockquote{margin:1em 0;padding:.5em 1em;border-left:4px solid var(--accent);color:var(--muted);background:var(--code);border-radius:0 6px 6px 0}
+  blockquote p{margin:.4em 0}
+  nav#TOC{background:var(--code);border:1px solid var(--border);border-radius:6px;padding:.75em 1.25em;margin:1.5em 0}
+  nav#TOC>ul{margin:0;padding-left:1.1em}
+  nav#TOC ul ul{padding-left:1.2em}
+  nav#TOC::before{content:"Contents";font-weight:600;display:block;margin-bottom:.3em}
+  ul.task-list{list-style:none;padding-left:1em}
+  .docnav{font-size:.9em;margin-bottom:1.5em;color:var(--muted)}
+  .docnav a{margin-right:1em}
+  code span.co{color:var(--muted)}
+  </style>
+</head>
+<body>
+<div class="docnav"><a href="README.html"><b>Learning path</b></a><a href="01-erp-and-odoo-basics.html" title="ERP and Odoo Basics">01</a><a href="02-sales-crm.html" title="Sales and CRM">02</a><a href="03-purchase.html" title="Purchase">03</a><a href="04-inventory.html" title="Inventory">04</a><a href="05-accounting.html" title="Accounting and Invoicing">05</a><a href="06-manufacturing.html" title="Manufacturing">06</a><a href="07-other-apps.html" title="Other Apps">07</a><a href="08-configuration-toolkit.html" title="Configuration Toolkit">08</a><a href="09-implementation-methodology.html" title="Implementation Methodology">09</a><a href="10-technical-primer.html" title="Technical Primer for Consultants">10</a><a href="11-capstone-project.html" title="Capstone Project">11</a><a href="reference/ARCHITECTURE.html">Reference</a></div>
+<header id="title-block-header">
+<h1 class="title">11 - Capstone Project</h1>
+</header>
+<nav id="TOC" role="doc-toc">
+<ul>
+<li><a href="#11---capstone-project-implement-odoo-for-maple-seating-co"
+id="toc-11---capstone-project-implement-odoo-for-maple-seating-co">11 -
+Capstone Project: Implement Odoo for Maple Seating Co.</a>
+<ul>
+<li><a href="#what-you-will-do" id="toc-what-you-will-do">What you will
+do</a></li>
+<li><a href="#1-the-client-brief" id="toc-1-the-client-brief">1. The
+client brief</a></li>
+<li><a href="#2-stage-1---discovery" id="toc-2-stage-1---discovery">2.
+Stage 1 - Discovery</a></li>
+<li><a href="#3-stage-2---design" id="toc-3-stage-2---design">3. Stage 2
+- Design</a></li>
+<li><a href="#4-stage-3---build" id="toc-4-stage-3---build">4. Stage 3 -
+Build</a></li>
+<li><a href="#5-stage-4---data-migration"
+id="toc-5-stage-4---data-migration">5. Stage 4 - Data migration</a></li>
+<li><a href="#6-stage-5---test-and-train"
+id="toc-6-stage-5---test-and-train">6. Stage 5 - Test and train</a></li>
+<li><a href="#7-stage-6---go-live-and-review"
+id="toc-7-stage-6---go-live-and-review">7. Stage 6 - Go-live and
+review</a></li>
+<li><a href="#8-self-assessment-rubric"
+id="toc-8-self-assessment-rubric">8. Self-assessment rubric</a></li>
+<li><a href="#9-after-the-capstone-becoming-a-consultant"
+id="toc-9-after-the-capstone-becoming-a-consultant">9. After the
+capstone: becoming a consultant</a></li>
+</ul></li>
+</ul>
+</nav>
+<h1 id="11---capstone-project-implement-odoo-for-maple-seating-co">11 -
+Capstone Project: Implement Odoo for Maple Seating Co.</h1>
+<blockquote>
+<p>Consultant Path, chapter 11 of 11. Previous: <a
+href="10-technical-primer.html">10 - Technical Primer for
+Consultants</a>. Back to the <a href="README.html">learning
+path</a>.</p>
+</blockquote>
+<h2 id="what-you-will-do">What you will do</h2>
+<p>You run a complete (simulated) Odoo implementation for Maple Seating
+Co., from discovery to go-live, on a <strong>fresh database without demo
+data</strong>. It is the closest thing to a real first project, and the
+best proof that you can work as a junior Odoo consultant.</p>
+<p>Plan <strong>3 to 6 weeks</strong> part-time. Work through the stages
+in order; each one ends with deliverables you can show (to a mentor, a
+future employer, or yourself).</p>
+<pre><code> Stage 1     Stage 2      Stage 3        Stage 4       Stage 5      Stage 6
+ Discovery → Design    →  Build       →  Data       →  Test &amp;    →  Go-live &amp;
+ brief       fit-gap      configure      migration     train        review</code></pre>
+<h2 id="1-the-client-brief">1. The client brief</h2>
+<blockquote>
+<p><strong>Maple Seating Co.</strong> designs, assembles and sells
+office chairs. 18 employees. One company in your own country, using your
+country's currency and taxes, plus a small retail showroom.</p>
+<p><strong>Products</strong></p>
+<ul>
+<li><em>Ergo Chair</em> - colors Black and Grey. Sold at 349 (Black) and
+369 (Grey). Tracked by serial number (5-year warranty). Assembled
+in-house.</li>
+<li><em>Task Stool</em> - one model, 129. Assembled in-house, no serial
+number.</li>
+<li><em>Assembly service</em> - 60 per hour, sold for on-site
+installation at business customers; installers record their hours.</li>
+<li>Components bought from vendors: seat (black, grey), backrest (black,
+grey), wheel (sold by vendors in boxes of 50, used one by one), frame,
+gas lift, stool seat, stool base.</li>
+</ul>
+<p><strong>Selling</strong></p>
+<ul>
+<li>B2B: about 30 quotations a week, sent by email, signed online.
+Resellers get 10% off. Customers with orders above 10,000 pay a 30% down
+payment. Standard payment term: 30 days.</li>
+<li>Showroom: walk-in customers pay by card or cash.</li>
+<li>Website: catalog with online payment; shows whether a chair is in
+stock.</li>
+</ul>
+<p><strong>Buying</strong></p>
+<ul>
+<li>Two vendors for wheels: <em>RollFast</em> (cheaper, 10-day lead
+time) and <em>QuickWheel</em> (more expensive, 3 days). Prefer
+RollFast.</li>
+<li>Purchases above 5,000 must be approved by the managing
+director.</li>
+<li>Wheels are reordered automatically below 200 units, up to
+1,000.</li>
+</ul>
+<p><strong>Warehouse and workshop</strong></p>
+<ul>
+<li>One warehouse. Deliveries go through a packing area before
+shipping.</li>
+<li>Chairs are assembled when stock runs low or for big orders (make to
+order for orders of 20+ is fine as a manual decision).</li>
+<li>Assembly of an Ergo Chair takes 25 minutes on the "Assembly
+Bench".</li>
+</ul>
+<p><strong>Accounting</strong></p>
+<ul>
+<li>Invoices sent by email; the accountant wants stock valued in the
+accounts (perpetual valuation) at average cost. (In Odoo 20.0 terms:
+"Perpetual (at invoicing)" with the Average Cost method - see <a
+href="04-inventory.html">chapter 04</a> and <a
+href="05-accounting.html">chapter 05</a>.)</li>
+<li>Installers' travel expenses are reimbursed and, when made for a
+customer project, re-invoiced to the customer.</li>
+</ul>
+<p><strong>People and access</strong></p>
+<ul>
+<li>Sales team (3 people) must not see purchase prices or
+accounting.</li>
+<li>Warehouse staff (4) only use Inventory and Manufacturing.</li>
+<li>The accountant sees everything in accounting but cannot confirm
+sales orders.</li>
+</ul>
+<p><strong>Reporting</strong></p>
+<ul>
+<li>Monday: sales per salesperson and per product last week.</li>
+<li>Month-end: stock valuation, open receivables.</li>
+</ul>
+</blockquote>
+<p>Some requirements are deliberately vague or conflicting, as in real
+life. Part of the exercise is to notice them and ask questions.</p>
+<h2 id="2-stage-1---discovery">2. Stage 1 - Discovery</h2>
+<p>Tasks:</p>
+<ol type="1">
+<li>Draw the <strong>as-is</strong> process maps for: B2B quote-to-cash,
+showroom sale, web sale, procure-to-pay for components, assembly,
+expense reimbursement.</li>
+<li>Write the <strong>requirements log</strong> (expect 30-50 lines),
+with MoSCoW priorities.</li>
+<li>List <strong>open questions</strong> for the client (at least 10).
+Examples: Does the 30% down payment apply automatically above 10,000 or
+per deal? Who can approve purchases when the managing director is away?
+Do showroom customers need invoices?</li>
+</ol>
+<p>Deliverables: process maps, requirements log, open questions
+list.</p>
+<p>Reference: <a href="09-implementation-methodology.html">chapter
+09</a>, sections 2 and 11.</p>
+<h2 id="3-stage-2---design">3. Stage 2 - Design</h2>
+<p>Tasks:</p>
+<ol type="1">
+<li><strong>Fit-gap</strong> every requirement (standard / configuration
+/ automation / process change / customization / out of scope) with the
+Odoo feature that meets it, using chapters 02 to 08.</li>
+<li>Write the <strong>solution design document</strong>: one section per
+process with the to-be flow in Odoo and the configuration
+decisions.</li>
+<li>Identify <strong>at least one real gap</strong> and write a full
+<strong>specification</strong> for it using the template in <a
+href="10-technical-primer.html">chapter 10</a>, section 6. (If you
+cannot find one, use: "showroom staff lend demo chairs to business
+customers for a one-week trial and must know where each demo chair
+is".)</li>
+<li>Make a simple <strong>project plan</strong> with phases, durations
+and owners.</li>
+</ol>
+<p>Deliverables: fit-gap table, solution design, one specification,
+plan.</p>
+<h2 id="4-stage-3---build">4. Stage 3 - Build</h2>
+<p>Create a clean database for the project (no demo data):</p>
+<div class="sourceCode" id="cb2"><pre class="sourceCode sh"><code class="sourceCode bash"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="ex">./odoo-bin</span> <span class="at">-d</span> maple <span class="at">--without-demo</span> <span class="dt">\</span></span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a>    <span class="at">-i</span> crm,sale_management,purchase,stock,mrp,account,point_of_sale,website_sale,hr_timesheet,sale_timesheet,hr_expense</span></code></pre></div>
+<p>Configure, keeping a <strong>configuration log</strong> (setting,
+value, reason, requirement ID):</p>
+<table>
+<thead>
+<tr>
+<th>Area</th>
+<th>What to set up</th>
+<th>Chapter</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Company</td>
+<td>Name, address, logo, currency, fiscal localization, document
+layout</td>
+<td>05, 08</td>
+</tr>
+<tr>
+<td>Users and access</td>
+<td>3 salespeople, 4 warehouse users, 1 accountant, 1 managing director,
+installers; access per the brief</td>
+<td>08</td>
+</tr>
+<tr>
+<td>Products</td>
+<td>Categories, units of measure (wheel stocked per unit; a "Box of 50"
+unit used on the vendor price lines), variants for Ergo Chair, serial
+tracking, prices</td>
+<td>02, 03, 04</td>
+</tr>
+<tr>
+<td>Sales</td>
+<td>Pricelist for resellers, payment terms, online signature, quotation
+template</td>
+<td>02</td>
+</tr>
+<tr>
+<td>Purchase</td>
+<td>Vendors, vendor prices and lead times, approval threshold</td>
+<td>03</td>
+</tr>
+<tr>
+<td>Inventory</td>
+<td>Delivery in 2 steps (pick + ship, or pack as you decide), reordering
+rule for wheels, valuation settings</td>
+<td>04</td>
+</tr>
+<tr>
+<td>Manufacturing</td>
+<td>Work center, bills of materials for each chair variant and the
+stool, operations with durations</td>
+<td>06</td>
+</tr>
+<tr>
+<td>Accounting</td>
+<td>"Show Full Accounting Features" for the accountant, taxes, journals,
+payment terms, product category valuation (Perpetual, Average Cost) and
+stock accounts, with the accountant's input</td>
+<td>04, 05</td>
+</tr>
+<tr>
+<td>Point of Sale</td>
+<td>Showroom shop, payment methods card and cash</td>
+<td>07</td>
+</tr>
+<tr>
+<td>Website</td>
+<td>Publish products, payment provider (test mode), stock display</td>
+<td>07</td>
+</tr>
+<tr>
+<td>Services</td>
+<td>Assembly service product invoiced on timesheets, project for
+installations</td>
+<td>07</td>
+</tr>
+<tr>
+<td>Expenses</td>
+<td>Expense categories, re-invoicing to customers</td>
+<td>07</td>
+</tr>
+<tr>
+<td>Automation</td>
+<td>e.g. activity for the sales manager when a big order is confirmed;
+Monday report as a favorite</td>
+<td>08</td>
+</tr>
+</tbody>
+</table>
+<p>If you wrote a specification for a customization, either build it
+yourself using the module pattern in <a
+href="10-technical-primer.html">chapter 10</a>, or describe how you
+would test it once a developer delivers it.</p>
+<p>Deliverables: configured database, configuration log.</p>
+<h2 id="5-stage-4---data-migration">5. Stage 4 - Data migration</h2>
+<p>Create the import files (CSV or Excel) and import them <strong>in
+order</strong>, with External IDs:</p>
+<table>
+<thead>
+<tr>
+<th>File</th>
+<th>Minimum content</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1. Contacts</td>
+<td>10 business customers (2 of them resellers), 4 vendors, contacts
+persons for 3 customers</td>
+</tr>
+<tr>
+<td>2. Products</td>
+<td>All products and components with prices, units, categories,
+tracking</td>
+</tr>
+<tr>
+<td>3. Vendor prices</td>
+<td>Wheels from both vendors with prices (per box of 50), minimum
+quantities, lead times</td>
+</tr>
+<tr>
+<td>4. Bills of materials</td>
+<td>Ergo Chair Black, Ergo Chair Grey, Task Stool</td>
+</tr>
+<tr>
+<td>5. Opening stock</td>
+<td>Components and finished chairs, with serial numbers for Ergo
+Chairs</td>
+</tr>
+<tr>
+<td>6. Open sales orders</td>
+<td>3 confirmed, not yet delivered orders</td>
+</tr>
+<tr>
+<td>7. Open invoices</td>
+<td>4 unpaid customer invoices, 2 unpaid vendor bills</td>
+</tr>
+</tbody>
+</table>
+<p>Then <strong>rehearse</strong>: duplicate the database before
+importing (<code>./odoo-bin db duplicate maple maple_rehearsal</code>),
+import everything into the copy, check totals, fix the files, and repeat
+until a full import runs cleanly. Time it.</p>
+<p>Deliverables: import files, import procedure with timings, validation
+checklist.</p>
+<p>Reference: <a href="08-configuration-toolkit.html">chapter 08</a>
+(import) and <a href="09-implementation-methodology.html">chapter
+09</a>, section 5.</p>
+<h2 id="6-stage-5---test-and-train">6. Stage 5 - Test and train</h2>
+<p>Tasks:</p>
+<ol type="1">
+<li>Write <strong>at least 8 end-to-end test scenarios</strong>
+(template in chapter 09, section 6.2) covering:
+<ul>
+<li>B2B order with reseller price, online signature, down payment,
+partial delivery and final invoice;</li>
+<li>showroom sale and session closing;</li>
+<li>web order paid online;</li>
+<li>stock falls below the wheel minimum: RFQ created for RollFast,
+approval above 5,000;</li>
+<li>big order with make-to-order assembly, serial numbers assigned;</li>
+<li>installer timesheets invoiced to the customer;</li>
+<li>travel expense re-invoiced;</li>
+<li>month-end: stock value (Inventory &gt; Reporting &gt; Stock) and
+open receivables checked.</li>
+</ul></li>
+<li>Run them as each user role (log in as a salesperson, a warehouse
+user, the accountant) and record results in an <strong>issue
+log</strong>. Fix and retest.</li>
+<li>Write <strong>two role-based user guides</strong> (e.g.
+"Salesperson: from quotation to invoice", "Warehouse: receive and
+assemble"), 1-2 pages each with screenshots.</li>
+</ol>
+<p>Deliverables: test scenarios with results, issue log, two user
+guides.</p>
+<h2 id="7-stage-6---go-live-and-review">7. Stage 6 - Go-live and
+review</h2>
+<p>Tasks:</p>
+<ol type="1">
+<li>Write the <strong>cutover plan</strong> and <strong>go / no-go
+checklist</strong> for Maple Seating (template in chapter 09, section
+8).</li>
+<li>Simulate the cutover: take the rehearsal database, perform the final
+imports following your plan, have a "key user" (a friend or yourself)
+validate samples.</li>
+<li>Write a one-page <strong>project review</strong>: what went well,
+what you would do differently, the improvement backlog for a phase 2,
+and the customizations to re-check at the next Odoo upgrade.</li>
+</ol>
+<p>Deliverables: cutover plan, go / no-go checklist, project review.</p>
+<h2 id="8-self-assessment-rubric">8. Self-assessment rubric</h2>
+<p>Rate each area from 1 (not yet) to 4 (confident). Aim for at least 3
+everywhere.</p>
+<table>
+<thead>
+<tr>
+<th>Area</th>
+<th>1 - Not yet</th>
+<th>4 - Confident</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Business understanding</td>
+<td>Cannot explain the client's processes</td>
+<td>Explains each flow and its pain points in business terms</td>
+</tr>
+<tr>
+<td>App knowledge</td>
+<td>Unsure which app or feature fits</td>
+<td>Maps every requirement to a feature without searching</td>
+</tr>
+<tr>
+<td>Configuration</td>
+<td>Changes settings by trial and error</td>
+<td>Knows the effect of each setting before changing it</td>
+</tr>
+<tr>
+<td>Access and security</td>
+<td>Gives everyone admin rights</td>
+<td>Each role sees exactly what the brief asks, tested by logging in as
+them</td>
+</tr>
+<tr>
+<td>Data migration</td>
+<td>Imports create duplicates or errors</td>
+<td>Clean, repeatable, timed import with External IDs</td>
+</tr>
+<tr>
+<td>Testing</td>
+<td>Tests single screens</td>
+<td>End-to-end scenarios per role, issues tracked to closure</td>
+</tr>
+<tr>
+<td>Communication</td>
+<td>Unclear requirements and decisions</td>
+<td>Clear requirements log, fit-gap, specification, user guides</td>
+</tr>
+<tr>
+<td>Standard-first mindset</td>
+<td>Proposes code for every wish</td>
+<td>Customizes only with a business case and an upgrade cost
+estimate</td>
+</tr>
+</tbody>
+</table>
+<h2 id="9-after-the-capstone-becoming-a-consultant">9. After the
+capstone: becoming a consultant</h2>
+<ul>
+<li><strong>Certification:</strong> Odoo S.A. offers an official
+certification exam per major version. Check the eLearning platform (<a
+href="https://www.odoo.com/slides">https://www.odoo.com/slides</a>) for
+the current program and preparation courses.</li>
+<li><strong>Enterprise features:</strong> many clients use Odoo
+Enterprise (Studio, full accounting reports, bank synchronization,
+Helpdesk, Field Service, Planning...). Get access to a trial and repeat
+parts of the capstone with them.</li>
+<li><strong>Specialize:</strong> most consultants become strong in one
+or two areas first (for example accounting and localization, or supply
+chain and manufacturing), then broaden.</li>
+<li><strong>Shadow real projects:</strong> join workshops and go-lives
+with an experienced consultant; nothing replaces real clients.</li>
+<li><strong>Keep your capstone deliverables:</strong> they make a strong
+portfolio.</li>
+</ul>
+</body>
+</html>

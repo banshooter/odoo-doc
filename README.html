@@ -1,0 +1,494 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc 3.14" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>Odoo Consultant Learning Path</title>
+  <style>
+    /* Default styles provided by pandoc.
+    ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+    */
+    html {
+      color: #1a1a1a;
+      color: light-dark(#1a1a1a, #fdfdfd);
+      background-color: #fdfdfd;
+      background-color: light-dark(#fdfdfd, #1a1a1a);
+      color-scheme: light dark;
+    }
+    body {
+      margin: 0 auto;
+      max-width: 36em;
+      padding-left: 50px;
+      padding-right: 50px;
+      padding-top: 50px;
+      padding-bottom: 50px;
+      hyphens: auto;
+      overflow-wrap: break-word;
+      text-rendering: optimizeLegibility;
+      font-kerning: normal;
+    }
+    @media (max-width: 600px) {
+      body {
+        font-size: 0.9em;
+        padding: 12px;
+      }
+      h1 {
+        font-size: 1.8em;
+      }
+    }
+    p {
+      margin: 1em 0;
+    }
+    a, a:visited {
+      color: inherit;
+    }
+    img {
+      max-width: 100%;
+    }
+    svg {
+      height: auto;
+      max-width: 100%;
+    }
+    h1, h2, h3, h4, h5, h6 {
+      margin-top: 1.4em;
+    }
+    h5, h6 {
+      font-size: 1em;
+      font-style: italic;
+    }
+    h6 {
+      font-weight: normal;
+    }
+    ol, ul {
+      padding-left: 1.7em;
+      margin-top: 1em;
+    }
+    li > ol, li > ul {
+      margin-top: 0;
+    }
+    blockquote {
+      margin: 1em 0 1em 1.7em;
+      padding-left: 1em;
+      border-left: 2px solid;
+      border-color: #e6e6e6;
+      border-color: light-dark(#e6e6e6, #4c4c4c);
+      color: #606060;
+      color: light-dark(#606060, #b6b6b6);
+    }
+    code {
+      white-space: pre-wrap;
+      font-family: Menlo, Monaco, Consolas, 'Lucida Console', monospace;
+      font-size: 85%;
+      margin: 0;
+      hyphens: manual;
+    }
+    pre {
+      margin: 1em 0;
+      overflow: auto;
+    }
+    pre code {
+      padding: 0;
+      overflow: visible;
+      overflow-wrap: normal;
+    }
+    .sourceCode {
+     background-color: transparent;
+     overflow: visible;
+    }
+    hr {
+      border: none;
+      border-top: 1px solid currentColor;
+      height: 1px;
+      margin: 1em 0;
+    }
+    table {
+      margin: 1em 0;
+      border-collapse: collapse;
+      width: 100%;
+      overflow-x: auto;
+      display: block;
+      font-variant-numeric: lining-nums tabular-nums;
+    }
+    table caption {
+      margin-bottom: 0.75em;
+    }
+    tbody {
+      margin-top: 0.5em;
+      border-top: 1px solid currentColor;
+      border-bottom: 1px solid currentColor;
+    }
+    th {
+      border-top: 1px solid currentColor;
+      padding: 0.25em 0.5em 0.25em 0.5em;
+    }
+    td {
+      padding: 0.125em 0.5em 0.25em 0.5em;
+    }
+    header {
+      margin-bottom: 4em;
+      text-align: center;
+    }
+    #TOC li {
+      list-style: none;
+    }
+    #TOC ul {
+      padding-left: 1.3em;
+    }
+    #TOC > ul {
+      padding-left: 0;
+    }
+    #TOC a:not(:hover) {
+      text-decoration: none;
+    }
+    span.smallcaps{font-variant: small-caps;}
+    em, em em em, em em em em em {
+      font-style: italic;
+    }
+    em em, em em em em {
+      font-style: normal;
+    }
+    div.columns{display: flex; gap: 1.5em;}
+    div.column{flex: auto;}
+    @media screen {
+    div.columns{gap: min(4vw, 1.5em);}
+    div.column{overflow-x: auto;}
+    }
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    /* The extra [class] is a hack that increases specificity enough to
+       override a similar rule in reveal.js */
+    ul.task-list[class]{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      font-size: inherit;
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1.6em;
+      vertical-align: middle;
+    }
+    /* CSS for syntax highlighting */
+    html { -webkit-text-size-adjust: 100%; }
+    pre > code.sourceCode { white-space: pre; position: relative; }
+    pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+    pre > code.sourceCode > span:empty { height: 1.2em; }
+    .sourceCode { overflow: visible; }
+    code.sourceCode > span { color: inherit; text-decoration: inherit; }
+    div.sourceCode { margin: 1em 0; }
+    pre.sourceCode { margin: 0; }
+    @media screen {
+    div.sourceCode { overflow: auto; }
+    }
+    @media print {
+    pre > code.sourceCode { white-space: pre-wrap; }
+    pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+    }
+    pre.numberSource code
+      { counter-reset: source-line 0; }
+    pre.numberSource code > span
+      { position: relative; left: -4em; counter-increment: source-line; }
+    pre.numberSource code > span > a:first-child::before
+      { content: counter(source-line);
+        position: relative; left: -1em; text-align: right; vertical-align: baseline;
+        border: none; display: inline-block;
+        -webkit-touch-callout: none; -webkit-user-select: none;
+        -khtml-user-select: none; -moz-user-select: none;
+        -ms-user-select: none; user-select: none;
+        padding: 0 4px; width: 4em;
+        color: #aaaaaa;
+      }
+    pre.numberSource { margin-left: 3em; border-left: 1px solid #aaaaaa;  padding-left: 4px; }
+    div.sourceCode
+      {   }
+    @media screen {
+    pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+    }
+    code span.al { color: #ff0000; font-weight: bold; } /* Alert */
+    code span.an { color: #60a0b0; font-weight: bold; font-style: italic; } /* Annotation */
+    code span.at { color: #7d9029; } /* Attribute */
+    code span.bn { color: #40a070; } /* BaseN */
+    code span.bu { color: #008000; } /* BuiltIn */
+    code span.cf { color: #007020; font-weight: bold; } /* ControlFlow */
+    code span.ch { color: #4070a0; } /* Char */
+    code span.cn { color: #880000; } /* Constant */
+    code span.co { color: #60a0b0; font-style: italic; } /* Comment */
+    code span.cv { color: #60a0b0; font-weight: bold; font-style: italic; } /* CommentVar */
+    code span.do { color: #ba2121; font-style: italic; } /* Documentation */
+    code span.dt { color: #902000; } /* DataType */
+    code span.dv { color: #40a070; } /* DecVal */
+    code span.er { color: #ff0000; font-weight: bold; } /* Error */
+    code span.ex { } /* Extension */
+    code span.fl { color: #40a070; } /* Float */
+    code span.fu { color: #06287e; } /* Function */
+    code span.im { color: #008000; font-weight: bold; } /* Import */
+    code span.in { color: #60a0b0; font-weight: bold; font-style: italic; } /* Information */
+    code span.kw { color: #007020; font-weight: bold; } /* Keyword */
+    code span.op { color: #666666; } /* Operator */
+    code span.ot { color: #007020; } /* Other */
+    code span.pp { color: #bc7a00; } /* Preprocessor */
+    code span.sc { color: #4070a0; } /* SpecialChar */
+    code span.ss { color: #bb6688; } /* SpecialString */
+    code span.st { color: #4070a0; } /* String */
+    code span.va { color: #19177c; } /* Variable */
+    code span.vs { color: #4070a0; } /* VerbatimString */
+    code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } /* Warning */
+    @media print {
+      html {
+        color-scheme: light only;
+      }
+      html, body, pre, code {
+        background-color: transparent;
+      }
+      body, a, a:visited, blockquote {
+        color: black;
+      }
+      pre, code {
+        padding: 0;
+      }
+      p, h2, h3 {
+        orphans: 3;
+        widows: 3;
+      }
+      h2, h3, h4 {
+        page-break-after: avoid;
+      }
+    }  </style>
+  <style>
+  :root{--fg:#1f2328;--muted:#59636e;--bg:#fff;--code:#f6f8fa;--border:#d1d9e0;--accent:#714b67}
+  @media (prefers-color-scheme:dark){:root{--fg:#e6edf3;--muted:#9198a1;--bg:#0d1117;--code:#161b22;--border:#30363d;--accent:#c39bd3}}
+  html{background:var(--bg);color:var(--fg)}
+  body{font:16px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif;max-width:980px;margin:0 auto;padding:2rem 1.5rem 4rem;background:var(--bg);color:var(--fg)}
+  header#title-block-header{display:none}
+  h1{color:var(--accent);border-bottom:2px solid var(--accent);padding-bottom:.3em}
+  h2{border-bottom:1px solid var(--border);padding-bottom:.25em;margin-top:2.2em}
+  h3{margin-top:1.6em}
+  a{color:var(--accent)}
+  code{font:0.88em ui-monospace,SFMono-Regular,Menlo,monospace;background:var(--code);padding:.15em .35em;border-radius:4px}
+  pre{background:var(--code);border:1px solid var(--border);border-radius:6px;padding:1em;overflow:auto;line-height:1.45}
+  pre code{background:none;padding:0}
+  table{border-collapse:collapse;width:100%;margin:1em 0;display:block;overflow-x:auto}
+  th,td{border:1px solid var(--border);padding:.45em .75em;text-align:left;vertical-align:top}
+  th{background:var(--code)}
+  blockquote{margin:1em 0;padding:.5em 1em;border-left:4px solid var(--accent);color:var(--muted);background:var(--code);border-radius:0 6px 6px 0}
+  blockquote p{margin:.4em 0}
+  nav#TOC{background:var(--code);border:1px solid var(--border);border-radius:6px;padding:.75em 1.25em;margin:1.5em 0}
+  nav#TOC>ul{margin:0;padding-left:1.1em}
+  nav#TOC ul ul{padding-left:1.2em}
+  nav#TOC::before{content:"Contents";font-weight:600;display:block;margin-bottom:.3em}
+  ul.task-list{list-style:none;padding-left:1em}
+  .docnav{font-size:.9em;margin-bottom:1.5em;color:var(--muted)}
+  .docnav a{margin-right:1em}
+  code span.co{color:var(--muted)}
+  </style>
+</head>
+<body>
+<div class="docnav"><a href="README.html"><b>Learning path</b></a><a href="01-erp-and-odoo-basics.html" title="ERP and Odoo Basics">01</a><a href="02-sales-crm.html" title="Sales and CRM">02</a><a href="03-purchase.html" title="Purchase">03</a><a href="04-inventory.html" title="Inventory">04</a><a href="05-accounting.html" title="Accounting and Invoicing">05</a><a href="06-manufacturing.html" title="Manufacturing">06</a><a href="07-other-apps.html" title="Other Apps">07</a><a href="08-configuration-toolkit.html" title="Configuration Toolkit">08</a><a href="09-implementation-methodology.html" title="Implementation Methodology">09</a><a href="10-technical-primer.html" title="Technical Primer for Consultants">10</a><a href="11-capstone-project.html" title="Capstone Project">11</a><a href="reference/ARCHITECTURE.html">Reference</a></div>
+<header id="title-block-header">
+<h1 class="title">Odoo Consultant Learning Path</h1>
+</header>
+<h1 id="odoo-consultant-learning-path">Odoo Consultant Learning
+Path</h1>
+<p>A step-by-step path from <strong>"I have never used an ERP"</strong>
+to <strong>"I can run a small Odoo implementation as a junior
+consultant"</strong>. It is written for people with no business-software
+background and only a little programming experience, using the Odoo
+Community code in this repository (version 20.0).</p>
+<blockquote>
+<p><strong>Be realistic:</strong> these documents give you the knowledge
+and a structured practice plan. Becoming a confident consultant also
+takes practice on real projects, ideally next to an experienced
+consultant, and many consultants also take Odoo's official
+certification. See the end of <a href="11-capstone-project.html">chapter
+11</a>.</p>
+</blockquote>
+<h2 id="how-the-path-works">How the path works</h2>
+<ul>
+<li><strong>One fictional client all the way:</strong> <em>Maple Seating
+Co.</em>, a small company that designs, assembles and sells office
+chairs. Every chapter uses it, and the capstone project implements Odoo
+for it from start to finish.</li>
+<li><strong>Learn, then do:</strong> each chapter explains the business
+first, then Odoo, then gives hands-on exercises with expected results,
+common mistakes, and a self-check with answers.</li>
+<li><strong>Standard first:</strong> you learn to meet requirements with
+standard features and configuration before thinking about code.</li>
+</ul>
+<h2 id="the-path">The path</h2>
+<table>
+<thead>
+<tr>
+<th>Stage</th>
+<th>Chapter</th>
+<th>You will be able to...</th>
+<th>Time</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>1. Foundations</strong></td>
+<td><a href="01-erp-and-odoo-basics.html">01 - ERP and Odoo
+Basics</a></td>
+<td>Explain what an ERP and a consultant do, use the business
+vocabulary, run Odoo and click through a full sale</td>
+<td>2-3 days</td>
+</tr>
+<tr>
+<td><strong>2. The apps</strong></td>
+<td><a href="02-sales-crm.html">02 - Sales and CRM</a></td>
+<td>Configure the pipeline, quotations, pricelists, invoicing
+policies</td>
+<td>3-4 days</td>
+</tr>
+<tr>
+<td></td>
+<td><a href="03-purchase.html">03 - Purchase</a></td>
+<td>Configure vendors, RFQs, approvals, bill control</td>
+<td>2-3 days</td>
+</tr>
+<tr>
+<td></td>
+<td><a href="04-inventory.html">04 - Inventory</a></td>
+<td>Design warehouses, routes, replenishment, traceability and
+valuation</td>
+<td>5-7 days</td>
+</tr>
+<tr>
+<td></td>
+<td><a href="05-accounting.html">05 - Accounting and Invoicing</a></td>
+<td>Understand accounting basics and configure invoicing, taxes,
+payments</td>
+<td>5-7 days</td>
+</tr>
+<tr>
+<td></td>
+<td><a href="06-manufacturing.html">06 - Manufacturing</a></td>
+<td>Set up bills of materials, work centers and manufacturing
+orders</td>
+<td>3-4 days</td>
+</tr>
+<tr>
+<td></td>
+<td><a href="07-other-apps.html">07 - Other Apps</a></td>
+<td>Position Project, Timesheets, HR, Expenses, Website, eCommerce,
+POS</td>
+<td>4-5 days</td>
+</tr>
+<tr>
+<td><strong>3. Consultant skills</strong></td>
+<td><a href="08-configuration-toolkit.html">08 - Configuration
+Toolkit</a></td>
+<td>Meet requirements without code: access, imports, automation,
+reports</td>
+<td>3-4 days</td>
+</tr>
+<tr>
+<td></td>
+<td><a href="09-implementation-methodology.html">09 - Implementation
+Methodology</a></td>
+<td>Run workshops, fit-gap, data migration, tests, training,
+go-live</td>
+<td>3-4 days</td>
+</tr>
+<tr>
+<td></td>
+<td><a href="10-technical-primer.html">10 - Technical Primer for
+Consultants</a></td>
+<td>Read the data model, use the shell, specify a customization</td>
+<td>3-4 days</td>
+</tr>
+<tr>
+<td><strong>4. Prove it</strong></td>
+<td><a href="11-capstone-project.html">11 - Capstone Project</a></td>
+<td>Implement Odoo for Maple Seating from discovery to go-live</td>
+<td>3-6 weeks</td>
+</tr>
+</tbody>
+</table>
+<p>Times assume part-time study. Total: roughly <strong>2 to 4
+months</strong>.</p>
+<p>Recommended order: 01 -&gt; 02 -&gt; 03 -&gt; 04 -&gt; 05 (the core
+flows build on each other), then 06 and 07 in any order, then 08 -&gt;
+09 -&gt; 10 -&gt; 11.</p>
+<h2 id="before-you-start">Before you start</h2>
+<p>You need a computer where you can run Odoo locally (macOS, Linux, or
+Windows with WSL). Follow section 2 of the <a
+href="reference/DEPLOYMENT.html">Run and Deploy Guide</a> once; after
+that, every chapter tells you which command to run to get a practice
+database with demo data, for example:</p>
+<div class="sourceCode" id="cb1"><pre class="sourceCode sh"><code class="sourceCode bash"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="ex">./odoo-bin</span> <span class="at">-d</span> consult <span class="at">--with-demo</span> <span class="at">-i</span> sale_management,stock,account <span class="at">--dev</span><span class="op">=</span>all</span></code></pre></div>
+<p>Then open <a href="http://localhost:8069">http://localhost:8069</a>
+and log in with <strong>admin / admin</strong>.</p>
+<p>Tip: keep one practice database per chapter
+(<code>-d consult_sales</code>, <code>-d consult_stock</code>, ...) so
+you can always start again from a clean state. Drop old ones with
+<code>./odoo-bin db drop &lt;name&gt;</code>.</p>
+<h2 id="progress-checklist">Progress checklist</h2>
+<p>Copy this list and tick it as you go:</p>
+<ul class="task-list">
+<li><label><input type="checkbox" />01 - Clicked through quote-to-cash
+and found the technical names in developer mode</label></li>
+<li><label><input type="checkbox" />02 - Completed the Sales and CRM
+exercises and self-check</label></li>
+<li><label><input type="checkbox" />03 - Completed the Purchase
+exercises and self-check</label></li>
+<li><label><input type="checkbox" />04 - Completed the Inventory
+exercises and self-check</label></li>
+<li><label><input type="checkbox" />05 - Completed the Accounting
+exercises and self-check</label></li>
+<li><label><input type="checkbox" />06 - Completed the Manufacturing
+exercises and self-check</label></li>
+<li><label><input type="checkbox" />07 - Completed the Other Apps
+exercises and self-check</label></li>
+<li><label><input type="checkbox" />08 - Built automation rules,
+imported data, configured access without code</label></li>
+<li><label><input type="checkbox" />09 - Wrote a requirements log and
+fit-gap for the Maple Seating workshop notes</label></li>
+<li><label><input type="checkbox" />10 - Installed the example module
+and wrote a specification</label></li>
+<li><label><input type="checkbox" />11 - Delivered all capstone stages
+and scored at least 3 on the rubric</label></li>
+</ul>
+<h2 id="technical-reference-optional-for-developers">Technical reference
+(optional, for developers)</h2>
+<p>These documents are for readers who also want to develop on Odoo. A
+consultant can skip them, or read them after chapter 10.</p>
+<table>
+<thead>
+<tr>
+<th>Document</th>
+<th>Content</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="reference/ARCHITECTURE.html">Architecture Overview</a></td>
+<td>How the server, HTTP layer, ORM, modules and web client fit
+together</td>
+</tr>
+<tr>
+<td><a href="reference/DEVELOPER_GUIDELINES.html">Developer
+Guidelines</a></td>
+<td>Coding rules, stable-branch policy, security, tests, git
+workflow</td>
+</tr>
+<tr>
+<td><a href="reference/DEPLOYMENT.html">Run and Deploy Guide</a></td>
+<td>Local setup, production deployment, backups, deploying only some
+apps</td>
+</tr>
+<tr>
+<td><a href="examples/equipment_loan/">Example module</a></td>
+<td>The Equipment Loan module built in chapter 10</td>
+</tr>
+</tbody>
+</table>
+<p>Every document exists as Markdown (<code>.md</code>) and as
+standalone HTML (<code>.html</code>).</p>
+<h2 id="where-else-to-learn">Where else to learn</h2>
+<ul>
+<li>Odoo official user documentation: <a
+href="https://www.odoo.com/documentation/master/applications.html">https://www.odoo.com/documentation/master/applications.html</a></li>
+<li>Odoo eLearning (free courses per app, certification preparation): <a
+href="https://www.odoo.com/slides">https://www.odoo.com/slides</a></li>
+<li>The house rules for code contributions in <code>skills/</code> at
+the repository root.</li>
+</ul>
+</body>
+</html>

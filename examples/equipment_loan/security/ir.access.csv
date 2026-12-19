@@ -1,0 +1,2 @@
+id,name,model_id,group_id/id,operation,domain
+access_office_equipment_user,office.equipment.user,office.equipment,base.group_user,crud,

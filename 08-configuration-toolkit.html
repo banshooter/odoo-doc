@@ -1,0 +1,1002 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc 3.14" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>08 - Configuration Toolkit</title>
+  <style>
+    /* Default styles provided by pandoc.
+    ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+    */
+    html {
+      color: #1a1a1a;
+      color: light-dark(#1a1a1a, #fdfdfd);
+      background-color: #fdfdfd;
+      background-color: light-dark(#fdfdfd, #1a1a1a);
+      color-scheme: light dark;
+    }
+    body {
+      margin: 0 auto;
+      max-width: 36em;
+      padding-left: 50px;
+      padding-right: 50px;
+      padding-top: 50px;
+      padding-bottom: 50px;
+      hyphens: auto;
+      overflow-wrap: break-word;
+      text-rendering: optimizeLegibility;
+      font-kerning: normal;
+    }
+    @media (max-width: 600px) {
+      body {
+        font-size: 0.9em;
+        padding: 12px;
+      }
+      h1 {
+        font-size: 1.8em;
+      }
+    }
+    p {
+      margin: 1em 0;
+    }
+    a, a:visited {
+      color: inherit;
+    }
+    img {
+      max-width: 100%;
+    }
+    svg {
+      height: auto;
+      max-width: 100%;
+    }
+    h1, h2, h3, h4, h5, h6 {
+      margin-top: 1.4em;
+    }
+    h5, h6 {
+      font-size: 1em;
+      font-style: italic;
+    }
+    h6 {
+      font-weight: normal;
+    }
+    ol, ul {
+      padding-left: 1.7em;
+      margin-top: 1em;
+    }
+    li > ol, li > ul {
+      margin-top: 0;
+    }
+    blockquote {
+      margin: 1em 0 1em 1.7em;
+      padding-left: 1em;
+      border-left: 2px solid;
+      border-color: #e6e6e6;
+      border-color: light-dark(#e6e6e6, #4c4c4c);
+      color: #606060;
+      color: light-dark(#606060, #b6b6b6);
+    }
+    code {
+      white-space: pre-wrap;
+      font-family: Menlo, Monaco, Consolas, 'Lucida Console', monospace;
+      font-size: 85%;
+      margin: 0;
+      hyphens: manual;
+    }
+    pre {
+      margin: 1em 0;
+      overflow: auto;
+    }
+    pre code {
+      padding: 0;
+      overflow: visible;
+      overflow-wrap: normal;
+    }
+    .sourceCode {
+     background-color: transparent;
+     overflow: visible;
+    }
+    hr {
+      border: none;
+      border-top: 1px solid currentColor;
+      height: 1px;
+      margin: 1em 0;
+    }
+    table {
+      margin: 1em 0;
+      border-collapse: collapse;
+      width: 100%;
+      overflow-x: auto;
+      display: block;
+      font-variant-numeric: lining-nums tabular-nums;
+    }
+    table caption {
+      margin-bottom: 0.75em;
+    }
+    tbody {
+      margin-top: 0.5em;
+      border-top: 1px solid currentColor;
+      border-bottom: 1px solid currentColor;
+    }
+    th {
+      border-top: 1px solid currentColor;
+      padding: 0.25em 0.5em 0.25em 0.5em;
+    }
+    td {
+      padding: 0.125em 0.5em 0.25em 0.5em;
+    }
+    header {
+      margin-bottom: 4em;
+      text-align: center;
+    }
+    #TOC li {
+      list-style: none;
+    }
+    #TOC ul {
+      padding-left: 1.3em;
+    }
+    #TOC > ul {
+      padding-left: 0;
+    }
+    #TOC a:not(:hover) {
+      text-decoration: none;
+    }
+    span.smallcaps{font-variant: small-caps;}
+    em, em em em, em em em em em {
+      font-style: italic;
+    }
+    em em, em em em em {
+      font-style: normal;
+    }
+    div.columns{display: flex; gap: 1.5em;}
+    div.column{flex: auto;}
+    @media screen {
+    div.columns{gap: min(4vw, 1.5em);}
+    div.column{overflow-x: auto;}
+    }
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    /* The extra [class] is a hack that increases specificity enough to
+       override a similar rule in reveal.js */
+    ul.task-list[class]{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      font-size: inherit;
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1.6em;
+      vertical-align: middle;
+    }
+    /* CSS for syntax highlighting */
+    html { -webkit-text-size-adjust: 100%; }
+    pre > code.sourceCode { white-space: pre; position: relative; }
+    pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+    pre > code.sourceCode > span:empty { height: 1.2em; }
+    .sourceCode { overflow: visible; }
+    code.sourceCode > span { color: inherit; text-decoration: inherit; }
+    div.sourceCode { margin: 1em 0; }
+    pre.sourceCode { margin: 0; }
+    @media screen {
+    div.sourceCode { overflow: auto; }
+    }
+    @media print {
+    pre > code.sourceCode { white-space: pre-wrap; }
+    pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+    }
+    pre.numberSource code
+      { counter-reset: source-line 0; }
+    pre.numberSource code > span
+      { position: relative; left: -4em; counter-increment: source-line; }
+    pre.numberSource code > span > a:first-child::before
+      { content: counter(source-line);
+        position: relative; left: -1em; text-align: right; vertical-align: baseline;
+        border: none; display: inline-block;
+        -webkit-touch-callout: none; -webkit-user-select: none;
+        -khtml-user-select: none; -moz-user-select: none;
+        -ms-user-select: none; user-select: none;
+        padding: 0 4px; width: 4em;
+        color: #aaaaaa;
+      }
+    pre.numberSource { margin-left: 3em; border-left: 1px solid #aaaaaa;  padding-left: 4px; }
+    div.sourceCode
+      {   }
+    @media screen {
+    pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+    }
+    code span.al { color: #ff0000; font-weight: bold; } /* Alert */
+    code span.an { color: #60a0b0; font-weight: bold; font-style: italic; } /* Annotation */
+    code span.at { color: #7d9029; } /* Attribute */
+    code span.bn { color: #40a070; } /* BaseN */
+    code span.bu { color: #008000; } /* BuiltIn */
+    code span.cf { color: #007020; font-weight: bold; } /* ControlFlow */
+    code span.ch { color: #4070a0; } /* Char */
+    code span.cn { color: #880000; } /* Constant */
+    code span.co { color: #60a0b0; font-style: italic; } /* Comment */
+    code span.cv { color: #60a0b0; font-weight: bold; font-style: italic; } /* CommentVar */
+    code span.do { color: #ba2121; font-style: italic; } /* Documentation */
+    code span.dt { color: #902000; } /* DataType */
+    code span.dv { color: #40a070; } /* DecVal */
+    code span.er { color: #ff0000; font-weight: bold; } /* Error */
+    code span.ex { } /* Extension */
+    code span.fl { color: #40a070; } /* Float */
+    code span.fu { color: #06287e; } /* Function */
+    code span.im { color: #008000; font-weight: bold; } /* Import */
+    code span.in { color: #60a0b0; font-weight: bold; font-style: italic; } /* Information */
+    code span.kw { color: #007020; font-weight: bold; } /* Keyword */
+    code span.op { color: #666666; } /* Operator */
+    code span.ot { color: #007020; } /* Other */
+    code span.pp { color: #bc7a00; } /* Preprocessor */
+    code span.sc { color: #4070a0; } /* SpecialChar */
+    code span.ss { color: #bb6688; } /* SpecialString */
+    code span.st { color: #4070a0; } /* String */
+    code span.va { color: #19177c; } /* Variable */
+    code span.vs { color: #4070a0; } /* VerbatimString */
+    code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } /* Warning */
+    @media print {
+      html {
+        color-scheme: light only;
+      }
+      html, body, pre, code {
+        background-color: transparent;
+      }
+      body, a, a:visited, blockquote {
+        color: black;
+      }
+      pre, code {
+        padding: 0;
+      }
+      p, h2, h3 {
+        orphans: 3;
+        widows: 3;
+      }
+      h2, h3, h4 {
+        page-break-after: avoid;
+      }
+    }  </style>
+  <style>
+  :root{--fg:#1f2328;--muted:#59636e;--bg:#fff;--code:#f6f8fa;--border:#d1d9e0;--accent:#714b67}
+  @media (prefers-color-scheme:dark){:root{--fg:#e6edf3;--muted:#9198a1;--bg:#0d1117;--code:#161b22;--border:#30363d;--accent:#c39bd3}}
+  html{background:var(--bg);color:var(--fg)}
+  body{font:16px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif;max-width:980px;margin:0 auto;padding:2rem 1.5rem 4rem;background:var(--bg);color:var(--fg)}
+  header#title-block-header{display:none}
+  h1{color:var(--accent);border-bottom:2px solid var(--accent);padding-bottom:.3em}
+  h2{border-bottom:1px solid var(--border);padding-bottom:.25em;margin-top:2.2em}
+  h3{margin-top:1.6em}
+  a{color:var(--accent)}
+  code{font:0.88em ui-monospace,SFMono-Regular,Menlo,monospace;background:var(--code);padding:.15em .35em;border-radius:4px}
+  pre{background:var(--code);border:1px solid var(--border);border-radius:6px;padding:1em;overflow:auto;line-height:1.45}
+  pre code{background:none;padding:0}
+  table{border-collapse:collapse;width:100%;margin:1em 0;display:block;overflow-x:auto}
+  th,td{border:1px solid var(--border);padding:.45em .75em;text-align:left;vertical-align:top}
+  th{background:var(--code)}
+  blockquote{margin:1em 0;padding:.5em 1em;border-left:4px solid var(--accent);color:var(--muted);background:var(--code);border-radius:0 6px 6px 0}
+  blockquote p{margin:.4em 0}
+  nav#TOC{background:var(--code);border:1px solid var(--border);border-radius:6px;padding:.75em 1.25em;margin:1.5em 0}
+  nav#TOC>ul{margin:0;padding-left:1.1em}
+  nav#TOC ul ul{padding-left:1.2em}
+  nav#TOC::before{content:"Contents";font-weight:600;display:block;margin-bottom:.3em}
+  ul.task-list{list-style:none;padding-left:1em}
+  .docnav{font-size:.9em;margin-bottom:1.5em;color:var(--muted)}
+  .docnav a{margin-right:1em}
+  code span.co{color:var(--muted)}
+  </style>
+</head>
+<body>
+<div class="docnav"><a href="README.html"><b>Learning path</b></a><a href="01-erp-and-odoo-basics.html" title="ERP and Odoo Basics">01</a><a href="02-sales-crm.html" title="Sales and CRM">02</a><a href="03-purchase.html" title="Purchase">03</a><a href="04-inventory.html" title="Inventory">04</a><a href="05-accounting.html" title="Accounting and Invoicing">05</a><a href="06-manufacturing.html" title="Manufacturing">06</a><a href="07-other-apps.html" title="Other Apps">07</a><a href="08-configuration-toolkit.html" title="Configuration Toolkit">08</a><a href="09-implementation-methodology.html" title="Implementation Methodology">09</a><a href="10-technical-primer.html" title="Technical Primer for Consultants">10</a><a href="11-capstone-project.html" title="Capstone Project">11</a><a href="reference/ARCHITECTURE.html">Reference</a></div>
+<header id="title-block-header">
+<h1 class="title">08 - Configuration Toolkit</h1>
+</header>
+<nav id="TOC" role="doc-toc">
+<ul>
+<li><a href="#08---configuration-toolkit-no-code"
+id="toc-08---configuration-toolkit-no-code">08 - Configuration Toolkit
+(no code)</a>
+<ul>
+<li><a href="#what-you-will-learn" id="toc-what-you-will-learn">What you
+will learn</a></li>
+<li><a href="#1-companies-and-multi-company"
+id="toc-1-companies-and-multi-company">1. Companies and
+multi-company</a></li>
+<li><a href="#2-users-groups-and-access-rights"
+id="toc-2-users-groups-and-access-rights">2. Users, groups and access
+rights</a></li>
+<li><a href="#3-general-settings-and-developer-mode"
+id="toc-3-general-settings-and-developer-mode">3. General settings and
+developer mode</a></li>
+<li><a
+href="#4-languages-translations-currencies-countries-units-of-measure"
+id="toc-4-languages-translations-currencies-countries-units-of-measure">4.
+Languages, translations, currencies, countries, units of
+measure</a></li>
+<li><a href="#5-data-import-and-export"
+id="toc-5-data-import-and-export">5. Data import and export</a></li>
+<li><a href="#6-customizing-views-without-code"
+id="toc-6-customizing-views-without-code">6. Customizing views without
+code</a></li>
+<li><a href="#7-automation-without-code"
+id="toc-7-automation-without-code">7. Automation without code</a></li>
+<li><a href="#8-reports-and-documents"
+id="toc-8-reports-and-documents">8. Reports and documents</a></li>
+<li><a href="#9-sequences" id="toc-9-sequences">9. Sequences</a></li>
+<li><a href="#10-studio-enterprise-only"
+id="toc-10-studio-enterprise-only">10. Studio (Enterprise only)</a></li>
+<li><a href="#hands-on-exercises" id="toc-hands-on-exercises">Hands-on
+exercises</a></li>
+<li><a href="#decision-guide" id="toc-decision-guide">Decision
+guide</a></li>
+<li><a href="#self-check" id="toc-self-check">Self-check</a></li>
+<li><a href="#further-practice" id="toc-further-practice">Further
+practice</a></li>
+</ul></li>
+</ul>
+</nav>
+<h1 id="08---configuration-toolkit-no-code">08 - Configuration Toolkit
+(no code)</h1>
+<blockquote>
+<p>Consultant Path, chapter 8 of 11. Previous: <a
+href="07-other-apps.html">07 - Other Apps</a>. Next: <a
+href="09-implementation-methodology.html">09 - Implementation
+Methodology</a>. Back to the <a href="README.html">learning
+path</a>.</p>
+</blockquote>
+<p>A functional consultant's job is to make Odoo fit a business without
+writing code wherever possible. This chapter is your toolbox: every tool
+below is used from the web interface, by an administrator, and survives
+upgrades far better than custom code. All menu paths were checked
+against the Odoo 20.0 Community source code in this repository. When a
+path depends on which apps are installed, it is described
+generically.</p>
+<p>Throughout the chapter we configure <strong>Maple Seating
+Co.</strong>, a fictional office-chair maker that sells B2B, runs a
+showroom with a Point of Sale (POS) and sells online. It has two
+companies in one database: <strong>Maple Seating Co.</strong> (main
+company: manufacturing, B2B sales, web shop) and <strong>Maple Seating
+Retail</strong> (the showroom).</p>
+<h2 id="what-you-will-learn">What you will learn</h2>
+<ul>
+<li>How companies, users, groups and access levels fit together,
+including the new unified <code>ir.access</code> access model in
+20.0.</li>
+<li>Where the global settings live and what developer mode unlocks.</li>
+<li>How to set up languages, currencies, countries and units of
+measure.</li>
+<li>How to import and export data safely, including updates and
+relations.</li>
+<li>How to tailor screens without code: optional columns, saved filters,
+dashboards, properties and custom fields.</li>
+<li>How to automate with automation rules, server actions, scheduled
+actions, email templates and activities.</li>
+<li>How to brand documents and control numbering.</li>
+<li>How to decide between configuring, customizing and changing the
+process.</li>
+</ul>
+<p>Jargon used everywhere: a <strong>model</strong> is a type of
+business record (for example <code>sale.order</code> = sales orders,
+<code>res.partner</code> = contacts). A <strong>field</strong> is one
+piece of data on a model. A <strong>record</strong> is one row (one
+order, one contact). A <strong>domain</strong> is a filter written as a
+list of conditions, for example
+<code>[('state', '=', 'sale')]</code>.</p>
+<h2 id="1-companies-and-multi-company">1. Companies and
+multi-company</h2>
+<p><strong>What it is.</strong> A company (<code>res.company</code>) is
+a legal entity with its own address, currency, logo, fiscal settings and
+documents. One database can hold several companies; a company can also
+have <strong>branches</strong> (the company form has a "Branches" tab,
+backed by the "Parent Company" field).</p>
+<p><strong>When to use it.</strong> Use separate companies when entities
+have separate legal books, tax numbers or document headers. Do not
+create a company just to separate teams - use sales teams, warehouses or
+analytic accounts instead.</p>
+<p><strong>How.</strong> Settings &gt; Users &amp; Companies &gt;
+Companies, or the "Manage Companies" button in Settings &gt; General
+Settings (Companies block). On each user, the Access Rights tab shows
+"Companies" (allowed companies) and "Default Company" once more than one
+company exists. Users with several allowed companies get a company
+switcher in the top bar; the companies ticked there are the "active"
+companies and drive what the user sees.</p>
+<p><strong>How records are separated.</strong> Most business records
+carry a <code>company_id</code>. Odoo ships multi-company restrictions
+as <code>ir.access</code> rows without a group (see section 2), for
+example the standard rule on sales orders is
+<code>[('company_id', 'in', company_ids)]</code>, where
+<code>company_ids</code> means "the companies the user currently has
+active". Records with an empty company (many products, contacts) are
+shared by all companies.</p>
+<p><strong>Inter-company basics.</strong> Selling between your own
+companies (Retail buying chairs from the main company) is technically
+just a sale in one company and a purchase in the other, with each
+company being a contact of the other. The setting "Inter-Company
+Transactions" in General Settings, which generates the mirror documents
+automatically, installs a module that is <strong>not</strong> in this
+repository (Enterprise only).</p>
+<p><strong>Maple Seating example.</strong> Create "Maple Seating Retail"
+with its own address and logo. Give showroom staff only Retail as
+allowed company; give the finance controller both companies so she can
+switch.</p>
+<p><strong>Pitfall.</strong> Records created while the wrong company is
+active end up in the wrong company. Train users to check the company
+switcher, and decide early which master data (products, customers) is
+shared versus company-specific.</p>
+<h2 id="2-users-groups-and-access-rights">2. Users, groups and access
+rights</h2>
+<h3 id="users-and-roles">Users and roles</h3>
+<p><strong>What it is.</strong> A user (<code>res.users</code>) is a
+login linked to a contact. Three kinds exist:</p>
+<ul>
+<li><strong>Internal users</strong> - employees using the back end. The
+user form has a "Role" field with the values Light, User and
+Administrator.</li>
+<li><strong>Portal users</strong> - external people (customers, vendors)
+who see only their own documents on the website portal (quotes,
+invoices, orders). Flagged with an "External user" ribbon.</li>
+<li><strong>Public user</strong> - the technical, anonymous visitor of
+your website. You never log in as it.</li>
+</ul>
+<p><strong>How.</strong> Settings &gt; Users &amp; Companies &gt; Users
+(also "Manage Users" in General Settings). Portal access is granted from
+a contact via the "Grant portal access" action (buttons "Grant Access",
+"Revoke Access", "Re-Invite"), provided by the <code>portal</code>
+module. Under Settings &gt; General Settings &gt; Permissions, "Default
+Access Rights" defines what new users receive.</p>
+<p>About roles: "Administrator" gives the settings group; "User" is a
+regular internal user; "Light" users only hold a small set of basic
+groups (in the code, groups declared "light", such as the basic
+internal-user group). Giving a Light user any app access level turns
+them into a regular User.</p>
+<h3 id="groups-privileges-and-access-levels-per-app">Groups, privileges
+and access levels per app</h3>
+<p><strong>What it is.</strong> A <strong>group</strong>
+(<code>res.groups</code>) is a bundle of permissions. Groups can
+<strong>imply</strong> other groups (Sales "Administrator" implies
+"User: All Documents", which implies "User: Own Documents Only"). In
+20.0, groups belonging to the same app are gathered under a
+<strong>privilege</strong> (<code>res.groups.privilege</code>, shown in
+menus as "Scopes"). On the user form, the Access Rights tab shows one
+line per privilege (for example "Sales") with a dropdown of its groups,
+so you pick one <em>access level</em> per app. Groups without a
+privilege appear under "Extra Rights" in developer mode.</p>
+<p><strong>How.</strong> The level per app is set on the user form. In
+developer mode you also get:</p>
+<ul>
+<li>Settings &gt; Users &amp; Companies &gt; Groups - a group form with
+tabs Users, Dependencies, Access Rights, Menus, Views, Settings (where
+"Scope" links the group to a privilege).</li>
+<li>Settings &gt; Technical &gt; Security &gt; Scopes, and Settings &gt;
+Technical &gt; Security &gt; Access Rights.</li>
+<li>On a user form, smart buttons "Groups" and "Access Rights" listing
+everything that applies to that user.</li>
+</ul>
+<h3 id="the-unified-iraccess-model-new-in-200">The unified
+<code>ir.access</code> model (new in 20.0)</h3>
+<p>Older Odoo versions had two mechanisms: "access rights"
+(<code>ir.model.access</code>, per-model create/read/write/delete) and
+"record rules" (<code>ir.rule</code>, domain filters). In 20.0 both are
+replaced by a single model, <code>ir.access</code> ("Access Rights" in
+the menu). Modules declare it in <code>security/ir.access.csv</code>
+with the columns
+<code>id,name,model_id,group_id/id,operation,domain</code>. Real rows
+from the Sales app:</p>
+<div class="sourceCode" id="cb1"><pre
+class="sourceCode csv"><code class="sourceCode csv"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a>sale_order_personal_rule,Personal Orders,sale.order,sales_team.group_sale_salesman,cru,&quot;[&#39;|<span class="va">&#39;,(&#39;user_id&#39;,&#39;=&#39;,user.id),(&#39;user_id&#39;,&#39;=&#39;,False)]&quot;</span></span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a>sale_order_see_all_1,All Orders,sale.order,sales_team.group_sale_manager,crud,</span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a>sale_order_comp_rule,Sales Order multi-company,sale.order,,crud,&quot;[(&#39;company_id&#39;, &#39;in&#39;, company_ids)]&quot;</span></code></pre></div>
+<p>How to read it:</p>
+<ul>
+<li><code>operation</code> is a subset of <code>crud</code> (Create,
+Read, Update, Delete); the form shows four checkboxes.</li>
+<li><strong>With a group</strong> the row is a
+<strong>Permission</strong> (green ribbon): it grants the operations,
+limited to records matching its domain. Permissions are combined with OR
+- a user in several groups gets the union.</li>
+<li><strong>Without a group</strong> the row is a
+<strong>Restriction</strong> (orange ribbon): it applies to everyone and
+cannot be bypassed. Restrictions are combined with AND.</li>
+<li><strong>Default deny</strong>: if no permission covers an operation,
+it is refused. The error message even lists which groups would allow
+it.</li>
+<li>Domains can use <code>user</code>, <code>company_id</code>,
+<code>company_ids</code> and <code>time</code>.</li>
+</ul>
+<p>So above, a salesperson can create/read/update only their own or
+unassigned orders, a manager can do everything, and nobody sees orders
+of companies they have not activated.</p>
+<p>Standard rows (those coming from a module) are read-only. Their form
+has a "Customize" button that archives the original and opens an
+editable copy - so your change is visible and reversible (filter
+"Custom" in the list).</p>
+<p><strong>When you need a developer.</strong> Choosing an access level
+per app is pure consultant work. Writing or customizing
+<code>ir.access</code> domains is technically possible in the UI, but
+involves domain syntax, interactions between OR-ed permissions and
+AND-ed restrictions, and performance; mistakes either leak data or block
+users. Ask a developer (or at least have one review) when a requirement
+says "users must only see records where...", and ship such rules in a
+module so they are versioned and tested.</p>
+<h3 id="passwords-2fa-and-logging-in-as-someone-else">Passwords, 2FA and
+logging in as someone else</h3>
+<ul>
+<li>Each user changes their password from their preferences (Security
+tab, "Change password"); administrators can reset it from the user
+list.</li>
+<li><strong>Two-factor authentication</strong> (2FA) comes from
+<code>auth_totp</code>: each user can click "Enable 2FA" on their
+Security tab and use an authenticator app. With
+<code>auth_totp_mail</code> the General Settings gain "Enforce
+two-factor authentication" with the policy "Employees only" or "All
+users".</li>
+<li><strong>"Log in as another user"</strong> does not exist as a UI
+feature in Community 20.0. What exists is "Become Superuser" in the
+developer tools menu and "Log in as superuser" on the login page in
+developer mode - for administrators troubleshooting, not for
+impersonating a colleague. To test what a user sees, use a test user
+with the same access levels.</li>
+</ul>
+<p><strong>Maple Seating example.</strong> Showroom cashiers: role User,
+only Point of Sale access, allowed company Retail. B2B sales reps: Sales
+"User: Own Documents Only". Sales manager: Sales "Administrator". Key
+customers get portal access to download their invoices.</p>
+<p><strong>Pitfall.</strong> Giving everyone "Administrator" to "save
+time". It exposes all settings and data, and makes it impossible to test
+real user experience before go-live.</p>
+<h2 id="3-general-settings-and-developer-mode">3. General settings and
+developer mode</h2>
+<p><strong>What it is.</strong> The Settings app (Settings &gt; General
+Settings) gathers configuration per app: each installed app adds its own
+section. Many checkboxes simply activate a group (for example "Units of
+Measure &amp; Packagings") or install a module.</p>
+<p><strong>Developer mode</strong> (also called debug mode) shows
+technical menus and tools. Activate it with "Activate the developer
+mode" at the bottom of General Settings, or by adding
+<code>?debug=1</code> to the URL (for example
+<code>http://localhost:8069/odoo?debug=1</code>). It unlocks:</p>
+<ul>
+<li>The Settings &gt; Technical menu (views, actions, fields, sequences,
+scheduled actions, security, email templates, activity types...).</li>
+<li>The Groups menu and group details on users.</li>
+<li>A bug icon menu on every screen with: "Fields" of the model, "Access
+Rights" of the model, "Filters", "Action", the current "View", "Data"
+and "Metadata" of a record (including its external ID), "Set Default
+Values", "Attachments", "Become Superuser", "Leave Debug Mode".</li>
+<li>Field technical names when hovering a field label.</li>
+</ul>
+<p><strong>Maple Seating example.</strong> The consultant works in
+developer mode; end users never need it.</p>
+<p><strong>Pitfall.</strong> Developer mode makes it easy to change
+technical records (views, actions) that will be overwritten or conflict
+on upgrade. Look freely, change carefully.</p>
+<h2
+id="4-languages-translations-currencies-countries-units-of-measure">4.
+Languages, translations, currencies, countries, units of measure</h2>
+<p><strong>Languages.</strong> Settings &gt; General Settings &gt;
+Languages block: "Add Languages" and "Manage Languages" (also Settings
+&gt; Translations &gt; Languages in developer mode). Each user and each
+contact has a language; documents and emails to a customer are rendered
+in the contact's language. Translatable fields (product names, email
+template bodies) show a language button in the form to enter each
+translation.</p>
+<p><strong>Currencies.</strong> Currencies (<code>res.currency</code>)
+and their rates live in Invoicing (or Accounting) &gt; Configuration
+&gt; Accounting &gt; Currencies when the accounting app is installed.
+Activating a second currency enables multi-currency; rates must be kept
+up to date.</p>
+<p><strong>Countries.</strong> Contacts &gt; Configuration &gt;
+Localization &gt; Countries (and Country Group). Country records drive
+address format, states and, through the fiscal localization, taxes.</p>
+<p><strong>Units of measure.</strong> Enable "Units of Measure &amp;
+Packagings" in the Inventory settings; then Inventory &gt; Configuration
+&gt; Products &gt; "Units &amp; Packagings". In 20.0 a unit is defined
+relative to a "Reference Unit" with a "Contains" quantity (for example
+"Pack of 6" contains 6 Units).</p>
+<p><strong>Maple Seating example.</strong> Install French for Canadian
+customers, activate CAD and USD next to the company currency, and create
+a unit "Pallet of 10" (contains 10 Units) for B2B shipments of
+chairs.</p>
+<p><strong>Pitfall.</strong> Changing units or currencies after
+transactions exist. Decide them before go-live; most cannot be changed
+once used.</p>
+<h2 id="5-data-import-and-export">5. Data import and export</h2>
+<p><strong>What it is.</strong> The <code>base_import</code> module adds
+an "Import" entry to the gear (actions) menu of list and kanban views.
+It accepts <code>.csv</code>, <code>.xls</code>, <code>.xlsx</code>,
+<code>.xlsm</code> and <code>.ods</code>. Several apps provide a
+ready-made template on the import screen ("Template for Contacts",
+"Template for Quotations", product templates...). Under Settings &gt;
+General Settings &gt; Permissions (developer mode), "Import &amp;
+Export" controls this feature.</p>
+<p><strong>How.</strong></p>
+<ol type="1">
+<li>Open the list (for example Contacts), gear menu &gt; Import, then
+"Upload" the file.</li>
+<li>Odoo maps each column to a field; fix unmapped columns. For
+relations, choose what to do under "When a value cannot be
+matched".</li>
+<li>Click "Test" first, read the messages, then "Import". Large files
+can be imported in batches ("Batch size").</li>
+</ol>
+<p><strong>External IDs.</strong> Every record can have an
+<strong>external ID</strong> (XML ID), a stable text key like
+<code>__import__.cust_0042</code> or
+<code>sale.email_template_edi_sale</code>. Use an <code>id</code> column
+in your file: if the ID already exists, the row <strong>updates</strong>
+that record; otherwise it creates it and stores the ID. This is how you
+re-import corrections without creating duplicates. In developer mode,
+Settings &gt; Technical &gt; Sequences &amp; Identifiers &gt; External
+Identifiers lists them.</p>
+<p><strong>Importing relations.</strong> For a many2one column (for
+example a contact's company or a product's category) you can match by
+name (<code>Category</code>), by external ID
+(<code>Category/External ID</code>) or by database ID
+(<code>Category/Database ID</code>). External IDs are the most reliable.
+One-to-many lines (order lines) go on extra rows below the parent row,
+with the parent columns left empty.</p>
+<p><strong>Exporting.</strong> Select records in a list, then gear menu
+&gt; Export. The export dialog lets you pick fields, save an export
+template, and choose the format. The switch "Updatable fields only"
+produces an <strong>import-compatible export</strong>: column headers
+and values that can be re-imported (with the <code>id</code> column).
+The standard way to mass-update is: export with "Updatable fields only",
+edit in a spreadsheet, re-import.</p>
+<p><strong>Typical go-live import order</strong> (details in <a
+href="09-implementation-methodology.html">09 - Implementation
+Methodology</a>): companies and settings, users, chart of accounts and
+taxes (usually from the localization), contacts (companies first, then
+people), product categories, products and units, pricelists, vendor
+prices, then opening balances: stock quantities, open receivables and
+payables, open orders.</p>
+<p><strong>Maple Seating example.</strong> Import 800 B2B customers from
+the old CRM with an <code>id</code> column like
+<code>legacy_cust_&lt;number&gt;</code>, then products with
+<code>Product Category/External ID</code>. A week later, re-import the
+corrected file - same IDs, so records are updated, not duplicated.</p>
+<p><strong>Pitfall.</strong> Importing without external IDs, then
+re-importing: you get duplicates. And never import into production
+before a full test import on a copy.</p>
+<h2 id="6-customizing-views-without-code">6. Customizing views without
+code</h2>
+<p><strong>List view optional columns.</strong> Many list views have
+extra columns hidden by default; the toggle icon at the right end of the
+column header row shows or hides them, per user.</p>
+<p><strong>Filters, group by, favorites.</strong> The search bar
+dropdown has three columns: "Filters" (including "Custom Filter..." to
+build any domain), "Group By" (including custom grouping) and
+"Favorites". "Save search" stores the current filters and grouping under
+a name, optionally as "Default filter". Favorites are
+<code>ir.filters</code> records; in developer mode (Settings &gt;
+Technical &gt; User Interface &gt; User-defined Filters) you can share
+one with specific users, or with everyone by leaving "Users" empty.</p>
+<p><strong>Dashboards.</strong> The <code>spreadsheet_dashboard</code>
+module adds a Dashboards app with ready-made spreadsheet dashboards (for
+example Sales, installed automatically with <code>sale</code>).
+Dashboards &gt; Configuration &gt; Dashboards lets you publish/unpublish
+dashboards and restrict them by "Access Groups" and "Companies".
+Creating or editing dashboard spreadsheets requires the spreadsheet
+editor, which is not in this repository (Enterprise only).</p>
+<p><strong>Properties fields.</strong> Properties are light, dynamic
+fields that users add without developer mode, stored in a single JSON
+field. Their definition belongs to a "parent" record, so different
+records can have different properties:</p>
+<ul>
+<li>Products: defined per product category ("Product Properties").</li>
+<li>CRM leads: defined per sales team; project tasks: per project;
+transfers: per operation type.</li>
+<li>Contacts: one global definition for all contacts (via
+<code>properties.base.definition</code>).</li>
+</ul>
+<p>Use the form's gear menu "Edit Properties", then "Add Property".
+Properties can be searched and grouped on, but they are not real
+database columns, so they cannot be used everywhere a regular field can
+(for example in complex reports or <code>ir.access</code> domains).</p>
+<p><strong>Custom fields (developer mode).</strong> Settings &gt;
+Technical &gt; Database Structure &gt; Fields (or the "Fields" item of
+the bug menu) lets you create a real field; its name must start with
+<code>x_</code>. You then still need to place it on a view, which means
+editing a view arch - XML - in Settings &gt; Technical &gt; User
+Interface &gt; Views.</p>
+<p>Why be careful: custom fields and inherited views created in the UI
+are not in any module, so they are not versioned, not tested, not
+reviewed, and can break when the standard view they extend changes in an
+upgrade. Prefer properties for "just information" fields; prefer a small
+custom module (or Studio, Enterprise only) when a field drives logic or
+appears on many views.</p>
+<p><strong>Maple Seating example.</strong> Product category "Office
+Chairs" gets properties "Seat fabric", "Max user weight (kg)" and
+"Armrest type". Sales reps save a favorite "My open quotes &gt; 5,000"
+and show the optional column "Expiration".</p>
+<p><strong>Pitfall.</strong> Using properties for data you will need in
+accounting reports or automation conditions. If it matters to processes,
+it deserves a real field.</p>
+<h2 id="7-automation-without-code">7. Automation without code</h2>
+<h3 id="automation-rules-base_automation">Automation rules
+(<code>base_automation</code>)</h3>
+<p><strong>What it is.</strong> "If this happens on a record, do that."
+Settings &gt; Technical &gt; Automation &gt; Automation Rules. A rule
+has a model, a <strong>trigger</strong>, optional conditions, and one or
+more <strong>actions</strong>. Triggers verified in 20.0:</p>
+<table>
+<thead>
+<tr>
+<th>Group</th>
+<th>Triggers</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Values</td>
+<td>Stage is set to, User is set, Tag is added, State is set to,
+Priority is set to</td>
+</tr>
+<tr>
+<td>Lifecycle</td>
+<td>On create, On create and edit, On update (deprecated), On archived,
+On unarchived, On deletion</td>
+</tr>
+<tr>
+<td>UI</td>
+<td>On UI change (form edits before saving; code actions only)</td>
+</tr>
+<tr>
+<td>Time-based</td>
+<td>Based on date field, After creation, After last update (with Delay,
+Delay unit, Delay mode)</td>
+</tr>
+<tr>
+<td>Messages</td>
+<td>On incoming message, On outgoing message (models with chatter)</td>
+</tr>
+<tr>
+<td>External</td>
+<td>On webhook (Odoo exposes a URL; external systems call it)</td>
+</tr>
+</tbody>
+</table>
+<p>Conditions: "Before Update Domain" (record must match before the
+change) and "Apply on" (must match after). Time-based rules run through
+the scheduled action "Automation Rules: check and execute".</p>
+<p>Actions are server actions, with types: Update Record, Create Record,
+Duplicate Record, Execute Code, Send Webhook Notification, Multi
+Actions, plus (from <code>mail</code>) Send Message (emails using a
+template), Log Note, Add Followers, Remove Followers, Create Activity,
+and (from <code>sms</code>) Send SMS.</p>
+<h3 id="server-actions-scheduled-actions">Server actions, scheduled
+actions</h3>
+<ul>
+<li><strong>Server actions</strong> (<code>ir.actions.server</code>,
+Settings &gt; Technical &gt; Actions &gt; Server Actions) are the
+reusable "do that" part. With "Create Contextual Action" a server action
+appears in the gear menu of the model's views, so users can run it on
+selected records ("Run" tests it manually).</li>
+<li><strong>Scheduled actions</strong> (<code>ir.cron</code>, Settings
+&gt; Technical &gt; Automation &gt; Scheduled Actions) run a server
+action periodically ("Execute Every" N minutes/hours/days...). "Run
+Manually" helps testing.</li>
+</ul>
+<p>"Execute Code" is Python: it is a developer tool, even if it is typed
+in a form.</p>
+<h3 id="email-templates-and-activities">Email templates and
+activities</h3>
+<ul>
+<li><strong>Email templates</strong> (<code>mail.template</code>,
+Settings &gt; Technical &gt; Email &gt; Email Templates) define subject,
+recipients, body and attached reports for a model ("Applies to").
+Subject and recipient fields accept placeholders like
+<code>{{ object.name }}</code>; in the body editor, type <code>/</code>
+and choose "Field" ("Insert a field") to insert dynamic values. Standard
+templates exist, for example the quotation email of Sales.</li>
+<li><strong>Activity types</strong> (Settings &gt; Technical &gt;
+Activities &gt; Activity Types) define to-dos like Call, Email, Upload
+Document, with default delays and chaining. <strong>Activity
+plans</strong> (Activity Plans) schedule several activities in one click
+(for example an onboarding checklist).</li>
+</ul>
+<p><strong>Maple Seating example.</strong> Rule on Sales Order, trigger
+"State is set to" Sales Order, "Apply on" orders with an amount above
+10,000: action Create Activity "Call" for the account manager to confirm
+the delivery slot, plus Add Followers (the production planner). A second
+rule, "Based on date field" = Expiration, delay -3 days, sends the
+"quote expires soon" email template.</p>
+<p><strong>Pitfall.</strong> Chains of rules triggering each other, and
+time-based rules on huge models. Document every rule (the "Description"
+field) and test on a copy.</p>
+<h2 id="8-reports-and-documents">8. Reports and documents</h2>
+<ul>
+<li><strong>Document layout.</strong> Settings &gt; General Settings
+&gt; Companies block &gt; "Configure Document Layout": layout, font,
+colors, logo, header tagline, footer, company details, paper format -
+per company. In developer mode, "Edit Layout" opens the underlying view
+(that is code) and "Preview Document" shows a sample.</li>
+<li><strong>Report templates.</strong> Each printable document is a
+report action (<code>ir.actions.report</code>), listed in Settings &gt;
+Technical &gt; Reporting &gt; Reports. Changing its content means
+editing QWeb templates: developer work.</li>
+<li><strong>Paper formats.</strong> Settings &gt; Technical &gt;
+Reporting &gt; Paper Format: paper size, orientation, margins, header
+spacing, DPI.</li>
+</ul>
+<p><strong>Maple Seating example.</strong> Main company uses the
+maple-red primary color and the factory address; Retail uses the same
+layout with its own logo and showroom address in the footer.</p>
+<p><strong>Pitfall.</strong> Editing the layout view directly to "just
+move the logo" - the change is lost or conflicts on upgrade. Use the
+layout options first.</p>
+<h2 id="9-sequences">9. Sequences</h2>
+<p><strong>What it is.</strong> A sequence (<code>ir.sequence</code>)
+generates document numbers: Settings &gt; Technical &gt; Sequences &amp;
+Identifiers &gt; Sequences. Fields include Prefix, Suffix, "Sequence
+Size" (padding), "Step", "Next Number", "Implementation" (Standard or No
+gap), Company, and subsequences per date range. Prefixes can contain
+date codes such as <code>%(year)s</code>, <code>%(y)s</code>,
+<code>%(month)s</code>.</p>
+<p>Sales orders use the sequence with code <code>sale.order</code>
+(prefix <code>S</code>, size 5, giving S00001). Invoices are different:
+their numbers are computed per journal from the previous invoice
+(sequence mixin), not from <code>ir.sequence</code>, and changing them
+is an accounting decision.</p>
+<p><strong>Maple Seating example.</strong> Main company quotes become
+<code>MS/%(year)s/00001</code>; create a second sequence with the same
+code restricted to Retail with prefix <code>MSR/</code>.</p>
+<p><strong>Pitfall.</strong> Lowering "Next Number" below already-used
+numbers creates duplicates; legal documents often require gapless
+numbering.</p>
+<h2 id="10-studio-enterprise-only">10. Studio (Enterprise only)</h2>
+<p>Studio (<code>web_studio</code>, not present in this repository) is a
+drag-and-drop editor for fields, views, reports, automation and even new
+apps. It speeds up the same customizations as developer mode, with the
+same long-term costs: everything built is customization to maintain and
+to check on each upgrade.</p>
+<h2 id="hands-on-exercises">Hands-on exercises</h2>
+<p>Start a fresh database with demo data:</p>
+<div class="sourceCode" id="cb2"><pre
+class="sourceCode bash"><code class="sourceCode bash"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="ex">./odoo-bin</span> <span class="at">-d</span> consult <span class="at">--with-demo</span> <span class="at">-i</span> sale_management,stock,contacts,base_automation,spreadsheet_dashboard</span></code></pre></div>
+<p>Log in as <code>admin</code> / <code>admin</code>. Demo users include
+<code>demo</code> / <code>demo</code> (Marc Demo) and
+<code>portal</code> / <code>portal</code>.</p>
+<ol type="1">
+<li><strong>Second company.</strong> Rename "My Company" to Maple
+Seating Co.; create Maple Seating Retail. Give Marc Demo both companies,
+default Retail. <em>Expected result:</em> logged in as
+<code>demo</code>, a company switcher appears in the top bar and Retail
+is active.</li>
+<li><strong>Access levels.</strong> As admin, set Marc Demo's Sales
+access to "User: Own Documents Only". Log in as <code>demo</code> and
+open Sales &gt; Orders &gt; Orders. <em>Expected result:</em> only
+orders where Marc is salesperson (or none assigned) are listed.</li>
+<li><strong>Read <code>ir.access</code>.</strong> Activate developer
+mode, open Settings &gt; Technical &gt; Security &gt; Access Rights,
+filter Model = Sales Order, group by Type. <em>Expected result:</em> you
+see Permission rows (with groups) and the Restriction "Sales Order
+multi-company" (no group). Explain in one sentence each why a manager
+sees all orders but never another company's.</li>
+<li><strong>Import with external IDs.</strong> Export three contacts
+with "Updatable fields only" (XLSX), change their phone numbers,
+re-import with "Test" then "Import". <em>Expected result:</em> "3
+records successfully imported", the contacts are updated and no
+duplicates exist.</li>
+<li><strong>Properties.</strong> On product category "All" (or a new
+"Office Chairs" category), use "Edit Properties" on a product form to
+add "Seat fabric" (selection: Mesh, Leather, Fabric). <em>Expected
+result:</em> every product of that category shows the property; you can
+group products by it.</li>
+<li><strong>Saved filter.</strong> In Sales, build "Custom Filter..."
+Total &gt; 1,000 and state = Quotation, "Save search" as "Big quotes"
+with "Default filter". <em>Expected result:</em> the Sales list opens
+with that filter applied.</li>
+<li><strong>Automation rule.</strong> Create a rule on Sales Order,
+trigger "State is set to" Sales Order, action Create Activity (type
+To-Do, assigned to the salesperson, summary "Confirm delivery slot").
+Confirm a quotation. <em>Expected result:</em> the order's chatter shows
+the planned activity.</li>
+<li><strong>Sequence.</strong> Change the Sales Order sequence prefix to
+<code>MS/%(year)s/</code> and create a quotation. <em>Expected
+result:</em> the new quotation is numbered like
+<code>MS/2026/000xx</code>.</li>
+</ol>
+<h2 id="decision-guide">Decision guide</h2>
+<p>Consultants follow the order <strong>standard -&gt; configuration
+-&gt; automation -&gt; customization</strong>, and only move down when
+the step above truly cannot meet a <em>validated</em> business need.</p>
+<table>
+<thead>
+<tr>
+<th>Question</th>
+<th>If yes</th>
+<th>Typical tools</th>
+<th>Cost and risk</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Does the standard process already do it, maybe differently?</td>
+<td>Change the process / train users</td>
+<td>Demo, documentation</td>
+<td>Lowest: no maintenance</td>
+</tr>
+<tr>
+<td>Can a setting, master data or access level do it?</td>
+<td>Configure</td>
+<td>Settings, groups, sequences, layouts, templates</td>
+<td>Low: upgraded by Odoo</td>
+</tr>
+<tr>
+<td>Is it "show/track extra info"?</td>
+<td>Light customization</td>
+<td>Properties, optional columns, favorites</td>
+<td>Low</td>
+</tr>
+<tr>
+<td>Is it "when X, do Y" without logic?</td>
+<td>No-code automation</td>
+<td>Automation rules, templates, activities, scheduled actions</td>
+<td>Medium: must be documented and retested</td>
+</tr>
+<tr>
+<td>Does it need new logic, computed fields, record-level security, new
+reports or integrations?</td>
+<td>Custom module by a developer</td>
+<td>Python, XML, <code>ir.access</code> CSV, tests</td>
+<td>High: code review, tests, migration at every upgrade</td>
+</tr>
+</tbody>
+</table>
+<pre class="text"><code>Requirement
+  -&gt; Is it a real business need (not &quot;the old system did it&quot;)? -- no --&gt; drop it
+  -&gt; Standard covers it?               -- yes --&gt; adopt standard, adapt process
+  -&gt; Configuration covers it?          -- yes --&gt; configure, document it
+  -&gt; No-code automation covers it?     -- yes --&gt; automate, document, test
+  -&gt; Otherwise                         --&gt;        specify a custom module (cost x maintenance)</code></pre>
+<p>Costs of customization to tell the client: every custom field, view,
+rule or module must be re-tested and often migrated at each major
+upgrade; it needs someone who understands it after the consultant
+leaves; and UI-made customizations (developer mode or Studio) are not
+versioned. Ask "what does it cost us <em>not</em> to have this?" before
+building it.</p>
+<h2 id="self-check">Self-check</h2>
+<ol type="1">
+<li>In 20.0, what replaces <code>ir.model.access</code> and
+<code>ir.rule</code>?
+<details><summary>Answer</summary>A single model, `ir.access`, declared in `security/ir.access.csv` (columns id, name, model_id, group_id/id, operation, domain) and managed in Settings > Technical > Security > Access Rights.</details>
+</li>
+<li>How are <code>ir.access</code> rows with and without a group
+combined?
+<details><summary>Answer</summary>Rows with a group are permissions, OR-ed together (and across all the user's groups); rows without a group are restrictions applying to everyone, AND-ed together. Anything not permitted is denied.</details>
+</li>
+<li>Where do you choose a user's access level for Sales, and what is a
+"privilege"?
+<details><summary>Answer</summary>On the user form, Access Rights tab: one dropdown per privilege (for example "Sales") listing its groups. A privilege (`res.groups.privilege`, menu "Scopes") groups the access levels of one app.</details>
+</li>
+<li>How do you re-import corrections without creating duplicates?
+<details><summary>Answer</summary>Use an `id` (external ID) column, typically produced by an export with "Updatable fields only". Existing IDs update their records.</details>
+</li>
+<li>When do you prefer a properties field over a custom <code>x_</code>
+field?
+<details><summary>Answer</summary>For informational data that varies by category/team/project and does not drive logic, reports or security. Properties need no developer mode and do not modify views.</details>
+</li>
+<li>Name three automation rule triggers and three action types.
+<details><summary>Answer</summary>Triggers: for example State is set to, On create and edit, Based on date field, On webhook. Actions: Update Record, Create Activity, Send Message, Add Followers, Send Webhook Notification, Execute Code.</details>
+</li>
+<li>Can an administrator "log in as" another user in Community 20.0?
+<details><summary>Answer</summary>No such UI feature exists. There is "Become Superuser" (developer tools) for admin troubleshooting; to test a user's view, use a test user with the same access levels.</details>
+</li>
+<li>Why are invoices not numbered by an <code>ir.sequence</code> you can
+freely edit?
+<details><summary>Answer</summary>Invoice numbers are computed per journal from the previous invoice (sequence mixin in the accounting app); changing them affects legal numbering and is an accounting decision. Sales orders do use `ir.sequence` (code `sale.order`).</details>
+</li>
+</ol>
+<h2 id="further-practice">Further practice</h2>
+<ul>
+<li>Odoo user documentation, "Applications": <a
+href="https://www.odoo.com/documentation/master/applications.html">https://www.odoo.com/documentation/master/applications.html</a>
+(look at the general settings, users and companies, and export/import
+pages).</li>
+<li>Odoo eLearning: <a
+href="https://www.odoo.com/slides">https://www.odoo.com/slides</a>
+(courses on administration and on each app).</li>
+<li>Rebuild exercises 2-3 for Maple Seating Retail: a cashier user who
+can use Point of Sale but cannot see any B2B sales order. Write down
+which access level you chose and which <code>ir.access</code> rows make
+it work.</li>
+<li>Write a one-page "configuration log" for Maple Seating listing every
+setting, automation rule and custom field you created, with the business
+reason. You will reuse it in <a
+href="09-implementation-methodology.html">09 - Implementation
+Methodology</a>.</li>
+</ul>
+</body>
+</html>

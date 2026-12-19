@@ -1,0 +1,1272 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc 3.14" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>04 - Inventory</title>
+  <style>
+    /* Default styles provided by pandoc.
+    ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+    */
+    html {
+      color: #1a1a1a;
+      color: light-dark(#1a1a1a, #fdfdfd);
+      background-color: #fdfdfd;
+      background-color: light-dark(#fdfdfd, #1a1a1a);
+      color-scheme: light dark;
+    }
+    body {
+      margin: 0 auto;
+      max-width: 36em;
+      padding-left: 50px;
+      padding-right: 50px;
+      padding-top: 50px;
+      padding-bottom: 50px;
+      hyphens: auto;
+      overflow-wrap: break-word;
+      text-rendering: optimizeLegibility;
+      font-kerning: normal;
+    }
+    @media (max-width: 600px) {
+      body {
+        font-size: 0.9em;
+        padding: 12px;
+      }
+      h1 {
+        font-size: 1.8em;
+      }
+    }
+    p {
+      margin: 1em 0;
+    }
+    a, a:visited {
+      color: inherit;
+    }
+    img {
+      max-width: 100%;
+    }
+    svg {
+      height: auto;
+      max-width: 100%;
+    }
+    h1, h2, h3, h4, h5, h6 {
+      margin-top: 1.4em;
+    }
+    h5, h6 {
+      font-size: 1em;
+      font-style: italic;
+    }
+    h6 {
+      font-weight: normal;
+    }
+    ol, ul {
+      padding-left: 1.7em;
+      margin-top: 1em;
+    }
+    li > ol, li > ul {
+      margin-top: 0;
+    }
+    blockquote {
+      margin: 1em 0 1em 1.7em;
+      padding-left: 1em;
+      border-left: 2px solid;
+      border-color: #e6e6e6;
+      border-color: light-dark(#e6e6e6, #4c4c4c);
+      color: #606060;
+      color: light-dark(#606060, #b6b6b6);
+    }
+    code {
+      white-space: pre-wrap;
+      font-family: Menlo, Monaco, Consolas, 'Lucida Console', monospace;
+      font-size: 85%;
+      margin: 0;
+      hyphens: manual;
+    }
+    pre {
+      margin: 1em 0;
+      overflow: auto;
+    }
+    pre code {
+      padding: 0;
+      overflow: visible;
+      overflow-wrap: normal;
+    }
+    .sourceCode {
+     background-color: transparent;
+     overflow: visible;
+    }
+    hr {
+      border: none;
+      border-top: 1px solid currentColor;
+      height: 1px;
+      margin: 1em 0;
+    }
+    table {
+      margin: 1em 0;
+      border-collapse: collapse;
+      width: 100%;
+      overflow-x: auto;
+      display: block;
+      font-variant-numeric: lining-nums tabular-nums;
+    }
+    table caption {
+      margin-bottom: 0.75em;
+    }
+    tbody {
+      margin-top: 0.5em;
+      border-top: 1px solid currentColor;
+      border-bottom: 1px solid currentColor;
+    }
+    th {
+      border-top: 1px solid currentColor;
+      padding: 0.25em 0.5em 0.25em 0.5em;
+    }
+    td {
+      padding: 0.125em 0.5em 0.25em 0.5em;
+    }
+    header {
+      margin-bottom: 4em;
+      text-align: center;
+    }
+    #TOC li {
+      list-style: none;
+    }
+    #TOC ul {
+      padding-left: 1.3em;
+    }
+    #TOC > ul {
+      padding-left: 0;
+    }
+    #TOC a:not(:hover) {
+      text-decoration: none;
+    }
+    span.smallcaps{font-variant: small-caps;}
+    em, em em em, em em em em em {
+      font-style: italic;
+    }
+    em em, em em em em {
+      font-style: normal;
+    }
+    div.columns{display: flex; gap: 1.5em;}
+    div.column{flex: auto;}
+    @media screen {
+    div.columns{gap: min(4vw, 1.5em);}
+    div.column{overflow-x: auto;}
+    }
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    /* The extra [class] is a hack that increases specificity enough to
+       override a similar rule in reveal.js */
+    ul.task-list[class]{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      font-size: inherit;
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1.6em;
+      vertical-align: middle;
+    }
+    /* CSS for syntax highlighting */
+    html { -webkit-text-size-adjust: 100%; }
+    pre > code.sourceCode { white-space: pre; position: relative; }
+    pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+    pre > code.sourceCode > span:empty { height: 1.2em; }
+    .sourceCode { overflow: visible; }
+    code.sourceCode > span { color: inherit; text-decoration: inherit; }
+    div.sourceCode { margin: 1em 0; }
+    pre.sourceCode { margin: 0; }
+    @media screen {
+    div.sourceCode { overflow: auto; }
+    }
+    @media print {
+    pre > code.sourceCode { white-space: pre-wrap; }
+    pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+    }
+    pre.numberSource code
+      { counter-reset: source-line 0; }
+    pre.numberSource code > span
+      { position: relative; left: -4em; counter-increment: source-line; }
+    pre.numberSource code > span > a:first-child::before
+      { content: counter(source-line);
+        position: relative; left: -1em; text-align: right; vertical-align: baseline;
+        border: none; display: inline-block;
+        -webkit-touch-callout: none; -webkit-user-select: none;
+        -khtml-user-select: none; -moz-user-select: none;
+        -ms-user-select: none; user-select: none;
+        padding: 0 4px; width: 4em;
+        color: #aaaaaa;
+      }
+    pre.numberSource { margin-left: 3em; border-left: 1px solid #aaaaaa;  padding-left: 4px; }
+    div.sourceCode
+      {   }
+    @media screen {
+    pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+    }
+    code span.al { color: #ff0000; font-weight: bold; } /* Alert */
+    code span.an { color: #60a0b0; font-weight: bold; font-style: italic; } /* Annotation */
+    code span.at { color: #7d9029; } /* Attribute */
+    code span.bn { color: #40a070; } /* BaseN */
+    code span.bu { color: #008000; } /* BuiltIn */
+    code span.cf { color: #007020; font-weight: bold; } /* ControlFlow */
+    code span.ch { color: #4070a0; } /* Char */
+    code span.cn { color: #880000; } /* Constant */
+    code span.co { color: #60a0b0; font-style: italic; } /* Comment */
+    code span.cv { color: #60a0b0; font-weight: bold; font-style: italic; } /* CommentVar */
+    code span.do { color: #ba2121; font-style: italic; } /* Documentation */
+    code span.dt { color: #902000; } /* DataType */
+    code span.dv { color: #40a070; } /* DecVal */
+    code span.er { color: #ff0000; font-weight: bold; } /* Error */
+    code span.ex { } /* Extension */
+    code span.fl { color: #40a070; } /* Float */
+    code span.fu { color: #06287e; } /* Function */
+    code span.im { color: #008000; font-weight: bold; } /* Import */
+    code span.in { color: #60a0b0; font-weight: bold; font-style: italic; } /* Information */
+    code span.kw { color: #007020; font-weight: bold; } /* Keyword */
+    code span.op { color: #666666; } /* Operator */
+    code span.ot { color: #007020; } /* Other */
+    code span.pp { color: #bc7a00; } /* Preprocessor */
+    code span.sc { color: #4070a0; } /* SpecialChar */
+    code span.ss { color: #bb6688; } /* SpecialString */
+    code span.st { color: #4070a0; } /* String */
+    code span.va { color: #19177c; } /* Variable */
+    code span.vs { color: #4070a0; } /* VerbatimString */
+    code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } /* Warning */
+    @media print {
+      html {
+        color-scheme: light only;
+      }
+      html, body, pre, code {
+        background-color: transparent;
+      }
+      body, a, a:visited, blockquote {
+        color: black;
+      }
+      pre, code {
+        padding: 0;
+      }
+      p, h2, h3 {
+        orphans: 3;
+        widows: 3;
+      }
+      h2, h3, h4 {
+        page-break-after: avoid;
+      }
+    }  </style>
+  <style>
+  :root{--fg:#1f2328;--muted:#59636e;--bg:#fff;--code:#f6f8fa;--border:#d1d9e0;--accent:#714b67}
+  @media (prefers-color-scheme:dark){:root{--fg:#e6edf3;--muted:#9198a1;--bg:#0d1117;--code:#161b22;--border:#30363d;--accent:#c39bd3}}
+  html{background:var(--bg);color:var(--fg)}
+  body{font:16px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif;max-width:980px;margin:0 auto;padding:2rem 1.5rem 4rem;background:var(--bg);color:var(--fg)}
+  header#title-block-header{display:none}
+  h1{color:var(--accent);border-bottom:2px solid var(--accent);padding-bottom:.3em}
+  h2{border-bottom:1px solid var(--border);padding-bottom:.25em;margin-top:2.2em}
+  h3{margin-top:1.6em}
+  a{color:var(--accent)}
+  code{font:0.88em ui-monospace,SFMono-Regular,Menlo,monospace;background:var(--code);padding:.15em .35em;border-radius:4px}
+  pre{background:var(--code);border:1px solid var(--border);border-radius:6px;padding:1em;overflow:auto;line-height:1.45}
+  pre code{background:none;padding:0}
+  table{border-collapse:collapse;width:100%;margin:1em 0;display:block;overflow-x:auto}
+  th,td{border:1px solid var(--border);padding:.45em .75em;text-align:left;vertical-align:top}
+  th{background:var(--code)}
+  blockquote{margin:1em 0;padding:.5em 1em;border-left:4px solid var(--accent);color:var(--muted);background:var(--code);border-radius:0 6px 6px 0}
+  blockquote p{margin:.4em 0}
+  nav#TOC{background:var(--code);border:1px solid var(--border);border-radius:6px;padding:.75em 1.25em;margin:1.5em 0}
+  nav#TOC>ul{margin:0;padding-left:1.1em}
+  nav#TOC ul ul{padding-left:1.2em}
+  nav#TOC::before{content:"Contents";font-weight:600;display:block;margin-bottom:.3em}
+  ul.task-list{list-style:none;padding-left:1em}
+  .docnav{font-size:.9em;margin-bottom:1.5em;color:var(--muted)}
+  .docnav a{margin-right:1em}
+  code span.co{color:var(--muted)}
+  </style>
+</head>
+<body>
+<div class="docnav"><a href="README.html"><b>Learning path</b></a><a href="01-erp-and-odoo-basics.html" title="ERP and Odoo Basics">01</a><a href="02-sales-crm.html" title="Sales and CRM">02</a><a href="03-purchase.html" title="Purchase">03</a><a href="04-inventory.html" title="Inventory">04</a><a href="05-accounting.html" title="Accounting and Invoicing">05</a><a href="06-manufacturing.html" title="Manufacturing">06</a><a href="07-other-apps.html" title="Other Apps">07</a><a href="08-configuration-toolkit.html" title="Configuration Toolkit">08</a><a href="09-implementation-methodology.html" title="Implementation Methodology">09</a><a href="10-technical-primer.html" title="Technical Primer for Consultants">10</a><a href="11-capstone-project.html" title="Capstone Project">11</a><a href="reference/ARCHITECTURE.html">Reference</a></div>
+<header id="title-block-header">
+<h1 class="title">04 - Inventory</h1>
+</header>
+<nav id="TOC" role="doc-toc">
+<ul>
+<li><a href="#04---inventory" id="toc-04---inventory">04 - Inventory</a>
+<ul>
+<li><a href="#what-you-will-learn" id="toc-what-you-will-learn">What you
+will learn</a></li>
+<li><a href="#the-business-process" id="toc-the-business-process">The
+business process</a></li>
+<li><a href="#key-concepts" id="toc-key-concepts">Key concepts</a></li>
+<li><a href="#configuration-that-changes-behavior"
+id="toc-configuration-that-changes-behavior">Configuration that changes
+behavior</a></li>
+<li><a href="#typical-client-requirements-and-how-to-meet-them"
+id="toc-typical-client-requirements-and-how-to-meet-them">Typical client
+requirements and how to meet them</a></li>
+<li><a href="#hands-on-exercises" id="toc-hands-on-exercises">Hands-on
+exercises</a></li>
+<li><a href="#questions-clients-ask"
+id="toc-questions-clients-ask">Questions clients ask</a></li>
+<li><a href="#common-mistakes" id="toc-common-mistakes">Common
+mistakes</a></li>
+<li><a href="#self-check" id="toc-self-check">Self-check</a></li>
+<li><a href="#further-practice" id="toc-further-practice">Further
+practice</a></li>
+</ul></li>
+</ul>
+</nav>
+<h1 id="04---inventory">04 - Inventory</h1>
+<blockquote>
+<p>Consultant Path, chapter 4 of 11. Previous: <a
+href="03-purchase.html">03 - Purchase</a>. Next: <a
+href="05-accounting.html">05 - Accounting and Invoicing</a>. Back to the
+<a href="README.html">learning path</a>.</p>
+</blockquote>
+<p>Inventory is the operational heart of most Odoo projects. Sales
+promises goods, Purchase orders goods, Manufacturing transforms goods,
+Accounting values goods - but Inventory is where the goods actually
+move. If you understand this chapter, every other "physical" module
+becomes much easier to configure and to explain.</p>
+<p>All examples use <strong>Maple Seating Co.</strong>, our fictional
+office chair company: it buys seats, wheels and frames, assembles the
+<strong>Ergo Chair</strong> (variants Black / Grey) and the <strong>Task
+Stool</strong> in its workshop, stores everything in one warehouse, and
+sells through quotations, a showroom Point of Sale and an online shop.
+It also sells an <strong>Assembly service</strong> by the hour.</p>
+<h2 id="what-you-will-learn">What you will learn</h2>
+<ul>
+<li>How Odoo models every physical movement as a move of goods
+<strong>from one location to another</strong>, including "virtual"
+locations such as Vendors, Customers and Inventory adjustment.</li>
+<li>The building blocks: product types, units and packagings,
+warehouses, locations, operation types, transfers, stock moves, quants,
+routes and rules.</li>
+<li>How receipts and deliveries can be done in 1, 2 or 3 steps, and how
+replenishment (reordering rules, Buy, Manufacture, MTO, dropship) is
+triggered.</li>
+<li>How to track lots and serial numbers, count stock, scrap damaged
+goods, and choose putaway and removal strategies.</li>
+<li>Why inventory valuation (periodic vs perpetual, standard vs average
+vs FIFO cost) matters to accountants, and how landed costs change
+product cost.</li>
+<li>Which settings change behavior, which client requests are standard,
+and which need customization.</li>
+</ul>
+<h2 id="the-business-process">The business process</h2>
+<h3 id="goods-always-move-between-locations">Goods always move between
+locations</h3>
+<p>The single most important idea in Odoo Inventory: <strong>stock is
+never created or destroyed, it only moves from one location to
+another</strong>. A <em>location</em> is any place where goods can be -
+a shelf, a warehouse zone, but also abstract places such as "the vendor"
+or "the customer".</p>
+<p>Locations of type <strong>Internal</strong> are physical places you
+own (for example <code>WH/Stock</code>). Everything else is a
+<strong>virtual</strong> location used as a counterpart so that every
+movement has a source and a destination:</p>
+<pre><code>                      Maple Seating Co. warehouse (WH)
+  +-----------+      +----------------------------------+      +-------------+
+  |  Vendors  | ---&gt; |            WH/Stock              | ---&gt; |  Customers  |
+  | (virtual) |      |  (internal - real, counted stock)|      |  (virtual)  |
+  +-----------+      +----------------------------------+      +-------------+
+     receipt              ^        |        ^      |               delivery
+                          |        |        |      |
+                          |        v        |      v
+                  +------------------+   +---------------------+
+                  |    Production    |   | Inventory adjustment|
+                  |    (virtual)     |   |   / Scrap (virtual) |
+                  +------------------+   +---------------------+
+              components go in,           counts that find more stock come
+              finished chairs come out    from here; losses and scrap go here</code></pre>
+<p>Examples for Maple Seating:</p>
+<table>
+<thead>
+<tr>
+<th>Event</th>
+<th>Source location</th>
+<th>Destination location</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>200 wheels arrive from a vendor</td>
+<td>Vendors</td>
+<td>WH/Stock</td>
+</tr>
+<tr>
+<td>An Ergo Chair is shipped to a business customer</td>
+<td>WH/Stock</td>
+<td>Customers</td>
+</tr>
+<tr>
+<td>The workshop builds 10 Task Stools</td>
+<td>WH/Stock (components) -&gt; Production, then Production -&gt;
+WH/Stock (stools)</td>
+<td></td>
+</tr>
+<tr>
+<td>A count finds 3 extra seats</td>
+<td>Inventory adjustment</td>
+<td>WH/Stock</td>
+</tr>
+<tr>
+<td>A frame is broken and thrown away</td>
+<td>WH/Stock</td>
+<td>Scrap</td>
+</tr>
+</tbody>
+</table>
+<p>"Quantity on hand" for a product is simply the sum of what sits in
+internal locations. Virtual locations can show negative balances - that
+is normal: the Vendors location goes negative every time you receive
+something.</p>
+<p>The location type is the field <code>usage</code> on
+<code>stock.location</code>, with values Vendor, Virtual (a
+grouping/parent location that cannot hold stock), Internal, Customer,
+Inventory Loss, Production and Transit. The defaults created by Odoo are
+named "Vendors", "Customers", "Inventory adjustment", "Scrap" and
+"Production".</p>
+<h3 id="from-documents-to-physical-moves">From documents to physical
+moves</h3>
+<pre><code>  Sales Order (SO) ----confirm----&gt; Delivery Order  WH/OUT/00012   (operation type: Delivery Orders)
+  Purchase Order (PO) --confirm--&gt; Receipt         WH/IN/00007    (operation type: Receipts)
+  Manufacturing Order (MO) ------&gt; component and finished product moves
+  Manual need -------------------&gt; Internal transfer WH/INT/00003</code></pre>
+<p>A <strong>transfer</strong> (also called a <em>picking</em>, model
+<code>stock.picking</code>) is the document the warehouse worker
+handles. It contains one <strong>stock move</strong>
+(<code>stock.move</code>) per product - "move 5 Ergo Chair Black from
+WH/Stock to Customers". When the worker validates the transfer, the
+moves are done and the <strong>quants</strong>
+(<code>stock.quant</code>, "this quantity of this product sits in this
+location, optionally with this lot") are updated.</p>
+<h3 id="life-of-a-transfer">Life of a transfer</h3>
+<pre><code>  Draft --Mark as To Do--&gt; Waiting --Reserve--&gt; Ready --Validate--&gt; Done
+                             |                   ^
+                             +-- Waiting Another Operation (previous step not done yet)</code></pre>
+<ul>
+<li><strong>Reservation</strong>: when a transfer is confirmed, Odoo
+tries to "reserve" stock - it earmarks specific quants for it so two
+deliveries do not promise the same chair. A transfer whose goods are all
+reserved is <strong>Ready</strong>. If stock is missing it stays
+<strong>Waiting</strong>. The <strong>Reserve</strong> button retries;
+<strong>Unreserve</strong> (in the action menu) releases.</li>
+<li><strong>Backorder</strong>: if Maple ships 8 chairs out of 10
+ordered, validation asks whether to create a <strong>backorder</strong>
+- a new transfer for the remaining 2 - or to cancel the rest ("Create
+Backorder" / "No Backorder").</li>
+</ul>
+<h3 id="multi-step-reception-and-delivery">Multi-step reception and
+delivery</h3>
+<p>By default a warehouse receives and ships in one step. Larger
+operations add intermediate locations:</p>
+<pre><code>Reception  1 step:  Vendors -&gt; WH/Stock
+           2 steps: Vendors -&gt; WH/Input -&gt; WH/Stock
+           3 steps: Vendors -&gt; WH/Input -&gt; WH/Quality Control -&gt; WH/Stock
+
+Delivery   1 step:  WH/Stock -&gt; Customers
+           2 steps: WH/Stock -&gt; WH/Output -&gt; Customers                (pick, then deliver)
+           3 steps: WH/Stock -&gt; WH/Packing Zone -&gt; WH/Output -&gt; Customers  (pick, pack, deliver)</code></pre>
+<p>Each arrow becomes a separate transfer with its own operation type
+(Receipts, Storage, Quality Control, Pick, Pack, Delivery Orders). The
+later steps are "Waiting Another Operation" until the previous one is
+done.</p>
+<h3 id="replenishment-routes-and-rules">Replenishment: routes and
+rules</h3>
+<p>A <strong>route</strong> (<code>stock.route</code>) is a recipe for
+getting goods somewhere; it is made of <strong>rules</strong>
+(<code>stock.rule</code>). A rule says "to get product into location X,
+pull it from Y" (or buy it, or manufacture it). Typical routes:</p>
+<ul>
+<li><strong>Buy</strong> (from <code>purchase_stock</code>): when stock
+is needed, create a Request for Quotation to the product's vendor.</li>
+<li><strong>Manufacture</strong> (from <code>mrp</code>): create a
+Manufacturing Order using the Bill of Materials.</li>
+<li><strong>Replenish on Order (MTO)</strong>: do not take from stock;
+create a dedicated replenishment for each demand (make to order).
+Archived by default.</li>
+<li><strong>Dropship</strong> (from <code>stock_dropshipping</code>):
+the vendor ships directly to the customer, goods never enter your
+warehouse.</li>
+<li><strong>Resupply from another warehouse</strong>: inter-warehouse
+replenishment.</li>
+</ul>
+<p>What triggers the need? Either a demand (a confirmed SO with MTO) or
+a <strong>reordering rule</strong>
+(<code>stock.warehouse.orderpoint</code>): "keep between Min 50 and Max
+200 wheels in WH/Stock". When the forecasted quantity falls below Min,
+Odoo orders enough to reach Max using the product's route.</p>
+<pre><code>  Forecast for &quot;Wheel&quot; drops to 40 (&lt; Min 50)
+        |
+        v
+  Reordering rule -&gt; route &quot;Buy&quot; -&gt; RFQ for 160 wheels to the vendor -&gt; Receipt</code></pre>
+<h2 id="key-concepts">Key concepts</h2>
+<table>
+<thead>
+<tr>
+<th>Concept</th>
+<th>What it means</th>
+<th>Where in Odoo (technical model name)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Product type</td>
+<td>Goods, Service or Combo. Only Goods can move in stock</td>
+<td><code>product.template</code>, field <code>type</code>
+(<code>consu</code>, <code>service</code>, <code>combo</code>)</td>
+</tr>
+<tr>
+<td>Track Inventory</td>
+<td>Checkbox on Goods: if set, Odoo keeps quantities on hand. If not,
+goods move but stock is not tracked</td>
+<td><code>product.template.is_storable</code></td>
+</tr>
+<tr>
+<td>Tracking</td>
+<td>With Lots &amp; Serial Numbers enabled, replaces the checkbox: None
+/ By Quantity / By Lots / By Unique Serial Number</td>
+<td><code>product.template.store_by</code>, <code>tracking</code></td>
+</tr>
+<tr>
+<td>Unit of measure</td>
+<td>Unit used for stock (e.g. Units, kg). Units are defined relative to
+a reference unit</td>
+<td><code>uom.uom</code>; <code>product.template.uom_id</code></td>
+</tr>
+<tr>
+<td>Packagings</td>
+<td>Extra units for a product (e.g. "Pack of 4") usable on sales</td>
+<td><code>product.template.uom_ids</code> (also
+<code>uom.uom</code>)</td>
+</tr>
+<tr>
+<td>Vendor unit</td>
+<td>Unit in which a vendor sells to you, on the vendor price line</td>
+<td><code>product.supplierinfo.uom_id</code></td>
+</tr>
+<tr>
+<td>Warehouse</td>
+<td>A physical site with its locations, operation types and routes</td>
+<td><code>stock.warehouse</code></td>
+</tr>
+<tr>
+<td>Location</td>
+<td>A place goods can be, internal or virtual</td>
+<td><code>stock.location</code> (<code>usage</code>)</td>
+</tr>
+<tr>
+<td>Operation type</td>
+<td>Kind of transfer (Receipts, Delivery Orders, Internal Transfers,
+Pick...) with its defaults and sequence</td>
+<td><code>stock.picking.type</code></td>
+</tr>
+<tr>
+<td>Transfer</td>
+<td>Document grouping moves for one operation (receipt, delivery,
+internal)</td>
+<td><code>stock.picking</code></td>
+</tr>
+<tr>
+<td>Stock move</td>
+<td>Movement of one product quantity from a source to a destination</td>
+<td><code>stock.move</code></td>
+</tr>
+<tr>
+<td>Move line</td>
+<td>Detailed line: exact location, lot, package, done quantity</td>
+<td><code>stock.move.line</code></td>
+</tr>
+<tr>
+<td>Quant</td>
+<td>Quantity of a product in a location (and lot/package) right now</td>
+<td><code>stock.quant</code></td>
+</tr>
+<tr>
+<td>Reservation</td>
+<td>Earmarking quants for a transfer</td>
+<td><code>stock.quant.reserved_quantity</code></td>
+</tr>
+<tr>
+<td>Backorder</td>
+<td>Transfer created for the remaining quantity of a partially done
+transfer</td>
+<td><code>stock.picking.backorder_id</code></td>
+</tr>
+<tr>
+<td>Route / Rule</td>
+<td>Replenishment recipe and its steps (pull, push, buy,
+manufacture)</td>
+<td><code>stock.route</code>, <code>stock.rule</code></td>
+</tr>
+<tr>
+<td>Reordering rule</td>
+<td>Min/Max rule triggering replenishment</td>
+<td><code>stock.warehouse.orderpoint</code></td>
+</tr>
+<tr>
+<td>Lot / Serial number</td>
+<td>Identifier for a batch or a single unit</td>
+<td><code>stock.lot</code></td>
+</tr>
+<tr>
+<td>Package</td>
+<td>Physical container (box, pallet) holding products</td>
+<td><code>stock.package</code>, <code>stock.package.type</code></td>
+</tr>
+<tr>
+<td>Putaway rule</td>
+<td>"When product arrives in X, store it in sublocation Y"</td>
+<td><code>stock.putaway.rule</code></td>
+</tr>
+<tr>
+<td>Removal strategy</td>
+<td>Which stock leaves first: FIFO, LIFO, Closest Location, Least
+Packages, FEFO</td>
+<td><code>product.removal</code></td>
+</tr>
+<tr>
+<td>Scrap</td>
+<td>Removal of damaged goods to a Scrap location (a stock move flagged
+as scrap)</td>
+<td><code>stock.move</code> with <code>is_scrap</code></td>
+</tr>
+<tr>
+<td>Landed cost</td>
+<td>Extra costs (freight, customs) added to the cost of received
+goods</td>
+<td><code>stock.landed.cost</code></td>
+</tr>
+<tr>
+<td>Delivery method</td>
+<td>Carrier/shipping method and its pricing</td>
+<td><code>delivery.carrier</code></td>
+</tr>
+</tbody>
+</table>
+<h2 id="configuration-that-changes-behavior">Configuration that changes
+behavior</h2>
+<p>All settings below are in <strong>Inventory &gt; Configuration &gt;
+Settings</strong> unless noted.</p>
+<table>
+<thead>
+<tr>
+<th>Setting (block)</th>
+<th>Technical name</th>
+<th>What it does</th>
+<th>Enable when</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Storage Locations (Warehouse)</td>
+<td><code>group_stock_multi_locations</code> (group
+<code>stock.group_stock_multi_locations</code>)</td>
+<td>Lets you create sublocations (racks, bins) and shows locations on
+transfers. Adds <strong>Configuration &gt; Locations</strong></td>
+<td>You want to know <em>where</em> in the warehouse things are</td>
+</tr>
+<tr>
+<td>Multi-Step Routes (Warehouse)</td>
+<td><code>group_stock_adv_location</code> (group
+<code>stock.group_adv_location</code>)</td>
+<td>Shows reception/delivery steps on the warehouse,
+<strong>Routes</strong> and <strong>Rules</strong> menus, and routes on
+products. Automatically enables Storage Locations</td>
+<td>2/3-step flows, custom routes, putaway on many levels</td>
+</tr>
+<tr>
+<td>Lots &amp; Serial Numbers (Traceability)</td>
+<td><code>group_stock_production_lot</code> (group
+<code>stock.group_production_lot</code>)</td>
+<td>Adds the Tracking selection on products and lot/serial entry on
+transfers</td>
+<td>Recalls, warranties, regulated goods</td>
+</tr>
+<tr>
+<td>Expiration Dates (Traceability)</td>
+<td><code>module_product_expiry</code></td>
+<td>Installs <code>product_expiry</code>: expiration, best before,
+removal and alert dates on lots; adds FEFO removal</td>
+<td>Perishables (glue, foam with shelf life)</td>
+</tr>
+<tr>
+<td>Display Lots &amp; Serial Numbers on Delivery Slips</td>
+<td><code>group_lot_on_delivery_slip</code></td>
+<td>Prints lots on delivery slips</td>
+<td>Customers need serials on paperwork</td>
+</tr>
+<tr>
+<td>Display Lots &amp; Serial Numbers on Invoices (Valuation block, from
+<code>stock_account</code>)</td>
+<td><code>group_lot_on_invoice</code></td>
+<td>Prints lots on invoices</td>
+<td>Warranty claims by invoice</td>
+</tr>
+<tr>
+<td>Consignment (Traceability)</td>
+<td><code>group_stock_tracking_owner</code></td>
+<td>Stock owned by someone else stored in your warehouse</td>
+<td>Vendor-owned stock</td>
+</tr>
+<tr>
+<td>Packages (Operations)</td>
+<td><code>group_stock_tracking_lot</code></td>
+<td>Put products in packages (boxes, pallets); adds Package Types</td>
+<td>Pallet/box shipping</td>
+</tr>
+<tr>
+<td>Batch, Wave &amp; Cluster Transfers (Operations)</td>
+<td><code>group_stock_picking_batch</code></td>
+<td>Group transfers into batches for pickers; adds <strong>Operations
+&gt; Jobs</strong></td>
+<td>Many small orders (eCommerce)</td>
+</tr>
+<tr>
+<td>Shipping Policy (Operations)</td>
+<td><code>picking_policy</code> (company default)</td>
+<td>"As soon as possible, with back orders" or "When all products are
+ready". Also on each SO as Shipping Policy</td>
+<td>Customers refuse partial deliveries</td>
+</tr>
+<tr>
+<td>Annual Inventory Date (Operations)</td>
+<td><code>annual_inventory_day</code>,
+<code>annual_inventory_month</code></td>
+<td>Default date of next physical count</td>
+<td>Year-end counts</td>
+</tr>
+<tr>
+<td>Variants (Products)</td>
+<td><code>group_product_variant</code></td>
+<td>Product attributes and variants (Black/Grey)</td>
+<td>Ergo Chair colors</td>
+</tr>
+<tr>
+<td>Units of Measure &amp; Packagings (Products)</td>
+<td><code>group_uom</code> (group <code>uom.group_uom</code>)</td>
+<td>Several units and packagings; adds <strong>Configuration &gt; Units
+&amp; Packagings</strong></td>
+<td>Buy wheels by box of 50, sell by unit</td>
+</tr>
+<tr>
+<td>Delivery Methods (Shipping)</td>
+<td><code>module_delivery</code></td>
+<td>Installs carrier/shipping pricing; with Sales it brings
+<code>stock_delivery</code></td>
+<td>You charge shipping</td>
+</tr>
+<tr>
+<td>Landed Costs (Valuation, from <code>stock_account</code>)</td>
+<td><code>module_stock_landed_costs</code></td>
+<td>Installs <code>stock_landed_costs</code></td>
+<td>Imported components with freight/customs</td>
+</tr>
+<tr>
+<td>Dropshipping (Logistics)</td>
+<td><code>module_stock_dropshipping</code></td>
+<td>Installs <code>stock_dropshipping</code> and the Dropship route</td>
+<td>Vendor ships directly to customer</td>
+</tr>
+<tr>
+<td>Replenish on Order (MTO) (Logistics)</td>
+<td><code>replenish_on_order</code></td>
+<td>Unarchives the MTO route</td>
+<td>Custom chairs built per order</td>
+</tr>
+<tr>
+<td>Horizon (Advanced Scheduling)</td>
+<td><code>horizon_days</code></td>
+<td>Reordering rules look this many days ahead</td>
+<td>Long vendor lead times</td>
+</tr>
+<tr>
+<td>Barcode Scanner</td>
+<td><code>module_stock_barcode</code></td>
+<td>Barcode app <strong>(Enterprise only)</strong></td>
+<td>Scanning in the warehouse</td>
+</tr>
+<tr>
+<td>Quality</td>
+<td><code>module_quality_control</code></td>
+<td>Quality checks <strong>(Enterprise only)</strong></td>
+<td>Inspections at reception</td>
+</tr>
+</tbody>
+</table>
+<p>Other places that change behavior:</p>
+<ul>
+<li><strong>Warehouse form</strong> (Inventory &gt; Configuration &gt;
+Warehouses), tab <em>Warehouse Configuration</em>: <strong>Incoming
+Shipments</strong> (<code>reception_steps</code>: Receive and Store (1
+step) / Receive then Store (2 steps) / Receive, Quality Control, then
+Store (3 steps)), <strong>Outgoing Shipments</strong>
+(<code>delivery_steps</code>: Deliver (1 step) / Pick then Deliver (2
+steps) / Pick, Pack, then Deliver (3 steps)), plus "Buy to resupply"
+(<code>buy_to_resupply</code>), "Manufacture to resupply"
+(<code>manufacture_to_resupply</code>) and <strong>Resupply
+From</strong> other warehouses (<code>resupply_wh_ids</code>). The steps
+fields need Multi-Step Routes.</li>
+<li><strong>Operation type</strong> (Inventory &gt; Configuration &gt;
+Operations Types): <strong>Reservation Method</strong>
+(<code>reservation_method</code>: At Confirmation / Manually / Before
+scheduled date) and <strong>Create Backorder</strong>
+(<code>create_backorder</code>: Ask / Always / Never).</li>
+<li><strong>Product category</strong> (Inventory &gt; Configuration &gt;
+Categories): <strong>Force Removal Strategy</strong>
+(<code>removal_strategy_id</code>), routes (with Multi-Step Routes),
+<strong>Reserve Packagings</strong>
+(<code>packaging_reserve_method</code>), and an <em>Accounting</em> tab
+(visible to accounting users) with <strong>Inventory Valuation</strong>
+(<code>property_valuation</code>) and <strong>Costing Method</strong>
+(<code>property_cost_method</code>).</li>
+<li><strong>Location form</strong>: <strong>Removal Strategy</strong>
+(<code>removal_strategy_id</code>) per location.</li>
+<li><strong>Product form</strong>, <em>Inventory</em> tab: routes (Buy,
+Manufacture, MTO, Dropship checkboxes), traceability, descriptions
+printed on receipts and delivery orders.</li>
+</ul>
+<h3 id="inventory-valuation-stock_account">Inventory valuation
+(stock_account)</h3>
+<p><code>stock_account</code> installs automatically when both Inventory
+and Invoicing/Accounting are installed. It gives stock a monetary
+value.</p>
+<ul>
+<li><strong>Costing method</strong> (<code>property_cost_method</code>
+on the category): <strong>Standard Price</strong> (fixed cost you
+maintain), <strong>Average Cost (AVCO)</strong> (weighted average
+recalculated at each receipt) or <strong>First In First Out
+(FIFO)</strong> (each outgoing unit is valued at the cost of the oldest
+remaining receipt; added by <code>stock_account</code>).</li>
+<li><strong>Inventory valuation</strong>
+(<code>property_valuation</code>): <strong>Periodic (at
+closing)</strong> - accounting entries for stock are <em>suggested</em>
+in an inventory valuation report at closing time; or <strong>Perpetual
+(at invoicing)</strong> - an accounting entry valuing inventory is
+created automatically when products are billed or invoiced. These are
+the labels and help texts in 20.0; older Odoo versions called this
+"Manual" vs "Automated" and posted entries at each stock move, so do not
+reuse old-version tutorials blindly. Company defaults are
+<code>res.company.inventory_valuation</code> and
+<code>cost_method</code>.</li>
+</ul>
+<p>Why accountants care: inventory is an asset on the balance sheet, and
+its cost becomes "cost of goods sold" when sold. The costing method
+decides the margin on each chair; the valuation mode decides whether the
+books follow stock automatically or are adjusted at closing. Changing
+the costing method on a category with stock triggers a revaluation -
+plan it with the accountant, ideally at a period end.</p>
+<p><strong>Landed costs</strong> (<code>stock_landed_costs</code>):
+products flagged "Is a Landed Cost" (<code>landed_cost_ok</code>) - for
+example "Sea freight" - can be allocated on receipts with a split method
+(Equal, By Quantity, By Current Cost, By Weight, By Volume). Buttons on
+the landed cost form: <strong>Compute</strong>, then
+<strong>Validate</strong>. Menu: Inventory &gt; Operations &gt;
+Adjustments &gt; Landed Costs.</p>
+<h2 id="typical-client-requirements-and-how-to-meet-them">Typical client
+requirements and how to meet them</h2>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>Maple Seating requirement</th>
+<th>Standard Odoo answer</th>
+<th>Customization?</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>"We must know how many Ergo Chairs Black and Grey we have,
+separately."</td>
+<td>Enable Variants; each variant is a <code>product.product</code> with
+its own stock. Product type Goods, Track Inventory checked.</td>
+<td>No</td>
+</tr>
+<tr>
+<td>2</td>
+<td>"We buy wheels in boxes of 50 but use them one by one."</td>
+<td>Enable Units of Measure &amp; Packagings; stock unit Units, create a
+unit "Box of 50" relative to Units and use it on the vendor price line
+(<code>product.supplierinfo.uom_id</code>).</td>
+<td>No</td>
+</tr>
+<tr>
+<td>3</td>
+<td>"Every finished Ergo Chair has a serial number for the 5-year
+warranty."</td>
+<td>Enable Lots &amp; Serial Numbers, Tracking = By Unique Serial Number
+on the chair; serials entered when the MO or receipt is done; optional
+printing on delivery slip/invoice.</td>
+<td>No</td>
+</tr>
+<tr>
+<td>4</td>
+<td>"Never run out of wheels: keep 50 to 200 in stock."</td>
+<td>Reordering rule Min 50 / Max 200 with route Buy and a vendor on the
+Purchase tab; review in Inventory &gt; Operations &gt; Procurement &gt;
+Replenishment.</td>
+<td>No</td>
+</tr>
+<tr>
+<td>5</td>
+<td>"Stools are built when stock is low; special-color chairs only when
+ordered."</td>
+<td>Stools: route Manufacture + reordering rule. Special chairs: enable
+Replenish on Order (MTO), tick MTO + Manufacture on that product.</td>
+<td>No</td>
+</tr>
+<tr>
+<td>6</td>
+<td>"Inspect incoming seats before they go to stock."</td>
+<td>Warehouse Incoming Shipments = 3 steps (Input -&gt; Quality Control
+-&gt; Stock). Formal checklists need Quality <strong>(Enterprise
+only)</strong>.</td>
+<td>No (checklists: Enterprise)</td>
+</tr>
+<tr>
+<td>7</td>
+<td>"Pick for online orders, then pack, then ship."</td>
+<td>Outgoing Shipments = Pick, Pack, then Deliver (3 steps); Packages
+setting; optional batch transfers.</td>
+<td>No</td>
+</tr>
+<tr>
+<td>8</td>
+<td>"Our big customer refuses partial deliveries."</td>
+<td>Shipping Policy "When all products are ready" on the SO (default per
+company in settings).</td>
+<td>No</td>
+</tr>
+<tr>
+<td>9</td>
+<td>"Freight and import duties must be in the chair cost."</td>
+<td>Landed Costs with AVCO or FIFO costing, allocated by quantity,
+weight or value.</td>
+<td>No</td>
+</tr>
+<tr>
+<td>10</td>
+<td>"Count the warehouse twice a year without stopping sales."</td>
+<td>Inventory &gt; Operations &gt; Adjustments &gt; Physical Inventory,
+Request a Count by location, enter Counted, Apply. Counts can be done
+zone by zone.</td>
+<td>No</td>
+</tr>
+<tr>
+<td>11</td>
+<td>"Some office desks we resell are shipped directly by the
+vendor."</td>
+<td>Install Dropshipping, tick the Dropship route on those products; SO
+confirmation creates a PO and a Dropship transfer (Vendors -&gt;
+Customers).</td>
+<td>No</td>
+</tr>
+<tr>
+<td>12</td>
+<td>"Block delivery if the customer has unpaid invoices over 60
+days."</td>
+<td>Not standard in Inventory. Credit limits exist on the accounting
+side, but blocking pickings by overdue age needs a customization (or a
+validation rule via Studio, Enterprise only).</td>
+<td>Yes</td>
+</tr>
+</tbody>
+</table>
+<h2 id="hands-on-exercises">Hands-on exercises</h2>
+<p>Create a demo database with everything used in this chapter:</p>
+<div class="sourceCode" id="cb6"><pre
+class="sourceCode bash"><code class="sourceCode bash"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="ex">./odoo-bin</span> <span class="at">-d</span> consult <span class="at">--with-demo</span> <span class="at">-i</span> stock,sale_management,purchase,mrp,stock_account,stock_landed_costs,product_expiry,stock_dropshipping,stock_delivery</span></code></pre></div>
+<p>(<code>stock_account</code>, <code>sale_stock</code>,
+<code>purchase_stock</code> and <code>mrp_account</code> install
+automatically with this set; listing <code>stock_account</code> is
+harmless.) Log in as admin. The demo warehouse has code
+<code>WH</code>.</p>
+<h3 id="exercise-1---products-and-the-location-model">Exercise 1 -
+Products and the location model</h3>
+<ol type="1">
+<li>Inventory &gt; Configuration &gt; Settings: enable
+<strong>Variants</strong>, <strong>Storage Locations</strong> and
+<strong>Units of Measure &amp; Packagings</strong>. Save.</li>
+<li>Inventory &gt; Products &gt; Products &gt; New: "Wheel", Product
+Type <strong>Goods</strong>, check <strong>Track Inventory</strong>. On
+the Purchase tab add vendor "Wood Corner", price 2.00.</li>
+<li>Create "Ergo Chair" (Goods, Track Inventory) with attribute Color =
+Black, Grey (Attributes &amp; Variants tab).</li>
+<li>Create "Assembly service", Product Type
+<strong>Service</strong>.</li>
+<li>Inventory &gt; Configuration &gt; Locations: remove the default
+filter and look for "Vendors", "Customers", "Inventory adjustment",
+"Production", "Scrap".</li>
+</ol>
+<p><strong>Expected result:</strong> two Ergo Chair variants exist; the
+service has no Track Inventory option; you can see the location type of
+each virtual location (Vendor, Customer, Inventory Loss,
+Production).</p>
+<h3 id="exercise-2---receipt-with-backorder">Exercise 2 - Receipt with
+backorder</h3>
+<ol type="1">
+<li>Purchase &gt; New RFQ: vendor Wood Corner, 200 Wheel.
+<strong>Confirm Order</strong>.</li>
+<li>Click <strong>Receive</strong> (or the Receipt smart button). Note
+the source location (Vendors) and destination (WH/Stock).</li>
+<li>Set the received quantity to 150 and click
+<strong>Validate</strong>. Choose <strong>Create
+Backorder</strong>.</li>
+<li>Inventory &gt; Reporting &gt; Moves History: filter on Wheel.</li>
+</ol>
+<p><strong>Expected result:</strong> 150 wheels on hand; a second
+receipt (backorder) for 50 is Ready; Moves History shows a done move
+Vendors -&gt; WH/Stock of 150.</p>
+<h3 id="exercise-3---reservation-and-delivery">Exercise 3 - Reservation
+and delivery</h3>
+<ol type="1">
+<li>Sales &gt; New quotation for "Azure Interior": 5 Ergo Chair (Black).
+Confirm.</li>
+<li>Open the Delivery smart button: the transfer is Waiting (no chairs
+in stock).</li>
+<li>Inventory &gt; Operations &gt; Adjustments &gt; Physical Inventory:
+add a line for Ergo Chair (Black) in WH/Stock, Counted = 3, click
+<strong>Apply</strong> (confirm the adjustment reference).</li>
+<li>Back on the delivery click <strong>Reserve</strong>, then
+<strong>Validate</strong> with 3, and choose <strong>No
+Backorder</strong>.</li>
+</ol>
+<p><strong>Expected result:</strong> the count created a move Inventory
+adjustment -&gt; WH/Stock (3); the delivery moved 3 chairs WH/Stock
+-&gt; Customers; the SO shows 3 delivered, 2 not delivered and no open
+backorder.</p>
+<h3 id="exercise-4---two--and-three-step-flows">Exercise 4 - Two- and
+three-step flows</h3>
+<ol type="1">
+<li>Settings: enable <strong>Multi-Step Routes</strong>.</li>
+<li>Inventory &gt; Configuration &gt; Warehouses &gt; WH: Incoming
+Shipments = Receive then Store (2 steps), Outgoing Shipments = Pick,
+Pack, then Deliver (3 steps). Save.</li>
+<li>Receive the 50-wheel backorder from Exercise 2, then look at
+Inventory &gt; Operations &gt; Transfers &gt; Internal.</li>
+<li>Sell 10 Wheels and confirm; open the Delivery smart button.</li>
+</ol>
+<p><strong>Expected result:</strong> the receipt goes to WH/Input and a
+Storage transfer (Input -&gt; Stock) appears; the sale creates Pick,
+Pack and Delivery transfers, the last two "Waiting Another Operation"
+until the previous one is validated.</p>
+<h3 id="exercise-5---replenishment-and-routes">Exercise 5 -
+Replenishment and routes</h3>
+<ol type="1">
+<li>On "Wheel", Inventory tab: ensure route <strong>Buy</strong> is
+checked. Use the Min/Max smart button (or Inventory &gt; Operations &gt;
+Procurement &gt; Replenishment) to create a rule Min 50, Max 200.</li>
+<li>Sell enough wheels to drop the forecast below 50.</li>
+<li>Open Replenishment and click <strong>Order</strong> on the Wheel
+line.</li>
+<li>Bonus: create a "Task Stool" with a Bill of Materials (Manufacturing
+app) using Wheel and a "Frame", tick route <strong>Manufacture</strong>,
+add a rule Min 5 / Max 10 and order from Replenishment.</li>
+</ol>
+<p><strong>Expected result:</strong> an RFQ to Wood Corner for the
+quantity needed to reach 200 (forecast-based); for the stool, a
+Manufacturing Order. Clicking <strong>Produce</strong> on the MO moves
+components WH/Stock -&gt; Production and stools Production -&gt;
+WH/Stock.</p>
+<h3 id="exercise-6---lots-expiry-and-fefo">Exercise 6 - Lots, expiry and
+FEFO</h3>
+<ol type="1">
+<li>Settings: enable <strong>Lots &amp; Serial Numbers</strong> and
+<strong>Expiration Dates</strong>.</li>
+<li>Create "Seat Foam" (Goods), Tracking <strong>By Lots</strong>, on
+the Inventory tab check <strong>Expiration Date</strong> and set the
+expiration delay to 180 days.</li>
+<li>Category of Seat Foam: Force Removal Strategy = <strong>First Expiry
+First Out (FEFO)</strong>.</li>
+<li>Receive two lots (LOT-A, LOT-B) on separate receipts and edit
+LOT-A's expiration date to be earlier.</li>
+<li>Create an internal transfer or delivery of Seat Foam and check which
+lot is reserved.</li>
+</ol>
+<p><strong>Expected result:</strong> LOT-A (earlier expiration) is
+reserved first. Inventory &gt; Products &gt; Lots / Serial Numbers shows
+both lots with dates.</p>
+<h3 id="exercise-7---valuation-and-landed-costs">Exercise 7 - Valuation
+and landed costs</h3>
+<ol type="1">
+<li>Inventory &gt; Configuration &gt; Categories: create "Components",
+Accounting tab: Costing Method <strong>Average Cost (AVCO)</strong>. Put
+Wheel in it.</li>
+<li>Receive 100 wheels at 2.00, then 100 at 3.00 (change the PO
+price).</li>
+<li>Inventory &gt; Reporting &gt; Stock: show the Unit Cost and Total
+Value columns.</li>
+<li>Create a service "Sea freight" with <strong>Is a Landed
+Cost</strong> checked (Purchase tab). Inventory &gt; Operations &gt;
+Adjustments &gt; Landed Costs &gt; New: select the last receipt, add Sea
+freight 100.00, split By Quantity, <strong>Compute</strong>,
+<strong>Validate</strong>.</li>
+</ol>
+<p><strong>Expected result:</strong> unit cost becomes 2.50 after the
+second receipt, then increases by the freight share after the landed
+cost; Total Value follows.</p>
+<h2 id="questions-clients-ask">Questions clients ask</h2>
+<p><strong>"Why is my stock negative?"</strong> Someone validated a
+delivery for more than was on hand (Odoo allows it, with warnings). The
+fix is to count (Physical Inventory) and to train users to reserve
+before validating. Virtual locations are always "negative" - that is not
+an error.</p>
+<p><strong>"What is the difference between On Hand and
+Forecasted?"</strong> On Hand (<code>qty_available</code>) is what is
+physically in internal locations now. Forecasted
+(<code>virtual_available</code>) adds incoming and subtracts outgoing
+confirmed moves. Reordering rules use the forecast.</p>
+<p><strong>"Do I need to track inventory for every product?"</strong>
+No. Use Goods without Track Inventory for cheap consumables (screws,
+glue) - they appear on transfers but no stock is kept. Services never
+move in stock.</p>
+<p><strong>"Can we sell the Assembly service and the chair
+together?"</strong> Yes - the service is a separate SO line (Service
+type). Only the chair creates a delivery. A Combo product is for
+menu-style choices (mostly Point of Sale / eCommerce), not for
+stock.</p>
+<p><strong>"Should we use 1, 2 or 3 steps?"</strong> Use the fewest
+steps that match reality. Each step is one more transfer to validate.
+Maple Seating, with one small warehouse, should start with 1-step
+reception and 1- or 2-step delivery.</p>
+<p><strong>"Can we see where each chair is?"</strong> Enable Storage
+Locations and create sublocations (WH/Stock/Rack A). Putaway rules
+(Inventory &gt; Configuration &gt; Putaway Rules) can suggest where to
+store on arrival.</p>
+<p><strong>"How do we handle returns?"</strong> Use the
+<strong>Return</strong> button on a done delivery; it creates a reverse
+transfer back to stock, which can then be refunded from
+Sales/Accounting.</p>
+<p><strong>"Why did Odoo create a purchase order by itself?"</strong> A
+reordering rule or an MTO route triggered it. The PO's source document
+and the Replenishment report explain why. Automatic rules run with the
+scheduler; manual rules wait for someone to click Order.</p>
+<p><strong>"Will Odoo print shipping labels for our carrier?"</strong>
+Delivery Methods give fixed or rule-based shipping prices in Community.
+Carrier integrations that fetch rates and labels exist as separate
+connector modules; check which carriers are available for your edition
+before promising it.</p>
+<h2 id="common-mistakes">Common mistakes</h2>
+<table>
+<thead>
+<tr>
+<th>Mistake</th>
+<th>Consequence</th>
+<th>Avoid it by</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Creating stock items as Goods without Track Inventory</td>
+<td>No quantities, no reordering, no valuation</td>
+<td>Decide the type and Track Inventory before importing products</td>
+</tr>
+<tr>
+<td>Importing initial stock by editing quantities without a count
+date</td>
+<td>Wrong valuation and history</td>
+<td>Load opening stock with Physical Inventory (with the right cost) at
+go-live</td>
+</tr>
+<tr>
+<td>Enabling 3-step delivery "just in case"</td>
+<td>Users validate three transfers per order and give up</td>
+<td>Start simple, add steps only for a real process</td>
+</tr>
+<tr>
+<td>Validating deliveries without reserving</td>
+<td>Negative stock, wrong availability for other orders</td>
+<td>Train on Ready status; keep reservation At Confirmation</td>
+</tr>
+<tr>
+<td>Changing costing method mid-year without the accountant</td>
+<td>Revaluation entries surprise the accountant</td>
+<td>Decide costing method during design, change only at period end</td>
+</tr>
+<tr>
+<td>Forgetting a vendor or route on products with reordering rules</td>
+<td>Replenishment shows a warning and nothing is ordered</td>
+<td>Check the "Replenishment Information" warning icon</td>
+</tr>
+<tr>
+<td>Using lots on everything</td>
+<td>Every receipt and delivery needs lot entry, slowing operations</td>
+<td>Track only where recall/warranty requires it</td>
+</tr>
+<tr>
+<td>Deleting or renaming virtual locations</td>
+<td>Broken counterparts for receipts, counts, scrap</td>
+<td>Never touch the default virtual locations; archive custom ones if
+needed</td>
+</tr>
+<tr>
+<td>Ignoring units of measure on vendor lines</td>
+<td>Ordering 50 boxes instead of 50 units</td>
+<td>Set the vendor unit on the vendor price line and test a PO</td>
+</tr>
+<tr>
+<td>Treating scrap as an inventory adjustment</td>
+<td>Losses are not identified as scrap in reports</td>
+<td>Use the Scrap action with a scrap reason</td>
+</tr>
+</tbody>
+</table>
+<h2 id="self-check">Self-check</h2>
+<ol type="1">
+<li><p>When Maple receives 200 wheels, what are the source and
+destination locations?</p>
+<details><summary>Answer</summary>Source: Vendors (virtual, type Vendor). Destination: WH/Stock (internal), or WH/Input with 2/3-step reception.</details>
+</li>
+<li><p>What is the difference between a stock move and a quant?</p>
+<details><summary>Answer</summary>A stock move (`stock.move`) is a movement of a quantity from one location to another (history/plan). A quant (`stock.quant`) is what is currently in a location, the result of all done moves.</details>
+</li>
+<li><p>Which product field decides whether Odoo keeps quantities on
+hand?</p>
+<details><summary>Answer</summary>`is_storable`, labelled "Track Inventory", on products of type Goods (`consu`). With Lots & Serial Numbers enabled it appears as the Tracking selection (None / By Quantity / By Lots / By Unique Serial Number).</details>
+</li>
+<li><p>A delivery of 10 chairs is validated with 7. What can happen to
+the remaining 3?</p>
+<details><summary>Answer</summary>Depending on the operation type's Create Backorder option (Ask / Always / Never): a backorder transfer for 3 is created, or the remaining quantity is cancelled.</details>
+</li>
+<li><p>Which setting must be enabled to see the reception and delivery
+steps on the warehouse?</p>
+<details><summary>Answer</summary>Multi-Step Routes (`group_stock_adv_location`), which also enables Storage Locations.</details>
+</li>
+<li><p>Describe what a reordering rule Min 50 / Max 200 does.</p>
+<details><summary>Answer</summary>When the forecasted quantity falls below 50, Odoo proposes (manual trigger) or creates (automatic trigger) a replenishment through the product's route (Buy, Manufacture...) for enough quantity to reach 200.</details>
+</li>
+<li><p>What is the difference between the MTO route and a reordering
+rule?</p>
+<details><summary>Answer</summary>MTO creates a replenishment linked to each specific demand (e.g. one SO), regardless of stock. A reordering rule replenishes stock in general based on forecast levels.</details>
+</li>
+<li><p>Which removal strategy sends the lot expiring soonest first, and
+which module provides it?</p>
+<details><summary>Answer</summary>First Expiry First Out (FEFO), provided by `product_expiry`.</details>
+</li>
+<li><p>With AVCO, Maple receives 100 wheels at 2.00 and 100 at 3.00.
+What is the unit cost?</p>
+<details><summary>Answer</summary>2.50 (weighted average). With FIFO the first 100 sold would be valued at 2.00, the next 100 at 3.00. With Standard Price, the cost stays whatever is set on the product.</details>
+</li>
+<li><p>What is the difference between Periodic and Perpetual valuation
+in 20.0?</p>
+<details><summary>Answer</summary>Periodic (at closing): stock accounting entries are suggested in the inventory valuation report at closing. Perpetual (at invoicing): an entry valuing inventory is created automatically when products are billed or invoiced.</details>
+</li>
+</ol>
+<h2 id="further-practice">Further practice</h2>
+<ul>
+<li>Redo Exercise 4 with 3-step reception and follow a receipt through
+Input, Quality Control and Stock.</li>
+<li>Create a second warehouse "Showroom" and set it to be resupplied
+from WH (Resupply From); create a reordering rule in the showroom and
+observe the inter-warehouse transfer.</li>
+<li>Configure a putaway rule: "When product arrives in WH/Stock, store
+Wheels to WH/Stock/Shelf 1". Receive wheels and check the
+destination.</li>
+<li>Scrap a damaged Frame from a receipt (action menu &gt; Scrap) and
+find it in Inventory &gt; Operations &gt; Adjustments &gt; Scrap.</li>
+<li>Explore Inventory &gt; Reporting: Stock, Moves History, Moves
+Analysis; with debug mode, Valuation Adjustments.</li>
+<li>Read the Inventory and Manufacturing sections of the official
+documentation: <a
+href="https://www.odoo.com/documentation/master/applications.html">https://www.odoo.com/documentation/master/applications.html</a></li>
+<li>Take the free Inventory courses on Odoo eLearning: <a
+href="https://www.odoo.com/slides">https://www.odoo.com/slides</a></li>
+</ul>
+</body>
+</html>

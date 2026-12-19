@@ -1,0 +1,833 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc 3.14" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>01 - ERP and Odoo Basics</title>
+  <style>
+    /* Default styles provided by pandoc.
+    ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+    */
+    html {
+      color: #1a1a1a;
+      color: light-dark(#1a1a1a, #fdfdfd);
+      background-color: #fdfdfd;
+      background-color: light-dark(#fdfdfd, #1a1a1a);
+      color-scheme: light dark;
+    }
+    body {
+      margin: 0 auto;
+      max-width: 36em;
+      padding-left: 50px;
+      padding-right: 50px;
+      padding-top: 50px;
+      padding-bottom: 50px;
+      hyphens: auto;
+      overflow-wrap: break-word;
+      text-rendering: optimizeLegibility;
+      font-kerning: normal;
+    }
+    @media (max-width: 600px) {
+      body {
+        font-size: 0.9em;
+        padding: 12px;
+      }
+      h1 {
+        font-size: 1.8em;
+      }
+    }
+    p {
+      margin: 1em 0;
+    }
+    a, a:visited {
+      color: inherit;
+    }
+    img {
+      max-width: 100%;
+    }
+    svg {
+      height: auto;
+      max-width: 100%;
+    }
+    h1, h2, h3, h4, h5, h6 {
+      margin-top: 1.4em;
+    }
+    h5, h6 {
+      font-size: 1em;
+      font-style: italic;
+    }
+    h6 {
+      font-weight: normal;
+    }
+    ol, ul {
+      padding-left: 1.7em;
+      margin-top: 1em;
+    }
+    li > ol, li > ul {
+      margin-top: 0;
+    }
+    blockquote {
+      margin: 1em 0 1em 1.7em;
+      padding-left: 1em;
+      border-left: 2px solid;
+      border-color: #e6e6e6;
+      border-color: light-dark(#e6e6e6, #4c4c4c);
+      color: #606060;
+      color: light-dark(#606060, #b6b6b6);
+    }
+    code {
+      white-space: pre-wrap;
+      font-family: Menlo, Monaco, Consolas, 'Lucida Console', monospace;
+      font-size: 85%;
+      margin: 0;
+      hyphens: manual;
+    }
+    pre {
+      margin: 1em 0;
+      overflow: auto;
+    }
+    pre code {
+      padding: 0;
+      overflow: visible;
+      overflow-wrap: normal;
+    }
+    .sourceCode {
+     background-color: transparent;
+     overflow: visible;
+    }
+    hr {
+      border: none;
+      border-top: 1px solid currentColor;
+      height: 1px;
+      margin: 1em 0;
+    }
+    table {
+      margin: 1em 0;
+      border-collapse: collapse;
+      width: 100%;
+      overflow-x: auto;
+      display: block;
+      font-variant-numeric: lining-nums tabular-nums;
+    }
+    table caption {
+      margin-bottom: 0.75em;
+    }
+    tbody {
+      margin-top: 0.5em;
+      border-top: 1px solid currentColor;
+      border-bottom: 1px solid currentColor;
+    }
+    th {
+      border-top: 1px solid currentColor;
+      padding: 0.25em 0.5em 0.25em 0.5em;
+    }
+    td {
+      padding: 0.125em 0.5em 0.25em 0.5em;
+    }
+    header {
+      margin-bottom: 4em;
+      text-align: center;
+    }
+    #TOC li {
+      list-style: none;
+    }
+    #TOC ul {
+      padding-left: 1.3em;
+    }
+    #TOC > ul {
+      padding-left: 0;
+    }
+    #TOC a:not(:hover) {
+      text-decoration: none;
+    }
+    span.smallcaps{font-variant: small-caps;}
+    em, em em em, em em em em em {
+      font-style: italic;
+    }
+    em em, em em em em {
+      font-style: normal;
+    }
+    div.columns{display: flex; gap: 1.5em;}
+    div.column{flex: auto;}
+    @media screen {
+    div.columns{gap: min(4vw, 1.5em);}
+    div.column{overflow-x: auto;}
+    }
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    /* The extra [class] is a hack that increases specificity enough to
+       override a similar rule in reveal.js */
+    ul.task-list[class]{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      font-size: inherit;
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1.6em;
+      vertical-align: middle;
+    }
+    /* CSS for syntax highlighting */
+    html { -webkit-text-size-adjust: 100%; }
+    pre > code.sourceCode { white-space: pre; position: relative; }
+    pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+    pre > code.sourceCode > span:empty { height: 1.2em; }
+    .sourceCode { overflow: visible; }
+    code.sourceCode > span { color: inherit; text-decoration: inherit; }
+    div.sourceCode { margin: 1em 0; }
+    pre.sourceCode { margin: 0; }
+    @media screen {
+    div.sourceCode { overflow: auto; }
+    }
+    @media print {
+    pre > code.sourceCode { white-space: pre-wrap; }
+    pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+    }
+    pre.numberSource code
+      { counter-reset: source-line 0; }
+    pre.numberSource code > span
+      { position: relative; left: -4em; counter-increment: source-line; }
+    pre.numberSource code > span > a:first-child::before
+      { content: counter(source-line);
+        position: relative; left: -1em; text-align: right; vertical-align: baseline;
+        border: none; display: inline-block;
+        -webkit-touch-callout: none; -webkit-user-select: none;
+        -khtml-user-select: none; -moz-user-select: none;
+        -ms-user-select: none; user-select: none;
+        padding: 0 4px; width: 4em;
+        color: #aaaaaa;
+      }
+    pre.numberSource { margin-left: 3em; border-left: 1px solid #aaaaaa;  padding-left: 4px; }
+    div.sourceCode
+      {   }
+    @media screen {
+    pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+    }
+    code span.al { color: #ff0000; font-weight: bold; } /* Alert */
+    code span.an { color: #60a0b0; font-weight: bold; font-style: italic; } /* Annotation */
+    code span.at { color: #7d9029; } /* Attribute */
+    code span.bn { color: #40a070; } /* BaseN */
+    code span.bu { color: #008000; } /* BuiltIn */
+    code span.cf { color: #007020; font-weight: bold; } /* ControlFlow */
+    code span.ch { color: #4070a0; } /* Char */
+    code span.cn { color: #880000; } /* Constant */
+    code span.co { color: #60a0b0; font-style: italic; } /* Comment */
+    code span.cv { color: #60a0b0; font-weight: bold; font-style: italic; } /* CommentVar */
+    code span.do { color: #ba2121; font-style: italic; } /* Documentation */
+    code span.dt { color: #902000; } /* DataType */
+    code span.dv { color: #40a070; } /* DecVal */
+    code span.er { color: #ff0000; font-weight: bold; } /* Error */
+    code span.ex { } /* Extension */
+    code span.fl { color: #40a070; } /* Float */
+    code span.fu { color: #06287e; } /* Function */
+    code span.im { color: #008000; font-weight: bold; } /* Import */
+    code span.in { color: #60a0b0; font-weight: bold; font-style: italic; } /* Information */
+    code span.kw { color: #007020; font-weight: bold; } /* Keyword */
+    code span.op { color: #666666; } /* Operator */
+    code span.ot { color: #007020; } /* Other */
+    code span.pp { color: #bc7a00; } /* Preprocessor */
+    code span.sc { color: #4070a0; } /* SpecialChar */
+    code span.ss { color: #bb6688; } /* SpecialString */
+    code span.st { color: #4070a0; } /* String */
+    code span.va { color: #19177c; } /* Variable */
+    code span.vs { color: #4070a0; } /* VerbatimString */
+    code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } /* Warning */
+    @media print {
+      html {
+        color-scheme: light only;
+      }
+      html, body, pre, code {
+        background-color: transparent;
+      }
+      body, a, a:visited, blockquote {
+        color: black;
+      }
+      pre, code {
+        padding: 0;
+      }
+      p, h2, h3 {
+        orphans: 3;
+        widows: 3;
+      }
+      h2, h3, h4 {
+        page-break-after: avoid;
+      }
+    }  </style>
+  <style>
+  :root{--fg:#1f2328;--muted:#59636e;--bg:#fff;--code:#f6f8fa;--border:#d1d9e0;--accent:#714b67}
+  @media (prefers-color-scheme:dark){:root{--fg:#e6edf3;--muted:#9198a1;--bg:#0d1117;--code:#161b22;--border:#30363d;--accent:#c39bd3}}
+  html{background:var(--bg);color:var(--fg)}
+  body{font:16px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif;max-width:980px;margin:0 auto;padding:2rem 1.5rem 4rem;background:var(--bg);color:var(--fg)}
+  header#title-block-header{display:none}
+  h1{color:var(--accent);border-bottom:2px solid var(--accent);padding-bottom:.3em}
+  h2{border-bottom:1px solid var(--border);padding-bottom:.25em;margin-top:2.2em}
+  h3{margin-top:1.6em}
+  a{color:var(--accent)}
+  code{font:0.88em ui-monospace,SFMono-Regular,Menlo,monospace;background:var(--code);padding:.15em .35em;border-radius:4px}
+  pre{background:var(--code);border:1px solid var(--border);border-radius:6px;padding:1em;overflow:auto;line-height:1.45}
+  pre code{background:none;padding:0}
+  table{border-collapse:collapse;width:100%;margin:1em 0;display:block;overflow-x:auto}
+  th,td{border:1px solid var(--border);padding:.45em .75em;text-align:left;vertical-align:top}
+  th{background:var(--code)}
+  blockquote{margin:1em 0;padding:.5em 1em;border-left:4px solid var(--accent);color:var(--muted);background:var(--code);border-radius:0 6px 6px 0}
+  blockquote p{margin:.4em 0}
+  nav#TOC{background:var(--code);border:1px solid var(--border);border-radius:6px;padding:.75em 1.25em;margin:1.5em 0}
+  nav#TOC>ul{margin:0;padding-left:1.1em}
+  nav#TOC ul ul{padding-left:1.2em}
+  nav#TOC::before{content:"Contents";font-weight:600;display:block;margin-bottom:.3em}
+  ul.task-list{list-style:none;padding-left:1em}
+  .docnav{font-size:.9em;margin-bottom:1.5em;color:var(--muted)}
+  .docnav a{margin-right:1em}
+  code span.co{color:var(--muted)}
+  </style>
+</head>
+<body>
+<div class="docnav"><a href="README.html"><b>Learning path</b></a><a href="01-erp-and-odoo-basics.html" title="ERP and Odoo Basics">01</a><a href="02-sales-crm.html" title="Sales and CRM">02</a><a href="03-purchase.html" title="Purchase">03</a><a href="04-inventory.html" title="Inventory">04</a><a href="05-accounting.html" title="Accounting and Invoicing">05</a><a href="06-manufacturing.html" title="Manufacturing">06</a><a href="07-other-apps.html" title="Other Apps">07</a><a href="08-configuration-toolkit.html" title="Configuration Toolkit">08</a><a href="09-implementation-methodology.html" title="Implementation Methodology">09</a><a href="10-technical-primer.html" title="Technical Primer for Consultants">10</a><a href="11-capstone-project.html" title="Capstone Project">11</a><a href="reference/ARCHITECTURE.html">Reference</a></div>
+<header id="title-block-header">
+<h1 class="title">01 - ERP and Odoo Basics</h1>
+</header>
+<nav id="TOC" role="doc-toc">
+<ul>
+<li><a href="#01---erp-and-odoo-basics"
+id="toc-01---erp-and-odoo-basics">01 - ERP and Odoo Basics</a>
+<ul>
+<li><a href="#what-you-will-learn" id="toc-what-you-will-learn">What you
+will learn</a></li>
+<li><a href="#1-what-an-odoo-consultant-does"
+id="toc-1-what-an-odoo-consultant-does">1. What an Odoo consultant
+does</a></li>
+<li><a href="#2-what-is-an-erp" id="toc-2-what-is-an-erp">2. What is an
+ERP?</a></li>
+<li><a href="#3-the-business-vocabulary-you-need"
+id="toc-3-the-business-vocabulary-you-need">3. The business vocabulary
+you need</a></li>
+<li><a href="#4-two-flows-every-odoo-consultant-should-know"
+id="toc-4-two-flows-every-odoo-consultant-should-know">4. Two flows
+every Odoo consultant should know</a></li>
+<li><a href="#5-exercise-use-odoo-like-a-user"
+id="toc-5-exercise-use-odoo-like-a-user">5. Exercise: use Odoo like a
+user</a></li>
+<li><a href="#6-self-check" id="toc-6-self-check">6. Self-check</a></li>
+</ul></li>
+</ul>
+</nav>
+<h1 id="01---erp-and-odoo-basics">01 - ERP and Odoo Basics</h1>
+<blockquote>
+<p>Consultant Path, chapter 1 of 11. Next: <a
+href="02-sales-crm.html">02 - Sales and CRM</a>. Back to the <a
+href="README.html">learning path</a>.</p>
+<p><strong>Who this is for:</strong> you have never worked with an ERP
+and you don't know business terms like "purchase order" or "journal
+entry". A little programming experience helps for later chapters but is
+not needed here.</p>
+</blockquote>
+<h2 id="what-you-will-learn">What you will learn</h2>
+<ul>
+<li>What an ERP is and which problems it solves for a company.</li>
+<li>What an Odoo consultant does all day, and how this learning path
+gets you there.</li>
+<li>The business vocabulary used in every later chapter, with the Odoo
+name of each concept.</li>
+<li>The two business flows (selling and buying) that almost every
+requirement touches.</li>
+<li>How to run Odoo with demo data and walk through a full sale
+yourself.</li>
+</ul>
+<h2 id="1-what-an-odoo-consultant-does">1. What an Odoo consultant
+does</h2>
+<p>A company buys Odoo to run its business better. Someone has to
+understand how that company works, decide how Odoo should be set up for
+it, set it up, move its data in, train its people and support them after
+go-live. That someone is the <strong>Odoo consultant</strong> (often
+called a <em>functional consultant</em>).</p>
+<table>
+<thead>
+<tr>
+<th>Activity</th>
+<th>Share of the job</th>
+<th>Covered in</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Understanding the client's business and processes</td>
+<td>High</td>
+<td>01, 09</td>
+</tr>
+<tr>
+<td>Knowing what each Odoo app does out of the box</td>
+<td>High</td>
+<td>02 - 07</td>
+</tr>
+<tr>
+<td>Configuring Odoo without code (settings, access, automation,
+imports)</td>
+<td>High</td>
+<td>08</td>
+</tr>
+<tr>
+<td>Running the project: workshops, fit-gap, data migration, testing,
+training, go-live</td>
+<td>High</td>
+<td>09</td>
+</tr>
+<tr>
+<td>Writing precise specifications for developers when customization is
+unavoidable</td>
+<td>Medium</td>
+<td>10</td>
+</tr>
+<tr>
+<td>Programming</td>
+<td>Low (optional)</td>
+<td>10, reference docs</td>
+</tr>
+</tbody>
+</table>
+<p>The golden rule you will meet again and again: <strong>standard
+first</strong>. Adapt the company's process to standard Odoo when
+reasonable, configure when needed, and customize with code only when
+there is a real business reason. Every customization costs money at each
+upgrade.</p>
+<p>Throughout the path we follow one fictional client, <strong>Maple
+Seating Co.</strong>, a small company that designs and sells office
+chairs ("Ergo Chair" in Black and Grey, "Task Stool", and an hourly
+"Assembly service"). It buys components from vendors, assembles chairs
+in its workshop, stores them in one warehouse, and sells to businesses,
+in a showroom and online. In <a href="11-capstone-project.html">chapter
+11</a> you implement Odoo for them from start to finish.</p>
+<h2 id="2-what-is-an-erp">2. What is an ERP?</h2>
+<h3 id="the-problem-it-solves">The problem it solves</h3>
+<p>Picture a small company that sells office chairs.</p>
+<ul>
+<li>The <strong>sales</strong> person keeps customers and quotes in a
+spreadsheet.</li>
+<li>The <strong>warehouse</strong> keeps stock counts in another
+spreadsheet.</li>
+<li>The <strong>buyer</strong> orders chairs from the factory by
+email.</li>
+<li>The <strong>accountant</strong> types invoices into accounting
+software.</li>
+</ul>
+<p>When a customer orders 10 chairs, someone has to copy the order to
+the warehouse sheet, check stock, maybe email the factory, then tell the
+accountant to invoice. Every copy is a chance for a mistake, and nobody
+sees the whole picture.</p>
+<p>An <strong>ERP</strong> (Enterprise Resource Planning) system
+replaces all of that with <strong>one application and one shared
+database</strong>. The sales order the sales person confirms
+<em>automatically</em> tells the warehouse what to ship, lowers the
+stock when it ships, and lets the accountant create the invoice with one
+click. Everyone works on the same records.</p>
+<h3 id="odoo-in-one-paragraph">Odoo in one paragraph</h3>
+<p>Odoo is an open-source ERP written in <strong>Python</strong>
+(server) and <strong>JavaScript</strong> (browser UI), storing
+everything in <strong>PostgreSQL</strong>. It is split into
+<strong>apps</strong> (Sales, Inventory, Accounting, Purchase,
+Manufacturing, HR, Website, ...). Each app is a <strong>module</strong>
+you can install or not. Installing two apps that work together (say
+Sales and Inventory) automatically connects them.</p>
+<h2 id="3-the-business-vocabulary-you-need">3. The business vocabulary
+you need</h2>
+<p>You will see these words in the UI <strong>and</strong> in the code.
+The last column is the name of the <strong>model</strong> (think: class
+/ database table) that stores it.</p>
+<h3 id="people-and-things">People and things</h3>
+<table>
+<thead>
+<tr>
+<th>Business word</th>
+<th>Plain meaning</th>
+<th>Odoo model</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Contact / Partner</td>
+<td>Any person or company you deal with: customer, supplier, employee's
+address... Odoo puts them all in one table.</td>
+<td><code>res.partner</code></td>
+</tr>
+<tr>
+<td>Customer</td>
+<td>A partner you sell to.</td>
+<td><code>res.partner</code></td>
+</tr>
+<tr>
+<td>Vendor / Supplier</td>
+<td>A partner you buy from.</td>
+<td><code>res.partner</code></td>
+</tr>
+<tr>
+<td>Company</td>
+<td>Your own business. One database can hold several
+(multi-company).</td>
+<td><code>res.company</code></td>
+</tr>
+<tr>
+<td>User</td>
+<td>Someone who can log in to Odoo. Each user is linked to a
+partner.</td>
+<td><code>res.users</code></td>
+</tr>
+<tr>
+<td>Product</td>
+<td>Something you sell or buy (a chair, an hour of consulting).</td>
+<td><code>product.template</code></td>
+</tr>
+<tr>
+<td>Product variant</td>
+<td>A specific version of a product (chair, <em>red</em>, <em>size
+L</em>).</td>
+<td><code>product.product</code></td>
+</tr>
+<tr>
+<td>Unit of Measure (UoM)</td>
+<td>Units, kg, hours, boxes of 12...</td>
+<td><code>uom.uom</code></td>
+</tr>
+</tbody>
+</table>
+<h3 id="selling-the-sales-app">Selling (the "Sales" app)</h3>
+<table>
+<thead>
+<tr>
+<th>Business word</th>
+<th>Plain meaning</th>
+<th>Odoo model</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Lead / Opportunity</td>
+<td>A <em>possible</em> customer who showed interest (CRM app).</td>
+<td><code>crm.lead</code></td>
+</tr>
+<tr>
+<td>Quotation</td>
+<td>A price offer sent to a customer. Not binding yet.</td>
+<td><code>sale.order</code> (state <em>draft/sent</em>)</td>
+</tr>
+<tr>
+<td>Sales Order (SO)</td>
+<td>A quotation the customer accepted: now we must deliver.</td>
+<td><code>sale.order</code> (state <em>sale</em>)</td>
+</tr>
+<tr>
+<td>Order line</td>
+<td>One row of an order: product, quantity, price.</td>
+<td><code>sale.order.line</code></td>
+</tr>
+</tbody>
+</table>
+<p>Notice: a quotation and a sales order are <strong>the same
+record</strong> at different stages. This "one record, several states"
+pattern is everywhere in Odoo.</p>
+<h3 id="buying-the-purchase-app">Buying (the "Purchase" app)</h3>
+<table>
+<thead>
+<tr>
+<th>Business word</th>
+<th>Plain meaning</th>
+<th>Odoo model</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Request for Quotation (RFQ)</td>
+<td>Asking a vendor for a price.</td>
+<td><code>purchase.order</code> (draft)</td>
+</tr>
+<tr>
+<td>Purchase Order (PO)</td>
+<td>A confirmed order to a vendor.</td>
+<td><code>purchase.order</code> (confirmed)</td>
+</tr>
+</tbody>
+</table>
+<h3 id="stock-the-inventory-app">Stock (the "Inventory" app)</h3>
+<table>
+<thead>
+<tr>
+<th>Business word</th>
+<th>Plain meaning</th>
+<th>Odoo model</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Warehouse</td>
+<td>A physical building with stock.</td>
+<td><code>stock.warehouse</code></td>
+</tr>
+<tr>
+<td>Location</td>
+<td>A place where goods can be: a shelf, a whole warehouse, or a
+<em>virtual</em> place like "Customers" or "Vendors".</td>
+<td><code>stock.location</code></td>
+</tr>
+<tr>
+<td>Transfer / Picking</td>
+<td>A document for moving goods: a <strong>Receipt</strong> (goods
+coming in), a <strong>Delivery Order</strong> (goods going out), or an
+internal move.</td>
+<td><code>stock.picking</code></td>
+</tr>
+<tr>
+<td>Stock move</td>
+<td>One product moving from one location to another inside a
+transfer.</td>
+<td><code>stock.move</code></td>
+</tr>
+<tr>
+<td>On hand quantity / Quant</td>
+<td>How many units of a product sit in a location right now.</td>
+<td><code>stock.quant</code></td>
+</tr>
+<tr>
+<td>Lot / Serial number</td>
+<td>Tracks a batch (lot) or a single unit (serial number).</td>
+<td><code>stock.lot</code></td>
+</tr>
+<tr>
+<td>Route</td>
+<td>Rules for how products get where they are needed (buy it, make it,
+ship in 2 steps...).</td>
+<td><code>stock.route</code></td>
+</tr>
+</tbody>
+</table>
+<p><strong>Key idea:</strong> in Odoo, stock is never just "edited".
+Goods <strong>move</strong> from one location to another. A sale moves
+chairs from <em>WH/Stock</em> to the virtual location
+<em>Customers</em>; a purchase moves them from <em>Vendors</em> to
+<em>WH/Stock</em>. The quantity on hand is the result of all those
+moves.</p>
+<h3 id="money-the-accounting--invoicing-app">Money (the "Accounting /
+Invoicing" app)</h3>
+<table>
+<thead>
+<tr>
+<th>Business word</th>
+<th>Plain meaning</th>
+<th>Odoo model</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Invoice</td>
+<td>The bill you send to a customer.</td>
+<td><code>account.move</code> (type <em>out_invoice</em>)</td>
+</tr>
+<tr>
+<td>Vendor bill</td>
+<td>The bill a vendor sends you.</td>
+<td><code>account.move</code> (type <em>in_invoice</em>)</td>
+</tr>
+<tr>
+<td>Credit note</td>
+<td>A "negative invoice" to refund or correct.</td>
+<td><code>account.move</code></td>
+</tr>
+<tr>
+<td>Payment</td>
+<td>Money received or paid.</td>
+<td><code>account.payment</code></td>
+</tr>
+<tr>
+<td>Journal entry</td>
+<td>The accounting record behind every invoice, bill and payment.</td>
+<td><code>account.move</code></td>
+</tr>
+<tr>
+<td>Journal</td>
+<td>A "book" grouping entries of one kind: Sales, Purchases, Bank,
+Cash.</td>
+<td><code>account.journal</code></td>
+</tr>
+<tr>
+<td>Account / Chart of accounts</td>
+<td>Categories money is recorded in (Bank, Receivables, Sales
+revenue...). The list of all of them is the chart of accounts.</td>
+<td><code>account.account</code></td>
+</tr>
+<tr>
+<td>Tax</td>
+<td>VAT / sales tax rules.</td>
+<td><code>account.tax</code></td>
+</tr>
+<tr>
+<td>Localization</td>
+<td>A module with a country's chart of accounts, taxes and legal
+reports.</td>
+<td><code>l10n_&lt;country&gt;</code> modules</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Double-entry bookkeeping in 30 seconds:</strong> every
+journal entry has lines whose <strong>debits equal credits</strong>.
+When you invoice 100 to a customer, one line says "the customer owes us
+100" (Receivable, debit) and another says "we earned 100" (Revenue,
+credit). You don't have to master this to start, but it explains why
+Odoo refuses to save unbalanced entries and why so many models end up
+creating an <code>account.move</code>.</p>
+<h3 id="other-apps-you-will-hear-about">Other apps you will hear
+about</h3>
+<table>
+<thead>
+<tr>
+<th>App</th>
+<th>What it does</th>
+<th>Main model</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Manufacturing (MRP)</td>
+<td>Build products from components using a recipe.</td>
+<td><code>mrp.production</code>, recipe = Bill of Materials
+<code>mrp.bom</code></td>
+</tr>
+<tr>
+<td>Project</td>
+<td>Tasks and projects.</td>
+<td><code>project.task</code></td>
+</tr>
+<tr>
+<td>Employees (HR)</td>
+<td>Employee records.</td>
+<td><code>hr.employee</code></td>
+</tr>
+<tr>
+<td>Point of Sale</td>
+<td>Cash register for shops.</td>
+<td><code>pos.order</code></td>
+</tr>
+<tr>
+<td>Website / eCommerce</td>
+<td>Public website and online shop built on the same data.</td>
+<td><code>website</code>, <code>sale.order</code></td>
+</tr>
+</tbody>
+</table>
+<h2 id="4-two-flows-every-odoo-consultant-should-know">4. Two flows
+every Odoo consultant should know</h2>
+<p>Almost every client requirement fits into one of these two
+chains.</p>
+<h3 id="quote-to-cash-selling">Quote-to-cash (selling)</h3>
+<pre><code>  Lead ──► Quotation ──► Sales Order ──► Delivery Order ──► Invoice ──► Payment
+ crm.lead   sale.order    sale.order     stock.picking     account.move  account.payment
+           (draft)        (confirmed)    (goods leave)     (posted)      (invoice paid)</code></pre>
+<ol type="1">
+<li>A <strong>lead</strong> turns into an opportunity; you send a
+<strong>quotation</strong>.</li>
+<li>The customer accepts; you <strong>confirm</strong> it -&gt; it
+becomes a <strong>sales order</strong>.</li>
+<li>Because Inventory is installed, confirming creates a
+<strong>delivery order</strong>.</li>
+<li>The warehouse <strong>validates</strong> the delivery -&gt; stock
+moves to <em>Customers</em>.</li>
+<li>You <strong>create the invoice</strong> from the sales order and
+<strong>post</strong> it.</li>
+<li>The customer pays; you <strong>register the payment</strong> -&gt;
+invoice is <em>Paid</em>.</li>
+</ol>
+<h3 id="procure-to-pay-buying">Procure-to-pay (buying)</h3>
+<pre><code>  RFQ ──► Purchase Order ──► Receipt ──► Vendor Bill ──► Payment
+ purchase.order (draft → confirmed)  stock.picking  account.move  account.payment</code></pre>
+<p>Same idea in the other direction: order from a vendor, receive goods
+(stock goes up), record their bill, pay it.</p>
+<p>When a client describes a need, ask yourself: <strong>where in these
+chains does it happen, and which records does it touch?</strong> That
+usually tells you which app and which chapter of this path to look
+in.</p>
+<h2 id="5-exercise-use-odoo-like-a-user">5. Exercise: use Odoo like a
+user</h2>
+<p>You cannot advise a client on a flow you have never clicked through
+yourself. Do this once; it takes about 20 minutes.</p>
+<h3 id="start-odoo-with-demo-data">Start Odoo with demo data</h3>
+<p>Follow <a href="reference/DEPLOYMENT.html">Run and Deploy, section
+2</a> to install PostgreSQL and the Python dependencies, then:</p>
+<div class="sourceCode" id="cb3"><pre class="sourceCode sh"><code class="sourceCode bash"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="ex">./odoo-bin</span> <span class="at">-d</span> consult <span class="at">--with-demo</span> <span class="at">-i</span> sale_management,stock,account <span class="at">--dev</span><span class="op">=</span>all</span></code></pre></div>
+<ul>
+<li><code>-d consult</code> creates a database called
+<em>consult</em>.</li>
+<li><code>--with-demo</code> fills it with fake customers, products and
+orders.</li>
+<li><code>-i ...</code> installs Sales, Inventory and Invoicing. Odoo
+also installs the bridge <code>sale_stock</code> automatically.</li>
+</ul>
+<p>Open <a href="http://localhost:8069">http://localhost:8069</a> and
+log in with <strong>admin / admin</strong>.</p>
+<h3 id="walk-through-quote-to-cash">Walk through quote-to-cash</h3>
+<ol type="1">
+<li>Open the <strong>Sales</strong> app, click
+<strong>New</strong>.</li>
+<li>Pick any <strong>Customer</strong>, then in the order lines click
+<strong>Add a product</strong>, choose a product that is stored in stock
+(e.g. a desk or chair from the demo data), quantity 2.</li>
+<li>Click <strong>Confirm</strong>. The quotation becomes a
+<strong>Sales Order</strong>. Notice the new <strong>Delivery</strong>
+button at the top (a "smart button").</li>
+<li>Click <strong>Delivery</strong>. You are now in the Inventory app,
+on a <strong>delivery order</strong> going from <em>WH/Stock</em> to
+<em>Customers</em>. Click <strong>Validate</strong>.</li>
+<li>Go back to the sales order (breadcrumbs at the top). Click
+<strong>Create Invoice</strong>, then <strong>Create
+Draft</strong>.</li>
+<li>On the draft invoice, click <strong>Confirm</strong> (or
+<strong>Post</strong>). The accounting entry behind it (balanced
+debit/credit lines) is hidden by default in Community; <a
+href="05-accounting.html">chapter 05</a> shows how to display the
+<strong>Journal Items</strong> tab with "Show Full Accounting
+Features".</li>
+<li>Click <strong>Pay</strong>, then <strong>Create Payment</strong>.
+The invoice shows <em>Paid</em>.</li>
+</ol>
+<p>You just created a <code>sale.order</code>, a
+<code>stock.picking</code> with <code>stock.move</code>s, changed
+<code>stock.quant</code>s, and created two <code>account.move</code>s
+(invoice and payment) and an <code>account.payment</code>.</p>
+<h3 id="turn-on-developer-mode-and-look-under-the-hood">Turn on
+developer mode and look under the hood</h3>
+<p>Add <code>?debug=1</code> to the URL (e.g.
+<code>http://localhost:8069/odoo?debug=1</code>). A bug icon appears in
+the top bar.</p>
+<ul>
+<li>Hover any field label: the tooltip shows the <strong>technical field
+name</strong> and the <strong>model</strong>.</li>
+<li>Bug icon -&gt; <strong>View Fields</strong>, <strong>Edit View:
+Form</strong>: see the model's fields and the XML that draws the
+screen.</li>
+<li><strong>Settings -&gt; Technical</strong> menu: models, views,
+actions, menus, scheduled actions (cron jobs), all stored as
+records.</li>
+</ul>
+<p><strong>Tip:</strong> when someone describes a bug in business words
+("the delivered quantity is wrong on the order line"), developer mode is
+how you find the technical name (<code>sale.order.line</code>, field
+<code>qty_delivered</code>) to search for in the code.</p>
+<h2 id="6-self-check">6. Self-check</h2>
+<ol type="1">
+<li>In one sentence, what is the main benefit of an ERP compared with
+separate spreadsheets?
+<details><summary>Answer</summary>All departments work on the same records in one shared database, so information is entered once and flows automatically from sales to warehouse to accounting.</details>
+</li>
+<li>Are a quotation and a sales order two different records in Odoo?
+<details><summary>Answer</summary>No. It is the same <code>sale.order</code> record at different stages (states).</details>
+</li>
+<li>A customer is a <code>res.partner</code>. What is a vendor?
+<details><summary>Answer</summary>Also a <code>res.partner</code>. Odoo keeps all contacts in one model.</details>
+</li>
+<li>When the warehouse ships 2 chairs, how does Odoo record it?
+<details><summary>Answer</summary>As stock moves from the location WH/Stock to the virtual location Customers, grouped in a delivery order (<code>stock.picking</code>). Quantities on hand are the result of these moves.</details>
+</li>
+<li>Name the steps of quote-to-cash in order.
+<details><summary>Answer</summary>Lead/opportunity, quotation, sales order, delivery, invoice, payment.</details>
+</li>
+<li>Name the steps of procure-to-pay in order.
+<details><summary>Answer</summary>Request for quotation, purchase order, receipt, vendor bill, payment.</details>
+</li>
+<li>What does "standard first" mean for a consultant?
+<details><summary>Answer</summary>Prefer standard Odoo features and configuration; customize with code only when there is a real business reason, because customizations cost money at every upgrade.</details>
+</li>
+</ol>
+</body>
+</html>

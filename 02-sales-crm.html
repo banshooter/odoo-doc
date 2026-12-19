@@ -1,0 +1,1133 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc 3.14" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>02 - Sales and CRM</title>
+  <style>
+    /* Default styles provided by pandoc.
+    ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+    */
+    html {
+      color: #1a1a1a;
+      color: light-dark(#1a1a1a, #fdfdfd);
+      background-color: #fdfdfd;
+      background-color: light-dark(#fdfdfd, #1a1a1a);
+      color-scheme: light dark;
+    }
+    body {
+      margin: 0 auto;
+      max-width: 36em;
+      padding-left: 50px;
+      padding-right: 50px;
+      padding-top: 50px;
+      padding-bottom: 50px;
+      hyphens: auto;
+      overflow-wrap: break-word;
+      text-rendering: optimizeLegibility;
+      font-kerning: normal;
+    }
+    @media (max-width: 600px) {
+      body {
+        font-size: 0.9em;
+        padding: 12px;
+      }
+      h1 {
+        font-size: 1.8em;
+      }
+    }
+    p {
+      margin: 1em 0;
+    }
+    a, a:visited {
+      color: inherit;
+    }
+    img {
+      max-width: 100%;
+    }
+    svg {
+      height: auto;
+      max-width: 100%;
+    }
+    h1, h2, h3, h4, h5, h6 {
+      margin-top: 1.4em;
+    }
+    h5, h6 {
+      font-size: 1em;
+      font-style: italic;
+    }
+    h6 {
+      font-weight: normal;
+    }
+    ol, ul {
+      padding-left: 1.7em;
+      margin-top: 1em;
+    }
+    li > ol, li > ul {
+      margin-top: 0;
+    }
+    blockquote {
+      margin: 1em 0 1em 1.7em;
+      padding-left: 1em;
+      border-left: 2px solid;
+      border-color: #e6e6e6;
+      border-color: light-dark(#e6e6e6, #4c4c4c);
+      color: #606060;
+      color: light-dark(#606060, #b6b6b6);
+    }
+    code {
+      white-space: pre-wrap;
+      font-family: Menlo, Monaco, Consolas, 'Lucida Console', monospace;
+      font-size: 85%;
+      margin: 0;
+      hyphens: manual;
+    }
+    pre {
+      margin: 1em 0;
+      overflow: auto;
+    }
+    pre code {
+      padding: 0;
+      overflow: visible;
+      overflow-wrap: normal;
+    }
+    .sourceCode {
+     background-color: transparent;
+     overflow: visible;
+    }
+    hr {
+      border: none;
+      border-top: 1px solid currentColor;
+      height: 1px;
+      margin: 1em 0;
+    }
+    table {
+      margin: 1em 0;
+      border-collapse: collapse;
+      width: 100%;
+      overflow-x: auto;
+      display: block;
+      font-variant-numeric: lining-nums tabular-nums;
+    }
+    table caption {
+      margin-bottom: 0.75em;
+    }
+    tbody {
+      margin-top: 0.5em;
+      border-top: 1px solid currentColor;
+      border-bottom: 1px solid currentColor;
+    }
+    th {
+      border-top: 1px solid currentColor;
+      padding: 0.25em 0.5em 0.25em 0.5em;
+    }
+    td {
+      padding: 0.125em 0.5em 0.25em 0.5em;
+    }
+    header {
+      margin-bottom: 4em;
+      text-align: center;
+    }
+    #TOC li {
+      list-style: none;
+    }
+    #TOC ul {
+      padding-left: 1.3em;
+    }
+    #TOC > ul {
+      padding-left: 0;
+    }
+    #TOC a:not(:hover) {
+      text-decoration: none;
+    }
+    span.smallcaps{font-variant: small-caps;}
+    em, em em em, em em em em em {
+      font-style: italic;
+    }
+    em em, em em em em {
+      font-style: normal;
+    }
+    div.columns{display: flex; gap: 1.5em;}
+    div.column{flex: auto;}
+    @media screen {
+    div.columns{gap: min(4vw, 1.5em);}
+    div.column{overflow-x: auto;}
+    }
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    /* The extra [class] is a hack that increases specificity enough to
+       override a similar rule in reveal.js */
+    ul.task-list[class]{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      font-size: inherit;
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1.6em;
+      vertical-align: middle;
+    }
+    /* CSS for syntax highlighting */
+    html { -webkit-text-size-adjust: 100%; }
+    pre > code.sourceCode { white-space: pre; position: relative; }
+    pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+    pre > code.sourceCode > span:empty { height: 1.2em; }
+    .sourceCode { overflow: visible; }
+    code.sourceCode > span { color: inherit; text-decoration: inherit; }
+    div.sourceCode { margin: 1em 0; }
+    pre.sourceCode { margin: 0; }
+    @media screen {
+    div.sourceCode { overflow: auto; }
+    }
+    @media print {
+    pre > code.sourceCode { white-space: pre-wrap; }
+    pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+    }
+    pre.numberSource code
+      { counter-reset: source-line 0; }
+    pre.numberSource code > span
+      { position: relative; left: -4em; counter-increment: source-line; }
+    pre.numberSource code > span > a:first-child::before
+      { content: counter(source-line);
+        position: relative; left: -1em; text-align: right; vertical-align: baseline;
+        border: none; display: inline-block;
+        -webkit-touch-callout: none; -webkit-user-select: none;
+        -khtml-user-select: none; -moz-user-select: none;
+        -ms-user-select: none; user-select: none;
+        padding: 0 4px; width: 4em;
+        color: #aaaaaa;
+      }
+    pre.numberSource { margin-left: 3em; border-left: 1px solid #aaaaaa;  padding-left: 4px; }
+    div.sourceCode
+      {   }
+    @media screen {
+    pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+    }
+    code span.al { color: #ff0000; font-weight: bold; } /* Alert */
+    code span.an { color: #60a0b0; font-weight: bold; font-style: italic; } /* Annotation */
+    code span.at { color: #7d9029; } /* Attribute */
+    code span.bn { color: #40a070; } /* BaseN */
+    code span.bu { color: #008000; } /* BuiltIn */
+    code span.cf { color: #007020; font-weight: bold; } /* ControlFlow */
+    code span.ch { color: #4070a0; } /* Char */
+    code span.cn { color: #880000; } /* Constant */
+    code span.co { color: #60a0b0; font-style: italic; } /* Comment */
+    code span.cv { color: #60a0b0; font-weight: bold; font-style: italic; } /* CommentVar */
+    code span.do { color: #ba2121; font-style: italic; } /* Documentation */
+    code span.dt { color: #902000; } /* DataType */
+    code span.dv { color: #40a070; } /* DecVal */
+    code span.er { color: #ff0000; font-weight: bold; } /* Error */
+    code span.ex { } /* Extension */
+    code span.fl { color: #40a070; } /* Float */
+    code span.fu { color: #06287e; } /* Function */
+    code span.im { color: #008000; font-weight: bold; } /* Import */
+    code span.in { color: #60a0b0; font-weight: bold; font-style: italic; } /* Information */
+    code span.kw { color: #007020; font-weight: bold; } /* Keyword */
+    code span.op { color: #666666; } /* Operator */
+    code span.ot { color: #007020; } /* Other */
+    code span.pp { color: #bc7a00; } /* Preprocessor */
+    code span.sc { color: #4070a0; } /* SpecialChar */
+    code span.ss { color: #bb6688; } /* SpecialString */
+    code span.st { color: #4070a0; } /* String */
+    code span.va { color: #19177c; } /* Variable */
+    code span.vs { color: #4070a0; } /* VerbatimString */
+    code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } /* Warning */
+    @media print {
+      html {
+        color-scheme: light only;
+      }
+      html, body, pre, code {
+        background-color: transparent;
+      }
+      body, a, a:visited, blockquote {
+        color: black;
+      }
+      pre, code {
+        padding: 0;
+      }
+      p, h2, h3 {
+        orphans: 3;
+        widows: 3;
+      }
+      h2, h3, h4 {
+        page-break-after: avoid;
+      }
+    }  </style>
+  <style>
+  :root{--fg:#1f2328;--muted:#59636e;--bg:#fff;--code:#f6f8fa;--border:#d1d9e0;--accent:#714b67}
+  @media (prefers-color-scheme:dark){:root{--fg:#e6edf3;--muted:#9198a1;--bg:#0d1117;--code:#161b22;--border:#30363d;--accent:#c39bd3}}
+  html{background:var(--bg);color:var(--fg)}
+  body{font:16px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif;max-width:980px;margin:0 auto;padding:2rem 1.5rem 4rem;background:var(--bg);color:var(--fg)}
+  header#title-block-header{display:none}
+  h1{color:var(--accent);border-bottom:2px solid var(--accent);padding-bottom:.3em}
+  h2{border-bottom:1px solid var(--border);padding-bottom:.25em;margin-top:2.2em}
+  h3{margin-top:1.6em}
+  a{color:var(--accent)}
+  code{font:0.88em ui-monospace,SFMono-Regular,Menlo,monospace;background:var(--code);padding:.15em .35em;border-radius:4px}
+  pre{background:var(--code);border:1px solid var(--border);border-radius:6px;padding:1em;overflow:auto;line-height:1.45}
+  pre code{background:none;padding:0}
+  table{border-collapse:collapse;width:100%;margin:1em 0;display:block;overflow-x:auto}
+  th,td{border:1px solid var(--border);padding:.45em .75em;text-align:left;vertical-align:top}
+  th{background:var(--code)}
+  blockquote{margin:1em 0;padding:.5em 1em;border-left:4px solid var(--accent);color:var(--muted);background:var(--code);border-radius:0 6px 6px 0}
+  blockquote p{margin:.4em 0}
+  nav#TOC{background:var(--code);border:1px solid var(--border);border-radius:6px;padding:.75em 1.25em;margin:1.5em 0}
+  nav#TOC>ul{margin:0;padding-left:1.1em}
+  nav#TOC ul ul{padding-left:1.2em}
+  nav#TOC::before{content:"Contents";font-weight:600;display:block;margin-bottom:.3em}
+  ul.task-list{list-style:none;padding-left:1em}
+  .docnav{font-size:.9em;margin-bottom:1.5em;color:var(--muted)}
+  .docnav a{margin-right:1em}
+  code span.co{color:var(--muted)}
+  </style>
+</head>
+<body>
+<div class="docnav"><a href="README.html"><b>Learning path</b></a><a href="01-erp-and-odoo-basics.html" title="ERP and Odoo Basics">01</a><a href="02-sales-crm.html" title="Sales and CRM">02</a><a href="03-purchase.html" title="Purchase">03</a><a href="04-inventory.html" title="Inventory">04</a><a href="05-accounting.html" title="Accounting and Invoicing">05</a><a href="06-manufacturing.html" title="Manufacturing">06</a><a href="07-other-apps.html" title="Other Apps">07</a><a href="08-configuration-toolkit.html" title="Configuration Toolkit">08</a><a href="09-implementation-methodology.html" title="Implementation Methodology">09</a><a href="10-technical-primer.html" title="Technical Primer for Consultants">10</a><a href="11-capstone-project.html" title="Capstone Project">11</a><a href="reference/ARCHITECTURE.html">Reference</a></div>
+<header id="title-block-header">
+<h1 class="title">02 - Sales and CRM</h1>
+</header>
+<nav id="TOC" role="doc-toc">
+<ul>
+<li><a href="#02---sales-and-crm" id="toc-02---sales-and-crm">02 - Sales
+and CRM</a>
+<ul>
+<li><a href="#what-you-will-learn" id="toc-what-you-will-learn">What you
+will learn</a></li>
+<li><a href="#the-business-process" id="toc-the-business-process">The
+business process</a></li>
+<li><a href="#key-concepts" id="toc-key-concepts">Key concepts</a></li>
+<li><a href="#configuration-that-changes-behavior"
+id="toc-configuration-that-changes-behavior">Configuration that changes
+behavior</a></li>
+<li><a href="#typical-client-requirements-and-how-to-meet-them"
+id="toc-typical-client-requirements-and-how-to-meet-them">Typical client
+requirements and how to meet them</a></li>
+<li><a href="#hands-on-exercises" id="toc-hands-on-exercises">Hands-on
+exercises</a></li>
+<li><a href="#questions-clients-ask"
+id="toc-questions-clients-ask">Questions clients ask</a></li>
+<li><a href="#common-mistakes" id="toc-common-mistakes">Common
+mistakes</a></li>
+<li><a href="#self-check" id="toc-self-check">Self-check</a></li>
+<li><a href="#further-practice" id="toc-further-practice">Further
+practice</a></li>
+</ul></li>
+</ul>
+</nav>
+<h1 id="02---sales-and-crm">02 - Sales and CRM</h1>
+<blockquote>
+<p>Consultant Path, chapter 2 of 11. Previous: <a
+href="01-erp-and-odoo-basics.html">01 - ERP and Odoo Basics</a>. Next:
+<a href="03-purchase.html">03 - Purchase</a>. Back to the <a
+href="README.html">learning path</a>.</p>
+</blockquote>
+<h2 id="what-you-will-learn">What you will learn</h2>
+<ul>
+<li>How a company turns a first contact into cash, and which Odoo app
+covers each step (CRM, Sales, Invoicing).</li>
+<li>The difference between a lead, an opportunity, a quotation and a
+sales order, and how they are linked.</li>
+<li>Which settings really change the sales process (pricelists,
+discounts, online signature and payment, invoicing policy, quotation
+templates) and when to switch them on.</li>
+<li>How to answer typical client requirements with standard
+configuration, and how to spot the ones that need customization.</li>
+<li>How sales connects to the other apps: Inventory (deliveries),
+Invoicing (taxes, payment terms, invoices) and Project/Timesheets
+(services).</li>
+</ul>
+<h2 id="the-business-process">The business process</h2>
+<p>Maple Seating Co. sells Ergo Chairs, Task Stools and hours of
+Assembly service. A typical B2B sale looks like this:</p>
+<ol type="1">
+<li><strong>Someone shows interest.</strong> A facility manager fills
+the contact form on the website, or a salesperson meets her at a trade
+fair. At this point Maple Seating does not know if she is a serious
+buyer. This raw, unqualified contact is a <strong>lead</strong>.</li>
+<li><strong>The salesperson qualifies it.</strong> He calls back, checks
+the budget and the need (40 chairs for a new office). The lead becomes
+an <strong>opportunity</strong>: a potential deal with an expected
+revenue and a probability of winning.</li>
+<li><strong>The salesperson sends a quotation.</strong> A quotation
+(also called a "quote") is a priced offer: products, quantities, prices,
+taxes, validity date and conditions. It can be negotiated and
+revised.</li>
+<li><strong>The customer accepts.</strong> She signs online, maybe pays
+a deposit. The quotation is <strong>confirmed</strong> and becomes a
+<strong>sales order</strong>: a commitment from both sides.</li>
+<li><strong>Maple Seating delivers.</strong> The warehouse ships the
+chairs (delivery order, see the Inventory chapter); the technician
+performs the assembly hours.</li>
+<li><strong>Maple Seating invoices and gets paid.</strong> An invoice is
+issued, either for what was ordered or for what was actually delivered,
+and the payment is registered (see the Accounting chapter).</li>
+</ol>
+<pre><code>  CRM app                          Sales app                       Other apps
+ +--------+  qualify  +-------------+  send   +-----------+  confirm  +-------------+
+ |  Lead  | --------&gt; | Opportunity | ------&gt; | Quotation | --------&gt; | Sales order |
+ +--------+           +-------------+         +-----------+           +-------------+
+     |                   |      |                 ^   |                  |       |
+     | (mark lost)    won|      |lost             |   | (customer signs/ |       |
+     v                   v      v                 |   |  pays online)    |       |
+  archived         pipeline  lost reason      revised |                  v       v
+                   &quot;Won&quot;     recorded                 v            +----------+ +---------+
+                                               expired/cancelled   | Delivery | | Invoice |
+                                                                   | (stock)  | | (acct)  |
+                                                                   +----------+ +---------+
+                                                                                     |
+                                                                                     v
+                                                                                  Payment</code></pre>
+<p>Not every company uses every step. A shop that sells from a catalog
+may skip CRM entirely and create quotations directly; Maple Seating's
+showroom (Point of Sale) and webshop (eCommerce) skip quotations too -
+they are covered in later chapters.</p>
+<h2 id="key-concepts">Key concepts</h2>
+<table>
+<thead>
+<tr>
+<th>Concept</th>
+<th>What it means</th>
+<th>Where in Odoo (technical model name)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Lead</td>
+<td>An unqualified contact or request. Only exists if the "Leads"
+setting is on.</td>
+<td>CRM &gt; Leads (<code>crm.lead</code> with
+<code>type = 'lead'</code>)</td>
+</tr>
+<tr>
+<td>Opportunity</td>
+<td>A qualified potential deal with expected revenue, probability and
+expected closing date.</td>
+<td>CRM &gt; Sales &gt; My Pipeline (<code>crm.lead</code> with
+<code>type = 'opportunity'</code>)</td>
+</tr>
+<tr>
+<td>Stage</td>
+<td>A column of the pipeline Kanban (New, Qualified, Proposition, Won by
+default). A stage flagged "Is Won Stage?" marks the deal as won.</td>
+<td>CRM &gt; Configuration &gt; Stages (<code>crm.stage</code>)</td>
+</tr>
+<tr>
+<td>Lost reason</td>
+<td>Why a deal was lost ("Too expensive", "Not enough stock"...). Used
+for analysis.</td>
+<td>CRM &gt; Configuration &gt; Lost Reasons
+(<code>crm.lost.reason</code>)</td>
+</tr>
+<tr>
+<td>Activity</td>
+<td>A planned follow-up task (call, email, meeting, to-do) with a due
+date and an owner.</td>
+<td>Clock icon on any record (<code>mail.activity</code>)</td>
+</tr>
+<tr>
+<td>Sales team</td>
+<td>A group of salespeople with a leader, its own pipeline and
+targets.</td>
+<td>Sales &gt; Configuration &gt; Teams (<code>crm.team</code>)</td>
+</tr>
+<tr>
+<td>Quotation / Sales order</td>
+<td>The same record in two states: Quotation, Quotation Sent, Sales
+Order, Cancelled.</td>
+<td>Sales &gt; Orders &gt; Quotations / Orders
+(<code>sale.order</code>)</td>
+</tr>
+<tr>
+<td>Order line</td>
+<td>One product, quantity, price, discount and taxes on an order.</td>
+<td>Inside the order (<code>sale.order.line</code>)</td>
+</tr>
+<tr>
+<td>Quotation template</td>
+<td>A reusable model of quotation (lines, optional sections, validity,
+signature/payment rules).</td>
+<td>Sales &gt; Configuration &gt; Sales Orders &gt; Templates
+(<code>sale.order.template</code>)</td>
+</tr>
+<tr>
+<td>Product / variant</td>
+<td>A product template (Ergo Chair) and its variants (Ergo Chair Black,
+Ergo Chair Grey) built from attributes.</td>
+<td>Sales &gt; Products &gt; Products (<code>product.template</code>,
+<code>product.product</code>)</td>
+</tr>
+<tr>
+<td>Pricelist</td>
+<td>A set of price rules (discount, surcharge, fixed price) per product,
+category, quantity or date.</td>
+<td>Sales &gt; Products &gt; Pricelists (<code>product.pricelist</code>,
+<code>product.pricelist.item</code>)</td>
+</tr>
+<tr>
+<td>Payment terms</td>
+<td>When the customer must pay (immediately, 30 days, 30% now and the
+rest in 60 days...).</td>
+<td>Invoicing &gt; Configuration &gt; Invoicing &gt; Payment Terms
+(<code>account.payment.term</code>)</td>
+</tr>
+<tr>
+<td>Tax</td>
+<td>A rate applied on order lines (for example 20% VAT), computed and
+reported by accounting.</td>
+<td>Invoicing &gt; Configuration &gt; Accounting &gt; Taxes
+(<code>account.tax</code>)</td>
+</tr>
+<tr>
+<td>Invoicing policy</td>
+<td>Per product: invoice "Ordered quantities" or "Delivered
+quantities".</td>
+<td>Product form, Sales tab
+(<code>product.template.invoice_policy</code>)</td>
+</tr>
+<tr>
+<td>Down payment</td>
+<td>An invoice for part of the order (percentage or fixed amount) before
+the final invoice.</td>
+<td>"Create Invoice" wizard (<code>sale.advance.payment.inv</code>)</td>
+</tr>
+<tr>
+<td>Loyalty / promotion program</td>
+<td>Automatic discounts, coupons, discount codes, gift cards, loyalty
+points.</td>
+<td>Sales &gt; Promotions (<code>loyalty.program</code>)</td>
+</tr>
+<tr>
+<td>Sales analysis</td>
+<td>Pivot and graph reporting on order lines.</td>
+<td>Sales &gt; Reporting (<code>sale.report</code>)</td>
+</tr>
+</tbody>
+</table>
+<p>Note: the Sales app you install is the module
+<code>sale_management</code>. It adds quotation templates and the Sales
+menu on top of the base module <code>sale</code>, which other apps
+(eCommerce, Point of Sale) also use.</p>
+<h2 id="configuration-that-changes-behavior">Configuration that changes
+behavior</h2>
+<p>Most settings live in <strong>Settings &gt; Sales</strong> (or
+<strong>Sales &gt; Configuration &gt; Settings</strong>) and
+<strong>Settings &gt; CRM</strong>. Some are feature toggles that give
+users access to extra fields (technical: a security group,
+<code>implied_group</code>), others install a module
+(<code>module_*</code>), others store a company value.</p>
+<h3 id="crm-settings">CRM settings</h3>
+<table>
+<thead>
+<tr>
+<th>Setting (UI label)</th>
+<th>What it changes in the process</th>
+<th>Enable when</th>
+<th>Technical name</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Leads</td>
+<td>Adds the Leads menu and a qualification step: new requests arrive as
+leads and must be converted to opportunities. Without it, everything is
+an opportunity directly in the pipeline.</td>
+<td>Many low-quality incoming requests (web forms, emails) that someone
+screens before salespeople see them.</td>
+<td><code>group_use_lead</code> -&gt;
+<code>crm.group_use_lead</code></td>
+</tr>
+<tr>
+<td>Recurring Revenues</td>
+<td>Adds recurring revenue and recurring plans (monthly, yearly) on
+opportunities.</td>
+<td>Subscription or maintenance contracts.</td>
+<td><code>group_use_recurring_revenues</code></td>
+</tr>
+<tr>
+<td>Multi Teams</td>
+<td>Lets one salesperson belong to several sales teams.</td>
+<td>Salespeople split between, e.g., "Resellers" and "Direct"
+teams.</td>
+<td><code>is_membership_multi</code> (parameter
+<code>sales_team.membership_multi</code>)</td>
+</tr>
+<tr>
+<td>Predictive Lead Scoring</td>
+<td>Odoo computes a win probability from past won/lost deals on chosen
+fields.</td>
+<td>Enough history (hundreds of closed deals).</td>
+<td><code>predictive_lead_scoring_*</code></td>
+</tr>
+<tr>
+<td>Rule-based Assignment</td>
+<td>Automatically distributes leads to team members according to rules
+and capacity.</td>
+<td>Several salespeople and steady lead flow.</td>
+<td><code>crm_use_auto_assignment</code></td>
+</tr>
+<tr>
+<td>Lead Enrichment / Lead Mining / Visits to Leads</td>
+<td>Use paid Odoo IAP credits to enrich or generate leads.</td>
+<td>Marketing-driven companies willing to pay for credits.</td>
+<td><code>module_crm_iap_enrich</code>,
+<code>module_crm_iap_mine</code>,
+<code>module_website_crm_iap_reveal</code></td>
+</tr>
+</tbody>
+</table>
+<p>Per sales team (CRM &gt; Configuration &gt; Sales Teams), the
+checkboxes <strong>Leads</strong> and <strong>Pipeline</strong>
+(<code>use_leads</code>, <code>use_opportunities</code>) and an
+<strong>email alias</strong> (an address like <code>sales@...</code>
+that creates leads from incoming emails) also shape the flow. Per stage,
+<strong>Days to rot</strong> (<code>rotting_threshold_days</code>)
+highlights opportunities left untouched for too long - a recent addition
+worth showing to sales managers.</p>
+<h3 id="sales-settings">Sales settings</h3>
+<table>
+<thead>
+<tr>
+<th>Setting (UI label)</th>
+<th>What it changes</th>
+<th>Enable when</th>
+<th>Technical name</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Variants</td>
+<td>Products can have attributes (Color: Black/Grey) generating
+variants.</td>
+<td>Same product in several colors, sizes...</td>
+<td><code>group_product_variant</code></td>
+</tr>
+<tr>
+<td>Variant Grid Entry</td>
+<td>Enter quantities for many variants in a grid.</td>
+<td>Large orders mixing variants.</td>
+<td><code>module_sale_product_matrix</code></td>
+</tr>
+<tr>
+<td>Units of Measure &amp; Packagings</td>
+<td>Sell in other units (hours, boxes of 4).</td>
+<td>Selling by the hour or by pack.</td>
+<td><code>group_uom</code></td>
+</tr>
+<tr>
+<td>Discounts</td>
+<td>Adds the "Disc.%" column on order lines and the "Discount" button
+for global discounts; also makes pricelist discounts visible to the
+customer instead of silently lowering the price.</td>
+<td>Salespeople negotiate discounts.</td>
+<td><code>group_discount_per_so_line</code> -&gt;
+<code>sale.group_discount_per_so_line</code></td>
+</tr>
+<tr>
+<td>Promotions, Coupons, Gift Card &amp; Loyalty Program</td>
+<td>Installs loyalty programs (and <code>sale_loyalty</code>
+automatically).</td>
+<td>Promotions, coupon codes, loyalty points.</td>
+<td><code>module_loyalty</code></td>
+</tr>
+<tr>
+<td>Pricelists</td>
+<td>Several price lists per customer, quantity, date or currency.</td>
+<td>Different prices for resellers, volume discounts, foreign
+currencies.</td>
+<td><code>group_product_pricelist</code></td>
+</tr>
+<tr>
+<td>Online Signature</td>
+<td>Customers sign the quotation in the portal to confirm it. Default
+per company, overridable per template and per order.</td>
+<td>B2B deals needing a written agreement.</td>
+<td><code>portal_confirmation_sign</code> (company) /
+<code>require_signature</code> (order)</td>
+</tr>
+<tr>
+<td>Online Payment (with "Payment" percentage)</td>
+<td>Customers pay all or part of the quote online to confirm it.</td>
+<td>Deposits or prepaid orders.</td>
+<td><code>portal_confirmation_pay</code>,
+<code>prepayment_percent</code></td>
+</tr>
+<tr>
+<td>Default Quotation Validity</td>
+<td>Number of days before a quote expires (0 = never).</td>
+<td>Prices change often (component costs).</td>
+<td><code>quotation_validity_days</code></td>
+</tr>
+<tr>
+<td>Sale Warnings</td>
+<td>Show a warning or blocking message when selling a given product or
+to a given customer.</td>
+<td>Bad payers, discontinued items.</td>
+<td><code>group_warning_sale</code></td>
+</tr>
+<tr>
+<td>Lock Confirmed Sales</td>
+<td>Confirmed orders are locked and cannot be edited without
+"Unlock".</td>
+<td>Strict control after confirmation.</td>
+<td><code>group_auto_done_setting</code></td>
+</tr>
+<tr>
+<td>Pro Forma Invoice</td>
+<td>Adds "Send PRO FORMA Invoice" (a quote formatted as an invoice, for
+customs or prepayment).</td>
+<td>International customers.</td>
+<td><code>group_proforma_sales</code></td>
+</tr>
+<tr>
+<td>Invoicing Policy</td>
+<td>Company default for new products: "Ordered quantities" or "Delivered
+quantities".</td>
+<td>Choose according to how the company bills (see below).</td>
+<td><code>sale_invoice_policy</code> (company),
+<code>invoice_policy</code> (product)</td>
+</tr>
+<tr>
+<td>Automatic Invoice</td>
+<td>Creates the invoice automatically when an online payment confirms
+the order. Only visible with "Ordered quantities" and online
+payment.</td>
+<td>Prepaid web-like B2B flows.</td>
+<td><code>sale_automatic_invoice</code></td>
+</tr>
+<tr>
+<td>Services &amp; Materials</td>
+<td>Fixed-price and cost-based services and materials for
+re-invoicing.</td>
+<td>Re-invoicing costs to customers.</td>
+<td><code>group_services_and_material</code></td>
+</tr>
+<tr>
+<td>Delivery Methods</td>
+<td>Shipping methods and carrier integrations on orders.</td>
+<td>Shipping costs billed to customers.</td>
+<td><code>module_delivery</code></td>
+</tr>
+<tr>
+<td>Mandatory Product</td>
+<td>Prevents order lines without a product.</td>
+<td>Clean reporting is required.</td>
+<td><code>sale_order_mandatory_product</code></td>
+</tr>
+</tbody>
+</table>
+<p>There is no setting to enable quotation templates in 20.0: once the
+Sales app (<code>sale_management</code>) is installed, the
+<strong>Template</strong> field is on every quotation and the menu Sales
+&gt; Configuration &gt; Sales Orders &gt; Templates is available.</p>
+<h3 id="product-level-options-seen-from-sales">Product-level options
+seen from Sales</h3>
+<p>On the product form, the <strong>Sales</strong> tab holds the
+<strong>Invoicing Policy</strong>, <strong>Optional Products</strong>
+(suggested when the product is added to an order), and sales warnings.
+Note a 20.0 behavior: the invoicing policy is recomputed when you change
+the <strong>Product Type</strong>, and choosing "Goods" sets it back to
+"Ordered quantities". Set the product type first, then the policy.</p>
+<p>Taxes: each product has default <strong>Sales Taxes</strong>
+(<code>taxes_id</code>); they are copied to the order line
+<strong>Taxes</strong> column (<code>tax_ids</code>) and can be replaced
+by a <strong>fiscal position</strong> (rules that map taxes, e.g. "EU
+customer -&gt; 0% intra-community"). Taxes are configured by the
+accountant; as a sales consultant you only check that each product and
+customer gets the right ones.</p>
+<p>Payment terms: set on the customer (<strong>Sales &amp;
+Purchase</strong> tab &gt; <strong>Payment Terms</strong>,
+<code>property_payment_term_id</code>) and copied to the order and then
+to the invoice. They define due dates and optional early payment
+discounts (<code>early_discount</code>).</p>
+<h2 id="typical-client-requirements-and-how-to-meet-them">Typical client
+requirements and how to meet them</h2>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>Maple Seating says...</th>
+<th>Standard Odoo answer</th>
+<th>Customization?</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>"We give 10% to resellers on all chairs."</td>
+<td>Enable Pricelists and Discounts. Create a "Resellers" pricelist with
+a rule on the product category Chairs, "Apply" = Discount, 10%. Set it
+as <strong>Pricelist</strong> on reseller contacts (Sales &amp; Purchase
+tab). With Discounts on, the customer sees list price and "10%" on the
+line.</td>
+<td>No</td>
+</tr>
+<tr>
+<td>2</td>
+<td>"Above 20 chairs, the price drops to 180 per chair."</td>
+<td>Pricelist rule with <strong>Min. Quantity</strong> 20 and "Apply" =
+Fixed Price, 180 (<code>min_quantity</code>,
+<code>compute_price = 'fixed'</code>).</td>
+<td>No</td>
+</tr>
+<tr>
+<td>3</td>
+<td>"We invoice 30% upfront, the rest after delivery."</td>
+<td>Either the "Create Invoice" wizard with "Down payment (percentage)"
+30%, then a "Regular invoice" later (the down payment is deducted
+automatically); or Online Payment with Payment 30% so the customer pays
+the deposit when accepting the quote. Payment terms with 30%/70%
+installments are a third option if one invoice is enough.</td>
+<td>No</td>
+</tr>
+<tr>
+<td>4</td>
+<td>"Customers must sign before we start production."</td>
+<td>Enable Online Signature (company default) or tick it on a quotation
+template. The quote is confirmed when the customer clicks "Accept &amp;
+Sign" in the portal.</td>
+<td>No</td>
+</tr>
+<tr>
+<td>5</td>
+<td>"Every office quote has the same structure: chairs, then optional
+armrests and assembly."</td>
+<td>Quotation template with lines and an optional section. The customer
+can add optional lines himself from the online quote.</td>
+<td>No</td>
+</tr>
+<tr>
+<td>6</td>
+<td>"We only invoice what we have shipped."</td>
+<td>Set <strong>Invoicing Policy = Delivered quantities</strong> on
+goods (requires Inventory, <code>sale_stock</code>). "Create Invoice"
+then only invoices delivered quantities; partial deliveries give partial
+invoices.</td>
+<td>No</td>
+</tr>
+<tr>
+<td>7</td>
+<td>"Assembly is billed per hour actually worked."</td>
+<td>Service product with unit "Hours", invoicing policy "Based on
+Timesheets" (<code>service_policy = 'delivered_timesheet'</code>, from
+<code>sale_timesheet</code>), creating a task in a project. Technicians
+log timesheets; invoices follow the hours.</td>
+<td>No</td>
+</tr>
+<tr>
+<td>8</td>
+<td>"Spring promotion: buy 4 Task Stools, get 1 free."</td>
+<td>Sales &gt; Promotions &gt; Discount &amp; Loyalty: program type "Buy
+X Get Y". The salesperson adds the reward on the quotation with the
+<strong>Reward</strong> button (codes go through <strong>Coupon
+Code</strong>).</td>
+<td>No</td>
+</tr>
+<tr>
+<td>9</td>
+<td>"Salespeople must not give more than 15% discount without
+approval."</td>
+<td>No standard approval on discounts in Community. Options: training
+plus reporting on discounts, or a custom constraint/approval step.</td>
+<td>Yes (small development or Enterprise approval tools)</td>
+</tr>
+<tr>
+<td>10</td>
+<td>"We want sales commissions per salesperson."</td>
+<td>The "Commissions" setting (<code>module_sale_commission</code>)
+installs an app that is not in this repository.</td>
+<td>Enterprise only, or customization</td>
+</tr>
+</tbody>
+</table>
+<h2 id="hands-on-exercises">Hands-on exercises</h2>
+<p>Create a fresh database with demo data. From the repository root:</p>
+<div class="sourceCode" id="cb2"><pre
+class="sourceCode bash"><code class="sourceCode bash"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="ex">./odoo-bin</span> <span class="at">-d</span> consult <span class="at">--with-demo</span> <span class="at">-i</span> crm,sale_management,sale_stock,sale_loyalty,sale_timesheet,payment_demo</span></code></pre></div>
+<p><code>sale_crm</code> installs automatically (it bridges
+<code>sale</code> and <code>crm</code>). Log in as <code>admin</code> /
+<code>admin</code>. <code>payment_demo</code> adds a fake payment
+provider named "Demo" so you can test online payments.</p>
+<h3 id="exercise-1---from-lead-to-quotation">Exercise 1 - From lead to
+quotation</h3>
+<ol type="1">
+<li>Go to <strong>Settings &gt; CRM</strong> and enable
+<strong>Leads</strong>. Save.</li>
+<li><strong>CRM &gt; Leads &gt; New</strong>: "40 chairs for new
+office", company "Northwind Offices", email and phone of your choice.
+Save.</li>
+<li>Click <strong>Convert to Opportunity</strong>, create a new
+customer. Set <strong>Expected Revenue</strong> 9000 and an
+<strong>Expected Closing</strong> date.</li>
+<li>Open the activity (clock) icon, schedule a "Call" for tomorrow.</li>
+<li>In <strong>CRM &gt; Sales &gt; My Pipeline</strong>, drag the card
+to "Qualified", then to "Proposition".</li>
+<li>Open the opportunity and click <strong>New Quotation</strong>.</li>
+</ol>
+<p>Expected result: a quotation in state "Quotation" linked to the
+opportunity (the "Quotations" smart button on the opportunity shows 1).
+Your scheduled call appears in <strong>CRM &gt; Sales &gt; My
+Activities</strong>.</p>
+<h3
+id="exercise-2---ergo-chair-with-variants-sold-with-a-reseller-pricelist">Exercise
+2 - Ergo Chair with variants, sold with a reseller pricelist</h3>
+<ol type="1">
+<li><strong>Settings &gt; Sales</strong>: enable
+<strong>Variants</strong>, <strong>Pricelists</strong> and
+<strong>Discounts</strong>. Save.</li>
+<li><strong>Sales &gt; Products &gt; Products &gt; New</strong>: "Ergo
+Chair", Sales Price 220. In <strong>Attributes &amp; Variants</strong>
+add attribute "Color" (create it if missing) with values Black and Grey.
+Save: two variants exist.</li>
+<li><strong>Sales &gt; Products &gt; Pricelists &gt; New</strong>:
+"Resellers". Add a rule: apply on product "Ergo Chair", Discount
+10%.</li>
+<li>Open customer "Northwind Offices", tab <strong>Sales &amp;
+Purchase</strong>, set Pricelist "Resellers".</li>
+<li>Create a quotation for this customer with 10 Ergo Chair Grey.</li>
+</ol>
+<p>Expected result: the line shows unit price 220 and 10% in the
+discount column, subtotal 1980 before taxes. Remove the Discounts
+setting and try again: the unit price is directly 198 and no discount is
+shown.</p>
+<h3
+id="exercise-3---quotation-template-with-optional-products-signature-and-deposit">Exercise
+3 - Quotation template with optional products, signature and
+deposit</h3>
+<ol type="1">
+<li><strong>Settings &gt; Sales</strong>: enable <strong>Online
+Signature</strong> and <strong>Online Payment</strong>, Payment
+30%.</li>
+<li><strong>Sales &gt; Configuration &gt; Sales Orders &gt;
+Templates</strong>: open the demo template "Office Furniture" to see how
+it is built, then create "Office Setup": 1 line Ergo Chair Black, then a
+section "Options" marked optional containing a Task Stool and an
+Assembly service line. Quotation Duration: 15 days.</li>
+<li>Create a quotation for "Northwind Offices", choose
+<strong>Template</strong> "Office Setup".</li>
+<li>Click <strong>Preview</strong> to open the customer view of the
+quote.</li>
+</ol>
+<p>Expected result: the expiration date is today + 15 days, the optional
+lines can be added or removed by the customer in the portal, and the
+button reads "Sign &amp; Pay" (signature then 30% payment). Pay with the
+"Demo" provider: the order becomes a "Sales Order" and the payment is
+linked to it.</p>
+<h3 id="exercise-4---invoicing-policy-and-down-payment">Exercise 4 -
+Invoicing policy and down payment</h3>
+<ol type="1">
+<li>Open product "Task Stool": product type Goods, tick <strong>Track
+Inventory</strong>, then set <strong>Invoicing Policy</strong> to
+"Delivered quantities" (in this order - see the note above).</li>
+<li>Create and confirm a sales order for 10 Task Stools. A
+<strong>Delivery</strong> smart button appears (from
+<code>sale_stock</code>).</li>
+<li>Click <strong>Create Invoice</strong>, choose "Down payment
+(percentage)", 30%. Post the invoice.</li>
+<li>Open the delivery, deliver only 6 (validate and create a
+backorder).</li>
+<li>Back on the order, click <strong>Create Invoice</strong> &gt;
+"Regular invoice".</li>
+</ol>
+<p>Expected result: the second invoice bills 6 stools and deducts the
+30% down payment. The order's "Delivered" column shows 6, "Invoiced" 6,
+and the remaining 4 will be invoiced after the backorder is
+delivered.</p>
+<h3 id="exercise-5---lost-reason-promotion-and-reporting">Exercise 5 -
+Lost reason, promotion and reporting</h3>
+<ol type="1">
+<li>Create a second opportunity, then click <strong>Lost</strong> and
+choose "Too expensive".</li>
+<li><strong>Sales &gt; Promotions &gt; Discount &amp; Loyalty &gt;
+New</strong>: type "Buy X Get Y", rule 4 Task Stool, reward 1 free Task
+Stool.</li>
+<li>Create a quotation with 4 Task Stools and click
+<strong>Reward</strong> on the order to claim the free stool.</li>
+<li>Open <strong>Sales &gt; Reporting &gt; Sales</strong>, switch to
+pivot, group rows by Salesperson and columns by Product Category.</li>
+<li>Open <strong>CRM &gt; Reporting &gt; Pipeline</strong>, filter on
+lost opportunities, group by Lost Reason.</li>
+</ol>
+<p>Expected result: a reward line with a negative amount equal to the
+price of one stool appears on the quotation; the sales pivot shows
+revenue per salesperson; the CRM report counts your lost deal under "Too
+expensive".</p>
+<h2 id="questions-clients-ask">Questions clients ask</h2>
+<p><strong>Do we need CRM if we already use Sales?</strong> No. CRM is
+useful when you need to follow deals before a price is given (pipeline,
+probabilities, follow-ups). If customers order directly, the Sales app
+alone is enough. They work together through <code>sale_crm</code> when
+both are installed.</p>
+<p><strong>What is the difference between a quotation and a sales
+order?</strong> It is the same document (<code>sale.order</code>) at
+different stages. Before confirmation it is a quotation and changes
+nothing elsewhere. After <strong>Confirm</strong>, it becomes a sales
+order: deliveries are created, quantities are reserved and it can be
+invoiced.</p>
+<p><strong>Can a customer accept a quote without calling us?</strong>
+Yes. Click <strong>Send</strong>: the email contains a link to the
+customer portal where he can view, sign ("Accept &amp; Sign") and/or pay
+("Accept &amp; Pay"), depending on the signature and payment settings of
+the order.</p>
+<p><strong>Can we have different prices for the same chair?</strong>
+Yes, with pricelists: by customer, by quantity, by date range or by
+currency. The customer's pricelist is chosen automatically on the order
+and can be changed per order.</p>
+<p><strong>Will taxes be correct for foreign customers?</strong> Taxes
+come from the product and are adapted by the customer's fiscal position.
+The accountant sets these up; test one quote per customer type
+(domestic, EU, export) during the project.</p>
+<p><strong>Can we invoice before delivering?</strong> Yes: products with
+"Ordered quantities" can be invoiced right after confirmation; with
+"Delivered quantities", use a down payment if you want money before
+shipping.</p>
+<p><strong>Can we see what each salesperson sold this month?</strong>
+Yes: Sales &gt; Reporting &gt; Salespersons (pivot and graph on
+<code>sale.report</code>), and CRM &gt; Reporting &gt; Pipeline /
+Forecast for open deals.</p>
+<p><strong>What happens to a quote that the customer never
+answers?</strong> It expires on its expiration date (from the validity
+days or the template's Quotation Duration); the customer can no longer
+accept it online. You can duplicate it or change the date to
+re-offer.</p>
+<h2 id="common-mistakes">Common mistakes</h2>
+<table>
+<thead>
+<tr>
+<th>Mistake</th>
+<th>Consequence</th>
+<th>Avoid it by</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Enabling Leads for a small team that gets few requests</td>
+<td>Extra conversion step nobody needs; leads pile up unconverted.</td>
+<td>Start with opportunities only; enable Leads when a qualification
+step really exists.</td>
+</tr>
+<tr>
+<td>Setting the invoicing policy before the product type</td>
+<td>Policy silently reset to "Ordered quantities" when the type changes
+to Goods; customers billed before delivery.</td>
+<td>Choose the product type first, then review the Sales tab.</td>
+</tr>
+<tr>
+<td>Typing discounts by hand on every line instead of pricelists</td>
+<td>Inconsistent prices, no control, no reporting on agreed
+conditions.</td>
+<td>Encode agreed conditions in pricelists; keep manual discounts for
+exceptions.</td>
+</tr>
+<tr>
+<td>Forgetting to assign the pricelist / payment terms on the
+customer</td>
+<td>Reseller gets public price; invoices due immediately.</td>
+<td>Include pricelist and payment terms in the customer import
+file.</td>
+</tr>
+<tr>
+<td>Confirming orders to "test" in production</td>
+<td>Real deliveries and reservations are created.</td>
+<td>Test in a duplicate database; cancel test orders immediately.</td>
+</tr>
+<tr>
+<td>Using CRM stages to represent delivery or invoicing steps</td>
+<td>Pipeline becomes a mix of sales and operations; won/lost stats are
+wrong.</td>
+<td>Pipeline stops at "Won"; delivery and invoicing status are on the
+sales order.</td>
+</tr>
+<tr>
+<td>Not recording a lost reason</td>
+<td>No way to learn why deals are lost.</td>
+<td>Keep the lost reasons list short and meaningful.</td>
+</tr>
+<tr>
+<td>Activating online payment without a configured payment provider</td>
+<td>Customers cannot confirm the quote.</td>
+<td>Configure a provider in Sales &gt; Configuration &gt; Payments
+before going live.</td>
+</tr>
+</tbody>
+</table>
+<h2 id="self-check">Self-check</h2>
+<ol type="1">
+<li>What is the technical difference between a lead and an
+opportunity?</li>
+</ol>
+<details><summary>Answer</summary>
+Both are `crm.lead` records; the field `type` is 'lead' or 'opportunity'. Leads only exist when the "Leads" setting (group `crm.group_use_lead`) is enabled.
+</details>
+
+<ol start="2" type="1">
+<li>A quotation is confirmed. Which model holds it now, and what
+changes?</li>
+</ol>
+<details><summary>Answer</summary>
+Still `sale.order`, its state goes from Quotation (or Quotation Sent) to Sales Order. If Inventory is installed, a delivery order is created for goods; the order can now be invoiced according to the invoicing policy.
+</details>
+
+<ol start="3" type="1">
+<li>Maple Seating wants resellers to see "220, discount 10%" rather than
+"198" on their quotes. What do you configure?</li>
+</ol>
+<details><summary>Answer</summary>
+A pricelist with a 10% discount rule assigned to resellers, plus the Discounts setting (`sale.group_discount_per_so_line`), which makes pricelist discounts appear in the discount column.
+</details>
+
+<ol start="4" type="1">
+<li>Which setting would you use for "the customer must pay 30% to
+confirm the quote online"?</li>
+</ol>
+<details><summary>Answer</summary>
+Online Payment with Payment set to 30% (`portal_confirmation_pay`, `prepayment_percent`), plus a payment provider. It can be overridden per quotation template ("Prepayment") and per order.
+</details>
+
+<ol start="5" type="1">
+<li>A product has invoicing policy "Delivered quantities". 10 are
+ordered, 6 delivered. What does "Create Invoice" &gt; "Regular invoice"
+bill?</li>
+</ol>
+<details><summary>Answer</summary>
+6 units (minus any down payment already invoiced). The remaining 4 are invoiced once delivered.
+</details>
+
+<ol start="6" type="1">
+<li>Where do quotation templates come from, and how do you enable them
+in 20.0?</li>
+</ol>
+<details><summary>Answer</summary>
+From the `sale_management` module (the Sales app). There is no setting: the Template field and Sales > Configuration > Sales Orders > Templates are available as soon as the app is installed.
+</details>
+
+<ol start="7" type="1">
+<li>Which bridge module creates a delivery when a sales order is
+confirmed, and which one bills hours from timesheets?</li>
+</ol>
+<details><summary>Answer</summary>
+`sale_stock` (auto-installed with Sales and Inventory) for deliveries; `sale_timesheet` (with `sale_project`) for the "Based on Timesheets" service invoicing policy.
+</details>
+
+<ol start="8" type="1">
+<li>A client asks for an approval workflow when discounts exceed 15%.
+Standard or custom?</li>
+</ol>
+<details><summary>Answer</summary>
+Not standard in Community. It needs a customization (or Enterprise tools); meanwhile pricelists and sales reporting reduce the risk.
+</details>
+
+<h2 id="further-practice">Further practice</h2>
+<ul>
+<li>Official user documentation, Sales and CRM sections: <a
+href="https://www.odoo.com/documentation/master/applications.html">https://www.odoo.com/documentation/master/applications.html</a></li>
+<li>Free Odoo eLearning courses on CRM and Sales: <a
+href="https://www.odoo.com/slides">https://www.odoo.com/slides</a></li>
+<li>Redo exercise 3 with the "Office Furniture" demo template and
+compare it with yours: which lines are optional, what validity,
+signature and prepayment it uses.</li>
+<li>Build a second sales team "Resellers" with its own pipeline and
+email alias, and check that its opportunities are kept separate in CRM
+&gt; Sales &gt; Teams.</li>
+<li>Sell 10 hours of "Assembly service" with "Based on Timesheets", log
+6 hours on the generated task, and check what "Create Invoice"
+proposes.</li>
+</ul>
+</body>
+</html>

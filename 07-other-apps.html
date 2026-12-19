@@ -1,0 +1,1284 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc 3.14" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>07 - Other Apps</title>
+  <style>
+    /* Default styles provided by pandoc.
+    ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+    */
+    html {
+      color: #1a1a1a;
+      color: light-dark(#1a1a1a, #fdfdfd);
+      background-color: #fdfdfd;
+      background-color: light-dark(#fdfdfd, #1a1a1a);
+      color-scheme: light dark;
+    }
+    body {
+      margin: 0 auto;
+      max-width: 36em;
+      padding-left: 50px;
+      padding-right: 50px;
+      padding-top: 50px;
+      padding-bottom: 50px;
+      hyphens: auto;
+      overflow-wrap: break-word;
+      text-rendering: optimizeLegibility;
+      font-kerning: normal;
+    }
+    @media (max-width: 600px) {
+      body {
+        font-size: 0.9em;
+        padding: 12px;
+      }
+      h1 {
+        font-size: 1.8em;
+      }
+    }
+    p {
+      margin: 1em 0;
+    }
+    a, a:visited {
+      color: inherit;
+    }
+    img {
+      max-width: 100%;
+    }
+    svg {
+      height: auto;
+      max-width: 100%;
+    }
+    h1, h2, h3, h4, h5, h6 {
+      margin-top: 1.4em;
+    }
+    h5, h6 {
+      font-size: 1em;
+      font-style: italic;
+    }
+    h6 {
+      font-weight: normal;
+    }
+    ol, ul {
+      padding-left: 1.7em;
+      margin-top: 1em;
+    }
+    li > ol, li > ul {
+      margin-top: 0;
+    }
+    blockquote {
+      margin: 1em 0 1em 1.7em;
+      padding-left: 1em;
+      border-left: 2px solid;
+      border-color: #e6e6e6;
+      border-color: light-dark(#e6e6e6, #4c4c4c);
+      color: #606060;
+      color: light-dark(#606060, #b6b6b6);
+    }
+    code {
+      white-space: pre-wrap;
+      font-family: Menlo, Monaco, Consolas, 'Lucida Console', monospace;
+      font-size: 85%;
+      margin: 0;
+      hyphens: manual;
+    }
+    pre {
+      margin: 1em 0;
+      overflow: auto;
+    }
+    pre code {
+      padding: 0;
+      overflow: visible;
+      overflow-wrap: normal;
+    }
+    .sourceCode {
+     background-color: transparent;
+     overflow: visible;
+    }
+    hr {
+      border: none;
+      border-top: 1px solid currentColor;
+      height: 1px;
+      margin: 1em 0;
+    }
+    table {
+      margin: 1em 0;
+      border-collapse: collapse;
+      width: 100%;
+      overflow-x: auto;
+      display: block;
+      font-variant-numeric: lining-nums tabular-nums;
+    }
+    table caption {
+      margin-bottom: 0.75em;
+    }
+    tbody {
+      margin-top: 0.5em;
+      border-top: 1px solid currentColor;
+      border-bottom: 1px solid currentColor;
+    }
+    th {
+      border-top: 1px solid currentColor;
+      padding: 0.25em 0.5em 0.25em 0.5em;
+    }
+    td {
+      padding: 0.125em 0.5em 0.25em 0.5em;
+    }
+    header {
+      margin-bottom: 4em;
+      text-align: center;
+    }
+    #TOC li {
+      list-style: none;
+    }
+    #TOC ul {
+      padding-left: 1.3em;
+    }
+    #TOC > ul {
+      padding-left: 0;
+    }
+    #TOC a:not(:hover) {
+      text-decoration: none;
+    }
+    span.smallcaps{font-variant: small-caps;}
+    em, em em em, em em em em em {
+      font-style: italic;
+    }
+    em em, em em em em {
+      font-style: normal;
+    }
+    div.columns{display: flex; gap: 1.5em;}
+    div.column{flex: auto;}
+    @media screen {
+    div.columns{gap: min(4vw, 1.5em);}
+    div.column{overflow-x: auto;}
+    }
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    /* The extra [class] is a hack that increases specificity enough to
+       override a similar rule in reveal.js */
+    ul.task-list[class]{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      font-size: inherit;
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1.6em;
+      vertical-align: middle;
+    }
+    /* CSS for syntax highlighting */
+    html { -webkit-text-size-adjust: 100%; }
+    pre > code.sourceCode { white-space: pre; position: relative; }
+    pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+    pre > code.sourceCode > span:empty { height: 1.2em; }
+    .sourceCode { overflow: visible; }
+    code.sourceCode > span { color: inherit; text-decoration: inherit; }
+    div.sourceCode { margin: 1em 0; }
+    pre.sourceCode { margin: 0; }
+    @media screen {
+    div.sourceCode { overflow: auto; }
+    }
+    @media print {
+    pre > code.sourceCode { white-space: pre-wrap; }
+    pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+    }
+    pre.numberSource code
+      { counter-reset: source-line 0; }
+    pre.numberSource code > span
+      { position: relative; left: -4em; counter-increment: source-line; }
+    pre.numberSource code > span > a:first-child::before
+      { content: counter(source-line);
+        position: relative; left: -1em; text-align: right; vertical-align: baseline;
+        border: none; display: inline-block;
+        -webkit-touch-callout: none; -webkit-user-select: none;
+        -khtml-user-select: none; -moz-user-select: none;
+        -ms-user-select: none; user-select: none;
+        padding: 0 4px; width: 4em;
+        color: #aaaaaa;
+      }
+    pre.numberSource { margin-left: 3em; border-left: 1px solid #aaaaaa;  padding-left: 4px; }
+    div.sourceCode
+      {   }
+    @media screen {
+    pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+    }
+    code span.al { color: #ff0000; font-weight: bold; } /* Alert */
+    code span.an { color: #60a0b0; font-weight: bold; font-style: italic; } /* Annotation */
+    code span.at { color: #7d9029; } /* Attribute */
+    code span.bn { color: #40a070; } /* BaseN */
+    code span.bu { color: #008000; } /* BuiltIn */
+    code span.cf { color: #007020; font-weight: bold; } /* ControlFlow */
+    code span.ch { color: #4070a0; } /* Char */
+    code span.cn { color: #880000; } /* Constant */
+    code span.co { color: #60a0b0; font-style: italic; } /* Comment */
+    code span.cv { color: #60a0b0; font-weight: bold; font-style: italic; } /* CommentVar */
+    code span.do { color: #ba2121; font-style: italic; } /* Documentation */
+    code span.dt { color: #902000; } /* DataType */
+    code span.dv { color: #40a070; } /* DecVal */
+    code span.er { color: #ff0000; font-weight: bold; } /* Error */
+    code span.ex { } /* Extension */
+    code span.fl { color: #40a070; } /* Float */
+    code span.fu { color: #06287e; } /* Function */
+    code span.im { color: #008000; font-weight: bold; } /* Import */
+    code span.in { color: #60a0b0; font-weight: bold; font-style: italic; } /* Information */
+    code span.kw { color: #007020; font-weight: bold; } /* Keyword */
+    code span.op { color: #666666; } /* Operator */
+    code span.ot { color: #007020; } /* Other */
+    code span.pp { color: #bc7a00; } /* Preprocessor */
+    code span.sc { color: #4070a0; } /* SpecialChar */
+    code span.ss { color: #bb6688; } /* SpecialString */
+    code span.st { color: #4070a0; } /* String */
+    code span.va { color: #19177c; } /* Variable */
+    code span.vs { color: #4070a0; } /* VerbatimString */
+    code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } /* Warning */
+    @media print {
+      html {
+        color-scheme: light only;
+      }
+      html, body, pre, code {
+        background-color: transparent;
+      }
+      body, a, a:visited, blockquote {
+        color: black;
+      }
+      pre, code {
+        padding: 0;
+      }
+      p, h2, h3 {
+        orphans: 3;
+        widows: 3;
+      }
+      h2, h3, h4 {
+        page-break-after: avoid;
+      }
+    }  </style>
+  <style>
+  :root{--fg:#1f2328;--muted:#59636e;--bg:#fff;--code:#f6f8fa;--border:#d1d9e0;--accent:#714b67}
+  @media (prefers-color-scheme:dark){:root{--fg:#e6edf3;--muted:#9198a1;--bg:#0d1117;--code:#161b22;--border:#30363d;--accent:#c39bd3}}
+  html{background:var(--bg);color:var(--fg)}
+  body{font:16px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif;max-width:980px;margin:0 auto;padding:2rem 1.5rem 4rem;background:var(--bg);color:var(--fg)}
+  header#title-block-header{display:none}
+  h1{color:var(--accent);border-bottom:2px solid var(--accent);padding-bottom:.3em}
+  h2{border-bottom:1px solid var(--border);padding-bottom:.25em;margin-top:2.2em}
+  h3{margin-top:1.6em}
+  a{color:var(--accent)}
+  code{font:0.88em ui-monospace,SFMono-Regular,Menlo,monospace;background:var(--code);padding:.15em .35em;border-radius:4px}
+  pre{background:var(--code);border:1px solid var(--border);border-radius:6px;padding:1em;overflow:auto;line-height:1.45}
+  pre code{background:none;padding:0}
+  table{border-collapse:collapse;width:100%;margin:1em 0;display:block;overflow-x:auto}
+  th,td{border:1px solid var(--border);padding:.45em .75em;text-align:left;vertical-align:top}
+  th{background:var(--code)}
+  blockquote{margin:1em 0;padding:.5em 1em;border-left:4px solid var(--accent);color:var(--muted);background:var(--code);border-radius:0 6px 6px 0}
+  blockquote p{margin:.4em 0}
+  nav#TOC{background:var(--code);border:1px solid var(--border);border-radius:6px;padding:.75em 1.25em;margin:1.5em 0}
+  nav#TOC>ul{margin:0;padding-left:1.1em}
+  nav#TOC ul ul{padding-left:1.2em}
+  nav#TOC::before{content:"Contents";font-weight:600;display:block;margin-bottom:.3em}
+  ul.task-list{list-style:none;padding-left:1em}
+  .docnav{font-size:.9em;margin-bottom:1.5em;color:var(--muted)}
+  .docnav a{margin-right:1em}
+  code span.co{color:var(--muted)}
+  </style>
+</head>
+<body>
+<div class="docnav"><a href="README.html"><b>Learning path</b></a><a href="01-erp-and-odoo-basics.html" title="ERP and Odoo Basics">01</a><a href="02-sales-crm.html" title="Sales and CRM">02</a><a href="03-purchase.html" title="Purchase">03</a><a href="04-inventory.html" title="Inventory">04</a><a href="05-accounting.html" title="Accounting and Invoicing">05</a><a href="06-manufacturing.html" title="Manufacturing">06</a><a href="07-other-apps.html" title="Other Apps">07</a><a href="08-configuration-toolkit.html" title="Configuration Toolkit">08</a><a href="09-implementation-methodology.html" title="Implementation Methodology">09</a><a href="10-technical-primer.html" title="Technical Primer for Consultants">10</a><a href="11-capstone-project.html" title="Capstone Project">11</a><a href="reference/ARCHITECTURE.html">Reference</a></div>
+<header id="title-block-header">
+<h1 class="title">07 - Other Apps</h1>
+</header>
+<nav id="TOC" role="doc-toc">
+<ul>
+<li><a href="#07---other-apps-services-people-website-and-retail"
+id="toc-07---other-apps-services-people-website-and-retail">07 - Other
+Apps: Services, People, Website and Retail</a>
+<ul>
+<li><a href="#what-you-will-learn" id="toc-what-you-will-learn">What you
+will learn</a></li>
+<li><a href="#1-project-timesheets-and-selling-services"
+id="toc-1-project-timesheets-and-selling-services">1. Project,
+Timesheets and selling services</a></li>
+<li><a
+href="#2-people-employees-time-off-expenses-attendances-recruitment"
+id="toc-2-people-employees-time-off-expenses-attendances-recruitment">2.
+People: Employees, Time Off, Expenses, Attendances, Recruitment</a></li>
+<li><a href="#3-discuss-and-the-chatter-mail"
+id="toc-3-discuss-and-the-chatter-mail">3. Discuss and the chatter
+(mail)</a></li>
+<li><a href="#4-website-and-ecommerce"
+id="toc-4-website-and-ecommerce">4. Website and eCommerce</a></li>
+<li><a href="#5-point-of-sale" id="toc-5-point-of-sale">5. Point of
+Sale</a></li>
+<li><a href="#6-email-marketing-events-and-surveys"
+id="toc-6-email-marketing-events-and-surveys">6. Email Marketing, Events
+and Surveys</a></li>
+<li><a href="#7-dashboards" id="toc-7-dashboards">7. Dashboards</a></li>
+<li><a href="#apps-you-will-meet-in-enterprise"
+id="toc-apps-you-will-meet-in-enterprise">Apps you will meet in
+Enterprise</a></li>
+<li><a href="#self-check" id="toc-self-check">Self-check</a></li>
+<li><a href="#further-practice" id="toc-further-practice">Further
+practice</a></li>
+</ul></li>
+</ul>
+</nav>
+<h1 id="07---other-apps-services-people-website-and-retail">07 - Other
+Apps: Services, People, Website and Retail</h1>
+<blockquote>
+<p>Consultant Path, chapter 7 of 11. Previous: <a
+href="06-manufacturing.html">06 - Manufacturing</a>. Next: <a
+href="08-configuration-toolkit.html">08 - Configuration Toolkit</a>.
+Back to the <a href="README.html">learning path</a>.</p>
+</blockquote>
+<p>The previous chapters covered the "core loop" of a trading and
+manufacturing company: Sales, Purchase, Inventory, Accounting and
+Manufacturing. Most real projects also touch a ring of other apps around
+that loop: services billed by the hour, HR processes, the website and
+webshop, the shop counter, and marketing. This chapter gives you an
+overview of each one - enough to explain it to a customer, recognise its
+technical models, and know which setting to look at first. It does not
+go deep; you will learn the details on real projects.</p>
+<p>All menu paths and field labels below were checked against the Odoo
+20.0 Community source code. Where a click path depends on your
+configuration, it is described in general terms.</p>
+<h2 id="what-you-will-learn">What you will learn</h2>
+<ul>
+<li>How Project, Timesheets and Sales work together to sell the
+"Assembly service" by the hour and invoice the hours actually
+worked.</li>
+<li>The HR family: Employees, Time Off, Expenses (including re-invoicing
+an expense to a customer), Attendances and Recruitment.</li>
+<li>Why every business document has a "chatter", and what activities,
+followers and email aliases are.</li>
+<li>How an online order on the Website becomes a
+<code>sale.order</code>, a payment transaction and a delivery.</li>
+<li>How the Point of Sale works with sessions and payment methods, and
+what it writes into Inventory and Accounting.</li>
+<li>What Email Marketing, Events, Surveys and Dashboards do, in one
+paragraph each.</li>
+<li>Which apps your customers may ask about that are only in Odoo
+Enterprise.</li>
+</ul>
+<h3 id="install-the-modules-for-the-exercises">Install the modules for
+the exercises</h3>
+<p>Run this once to create a practice database with demo data (demo data
+= sample records Odoo ships for testing) and every module used in this
+chapter:</p>
+<div class="sourceCode" id="cb1"><pre
+class="sourceCode bash"><code class="sourceCode bash"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="ex">./odoo-bin</span> <span class="at">-d</span> consult <span class="at">--with-demo</span> <span class="at">-i</span> sale_timesheet,hr_expense,hr_holidays,hr_attendance,hr_recruitment,website_sale,payment_demo,point_of_sale,pos_restaurant,mass_mailing,website_event,survey,spreadsheet_dashboard</span></code></pre></div>
+<p>Several "bridge" modules (small modules that connect two apps)
+install automatically when both of their parents are present, for
+example <code>sale_project</code>, <code>sale_expense</code>,
+<code>website_sale_stock</code> and <code>pos_stock</code>. You do not
+need to list them. If you also installed <code>stock</code> and
+<code>sale_management</code> in earlier chapters (recommended, use the
+same database), the Inventory links described below will work.</p>
+<hr />
+<h2 id="1-project-timesheets-and-selling-services">1. Project,
+Timesheets and selling services</h2>
+<h3 id="purpose">Purpose</h3>
+<p>Maple Seating does not only sell chairs; it sells installation work
+by the hour. The company needs to (1) organise the work as tasks, (2)
+let installers record the hours they spend, and (3) invoice the customer
+for exactly those hours. Three modules cooperate:</p>
+<ul>
+<li><strong>Project</strong> (<code>project</code>) - organises work
+into projects and tasks shown on a kanban board (a board of cards in
+columns, one column per stage).</li>
+<li><strong>Timesheets</strong> (<code>hr_timesheet</code>) - lets
+employees log time against a project or task.</li>
+<li><strong>Sales bridges</strong> (<code>sale_project</code>,
+<code>sale_timesheet</code>) - a sold service product can create a task
+automatically, and the hours logged on that task become the "delivered
+quantity" on the sales order line, ready to invoice.</li>
+</ul>
+<h3 id="key-concepts">Key concepts</h3>
+<table>
+<thead>
+<tr>
+<th>Concept</th>
+<th>Technical model</th>
+<th>What it is</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Project</td>
+<td><code>project.project</code></td>
+<td>A container of tasks, e.g. "Customer installations". Has options
+such as Billable (<code>allow_billable</code>), Timesheets
+(<code>allow_timesheets</code>), Milestones, Task Dependencies,
+Recurring Tasks.</td>
+</tr>
+<tr>
+<td>Task</td>
+<td><code>project.task</code></td>
+<td>One piece of work. When created from a sale, its "Sales Order Item"
+field (<code>sale_line_id</code>) links it to the order line.</td>
+</tr>
+<tr>
+<td>Task stage</td>
+<td><code>project.task.type</code></td>
+<td>The kanban columns (New, In Progress, Done...).</td>
+</tr>
+<tr>
+<td>Milestone</td>
+<td><code>project.milestone</code></td>
+<td>A checkpoint in a project; can also be an invoicing basis.</td>
+</tr>
+<tr>
+<td>Timesheet line</td>
+<td><code>account.analytic.line</code></td>
+<td>One time entry: date, employee, project, task, description, hours
+(<code>unit_amount</code>). Yes, a timesheet is an analytic line - this
+is why time cost shows up in analytic (cost-tracking) reports.</td>
+</tr>
+<tr>
+<td>Service product</td>
+<td><code>product.template</code> with type Service</td>
+<td>Its "Create on Order" field (<code>service_tracking</code>) decides
+what the sale creates: Nothing, Task, Project &amp; Task, or Project.
+Its "Invoicing Policy" (<code>service_policy</code>) can be
+Prepaid/Fixed Price, Based on Timesheets, Based on Milestones (if
+milestones are enabled) or Based on Delivery (Manual).</td>
+</tr>
+</tbody>
+</table>
+<p>The magic of <code>sale_timesheet</code>: a sales order line whose
+product is invoiced "Based on Timesheets" gets its delivered quantity
+computed from the timesheet lines linked to it (technically
+<code>qty_delivered_method = 'timesheet'</code>). "Create Invoice" on
+the order then invoices those hours.</p>
+<h3 id="settings-that-matter">Settings that matter</h3>
+<ul>
+<li><strong>Project &gt; Configuration &gt; Settings</strong>: "Task
+Logs" (this installs <code>hr_timesheet</code>) and "Project
+Stages".</li>
+<li><strong>Timesheets &gt; Configuration</strong> (Settings page of the
+Timesheets app): "Project Time Unit" and "Encoding Method" (hours or
+days), reminders, and "Time Off" (creates timesheets automatically for
+approved leave, module <code>project_timesheet_holidays</code>).</li>
+<li><strong>On each project</strong> (project form, settings tab):
+Billable, Timesheets, Milestones, Task Dependencies, Recurring Tasks. In
+20.0 these are per-project options, not global settings.</li>
+<li><strong>On the employee</strong>: "Hourly Cost"
+(<code>hourly_cost</code>) - used to value timesheets in cost and margin
+reports (Project &gt; Reporting &gt; Margins comes from
+<code>sale_project</code>).</li>
+</ul>
+<h3 id="maple-seating-scenario">Maple Seating scenario</h3>
+<p>Maple Seating creates a service product "Assembly service": Product
+Type = Service, Sales Price 60.00 per hour, Unit = Hours, Invoicing
+Policy = Based on Timesheets, Create on Order = Task, with the project
+"Customer installations" selected. The customer Acme Offices orders 10
+Ergo Chairs plus 4 hours of Assembly service. When the salesperson
+confirms the quotation, Odoo creates a task "S000xx - Assembly service"
+in "Customer installations", linked to the order line. The installer
+Jane logs 3.5 hours on the task. Back on the sales order, the Assembly
+line shows Delivered = 3.5, so the invoice bills 3.5 hours, not the 4
+ordered.</p>
+<h3 id="exercise">Exercise</h3>
+<ol type="1">
+<li>In Sales, create the "Assembly service" product as described above
+(create the project "Customer installations" from the product form if
+needed, and make sure it is Billable with Timesheets enabled).</li>
+<li>Create and confirm a quotation for any customer with 4 Hours of
+"Assembly service".</li>
+<li>Use the "Tasks" smart button (the counter buttons at the top of a
+form) on the order to open the task; on its Timesheets tab, log 3.5
+hours for an employee.</li>
+<li>Return to the order and click "Create Invoice".</li>
+</ol>
+<p><strong>Expected result:</strong> one task created on confirmation;
+the order line shows Delivered 3.5 and Invoiced 0 before invoicing; the
+draft invoice contains 3.5 hours at 60.00 = 210.00 (before tax).
+Timesheets &gt; Reporting &gt; Timesheets &gt; By Billing Type shows the
+3.5 hours as billed on timesheets.</p>
+<h3 id="pitfall">Pitfall</h3>
+<p>Setting Invoicing Policy to "Prepaid/Fixed Price" when the customer
+should pay for time actually spent (or the reverse). The policy is
+copied to the order line when the quotation is created; changing the
+product later does not fix orders already confirmed. Also, a timesheet
+logged on a task that has no Sales Order Item is non-billable - check
+that installers log time on the task created by the sale, not on a
+random internal task.</p>
+<hr />
+<h2 id="2-people-employees-time-off-expenses-attendances-recruitment">2.
+People: Employees, Time Off, Expenses, Attendances, Recruitment</h2>
+<h3 id="purpose-1">Purpose</h3>
+<p>These apps manage the staff side of Maple Seating: who works there,
+when they are absent, what they spend, when they clock in, and who is
+being hired. All of them are built around one central record, the
+employee.</p>
+<ul>
+<li><strong>Employees</strong> (<code>hr</code>) - the employee
+directory, departments, managers, working schedules.</li>
+<li><strong>Time Off</strong> (<code>hr_holidays</code>) - leave
+requests, allocations (how many days someone is entitled to) and
+approvals.</li>
+<li><strong>Expenses</strong> (<code>hr_expense</code>) - employees
+record what they paid (travel, meals), managers approve, accounting
+reimburses. With <code>sale_expense</code>, an expense can be
+re-invoiced to a customer.</li>
+<li><strong>Attendances</strong> (<code>hr_attendance</code>) - check-in
+/ check-out, from the backend or a kiosk screen.</li>
+<li><strong>Recruitment</strong> (<code>hr_recruitment</code>) - job
+positions and an applicant pipeline.</li>
+</ul>
+<h3 id="key-concepts-1">Key concepts</h3>
+<table>
+<thead>
+<tr>
+<th>Concept</th>
+<th>Technical model</th>
+<th>What it is</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Employee</td>
+<td><code>hr.employee</code></td>
+<td>The person as a worker: job, department, manager, working schedule,
+private info. Distinct from a user (<code>res.users</code>, a login) and
+a contact (<code>res.partner</code>).</td>
+</tr>
+<tr>
+<td>Employee record (version)</td>
+<td><code>hr.version</code></td>
+<td>In 20.0, contract-type data (dates, schedule, wage fields) is stored
+as dated "versions" of the employee.</td>
+</tr>
+<tr>
+<td>Department</td>
+<td><code>hr.department</code></td>
+<td>Organisation unit with a manager, e.g. "Workshop",
+"Installations".</td>
+</tr>
+<tr>
+<td>Time type</td>
+<td><code>hr.work.entry.type</code></td>
+<td>In 20.0 the leave types ("Paid Time Off", "Sick Time Off") are Time
+Types, configured under Time Off &gt; Configuration &gt; Time Types. Key
+fields: "Requires Allocation", "Time Off Validation" (None, By HR
+Responsible, By Time Off Approver, or both).</td>
+</tr>
+<tr>
+<td>Allocation</td>
+<td><code>hr.leave.allocation</code></td>
+<td>Grants an employee N days of a time type, manually or via an accrual
+plan (<code>hr.leave.accrual.plan</code>, days earned over time).</td>
+</tr>
+<tr>
+<td>Time off request</td>
+<td><code>hr.leave</code></td>
+<td>One absence request, approved or refused.</td>
+</tr>
+<tr>
+<td>Expense</td>
+<td><code>hr.expense</code></td>
+<td>One expense line: product (category), amount, receipt, "Paid by"
+(Employee or Company Card). Statuses: Draft, Submitted, Approved,
+Posted, In Payment, Paid, Refused.</td>
+</tr>
+<tr>
+<td>Attendance</td>
+<td><code>hr.attendance</code></td>
+<td>One check-in / check-out pair; "Worked Hours" is computed.</td>
+</tr>
+<tr>
+<td>Job position / Applicant</td>
+<td><code>hr.job</code> / <code>hr.applicant</code></td>
+<td>An open position and the people applying, moving through stages
+(<code>hr.recruitment.stage</code>).</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Expense flow in 20.0:</strong> there is no separate "expense
+report" document any more - each <code>hr.expense</code> is submitted
+and approved on its own. Approving it creates the accounting journal
+entry (<code>account.move</code>); for "Paid by Employee", the company
+then registers the reimbursement payment.</p>
+<p><strong>Re-invoicing (sale_expense):</strong> an expense product has
+a "Re-Invoice Costs" field (<code>reinvoice_policy</code>: No, At cost,
+At Sales price). If it is not "No", the expense form shows "Reinvoice
+to" (<code>sale_order_id</code>), where you pick a confirmed sales
+order. When the expense's journal entry is posted, Odoo adds a line to
+that sales order so the cost can be invoiced to the customer.</p>
+<h3 id="settings-that-matter-1">Settings that matter</h3>
+<ul>
+<li><strong>Employees &gt; Configuration &gt; Settings</strong>:
+presence display, contract and work permit expiration notice periods.
+<strong>Employees &gt; Configuration &gt; Time Management &gt; Working
+Schedules</strong> defines weekly hours (used by Time Off to count
+days).</li>
+<li><strong>Time Off &gt; Configuration</strong>: Time Types, Accrual
+Plans, Company Holidays, Mandatory Days.</li>
+<li><strong>Expenses &gt; Configuration &gt; Settings</strong>:
+"Incoming Emails" (let employees send receipts to an email alias that
+creates expenses) and the Accounting / payment method options.
+<strong>Expenses &gt; Configuration &gt; Expense Products</strong>
+defines categories like "Travel" or "Mileage" with their cost and
+re-invoice policy.</li>
+<li><strong>Attendances &gt; Configuration &gt; Settings</strong>: Kiosk
+Mode, "Automatic Check-Out", "Attendance Validation", PIN codes (set per
+employee).</li>
+<li><strong>Recruitment &gt; Configuration</strong>: Stages, job boards
+(email aliases per job position).</li>
+</ul>
+<h3 id="maple-seating-scenario-1">Maple Seating scenario</h3>
+<p>Installer Jane drives to Acme Offices to install the 10 chairs and
+pays 45.00 for parking and fuel. In Expenses &gt; My Expenses she
+creates an expense with product "Travel" (configured with Re-Invoice
+Costs = At cost), attaches a photo of the receipt, sets "Reinvoice to" =
+the Acme sales order, and submits it. Her manager approves; the
+accountant posts the entry and pays Jane back. The Acme order now has an
+extra 45.00 "Travel" line, invoiced along with the chairs and the
+assembly hours. Separately, Jane requests two days of Paid Time Off next
+month, and the workshop staff clock in on a tablet in Kiosk Mode.</p>
+<h3 id="exercise-1">Exercise</h3>
+<ol type="1">
+<li>In Expenses &gt; Configuration &gt; Expense Products, open (or
+create) a "Travel" product and set Re-Invoice Costs = At cost.</li>
+<li>As an employee, create an expense of 45.00 with that product, set
+"Reinvoice to" to the confirmed order from Exercise 1, and click
+"Submit".</li>
+<li>As the manager, click "Approve". Open the journal entry (button on
+the expense) and post it if it is still in draft.</li>
+<li>Open the sales order.</li>
+</ol>
+<p><strong>Expected result:</strong> the order has a new line "Travel"
+for 45.00 with delivered quantity 1, and "Create Invoice" proposes it.
+The expense status moves Submitted &gt; Approved &gt; Posted.</p>
+<h3 id="pitfall-1">Pitfall</h3>
+<p>Mixing up employee, user and contact. A person can be an employee
+without a login (a workshop worker who only uses the kiosk), and a user
+without an employee record cannot submit expenses or time off. Also:
+re-invoicing only works on a confirmed sales order and only for products
+whose Re-Invoice Costs is not "No" - consultants often forget to set it
+on the expense product.</p>
+<hr />
+<h2 id="3-discuss-and-the-chatter-mail">3. Discuss and the chatter
+(mail)</h2>
+<h3 id="purpose-2">Purpose</h3>
+<p>The <code>mail</code> module (installed with almost every app)
+provides the <strong>Discuss</strong> app (internal chat channels and
+direct messages) and, more importantly, the <strong>chatter</strong>:
+the message thread at the side or bottom of nearly every business
+document - quotations, tasks, invoices, employees, expenses. The chatter
+answers "who did what, when, and what is next?" without leaving the
+record. That is why every document has one: a model only has to inherit
+<code>mail.thread</code> to get it.</p>
+<h3 id="key-concepts-2">Key concepts</h3>
+<table>
+<thead>
+<tr>
+<th>Concept</th>
+<th>Technical model</th>
+<th>What it is</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Thread / chatter</td>
+<td><code>mail.thread</code> (mixin)</td>
+<td>Makes a model "talk": messages, logged notes, tracked field changes
+(e.g. "Stage: New &gt; Done").</td>
+</tr>
+<tr>
+<td>Message</td>
+<td><code>mail.message</code></td>
+<td>A "Send message" (emailed to followers, visible to the customer) or
+a "Log note" (internal only).</td>
+</tr>
+<tr>
+<td>Follower</td>
+<td><code>mail.followers</code></td>
+<td>A partner subscribed to a record; receives its messages by email.
+Customers become followers when you send them a quotation.</td>
+</tr>
+<tr>
+<td>Activity</td>
+<td><code>mail.activity</code>, <code>mail.activity.type</code></td>
+<td>A to-do with a due date assigned to a user (call, email, meeting,
+upload document). Requires the <code>mail.activity.mixin</code>.</td>
+</tr>
+<tr>
+<td>Activity plan</td>
+<td><code>mail.activity.plan</code></td>
+<td>A predefined list of activities scheduled in one click (e.g.
+Employees &gt; Configuration &gt; Onboarding / Offboarding).</td>
+</tr>
+<tr>
+<td>Email alias</td>
+<td><code>mail.alias</code></td>
+<td>An email address that creates or updates records when it receives
+mail, e.g. a project's email that creates tasks. This "email gateway"
+also routes customer replies back into the right chatter.</td>
+</tr>
+<tr>
+<td>Channel</td>
+<td><code>discuss.channel</code></td>
+<td>A chat room in Discuss.</td>
+</tr>
+</tbody>
+</table>
+<h3 id="settings-that-matter-2">Settings that matter</h3>
+<ul>
+<li><strong>Settings &gt; General Settings</strong>: the alias domain
+and outgoing / incoming mail server configuration (look for the Discuss
+and email-related blocks; incoming mail servers require developer
+mode).</li>
+<li><strong>On records with an alias</strong>: e.g. the project form has
+"Project's Email" and "Accept Emails From"; the Expenses settings have
+"Incoming Emails".</li>
+<li>Activity types are configured per app (most apps have Configuration
+&gt; Activity Types).</li>
+</ul>
+<h3 id="maple-seating-scenario-2">Maple Seating scenario</h3>
+<p>The sales manager schedules a "Call" activity on the Acme quotation
+for Friday. The customer replies to the quotation email; thanks to the
+email gateway, the reply appears in the quotation's chatter and the
+salesperson (a follower) is notified. The project "Customer
+installations" has the alias <code>installations@</code> so that Acme
+can email a support request that becomes a task.</p>
+<h3 id="exercise-2">Exercise</h3>
+<p>On any sales order: log an internal note mentioning a colleague with
+<code>@</code>, schedule an activity of type "Call" for tomorrow, add a
+follower, then change the order's salesperson.</p>
+<p><strong>Expected result:</strong> the chatter shows the note, the
+planned activity (also visible from the activity clock icon in the top
+bar), the new follower in the follower counter, and a tracking message
+for the salesperson change.</p>
+<h3 id="pitfall-2">Pitfall</h3>
+<p>Using "Send message" when you meant "Log note": messages are emailed
+to all followers - including the customer. Train users to check the
+button before writing internal comments.</p>
+<hr />
+<h2 id="4-website-and-ecommerce">4. Website and eCommerce</h2>
+<h3 id="purpose-3">Purpose</h3>
+<p>The <strong>Website</strong> app (<code>website</code>) is a
+drag-and-drop site builder. <strong>eCommerce</strong>
+(<code>website_sale</code>) adds a shop: product pages, a cart, checkout
+and online payment. The key insight for a consultant: a webshop order is
+just a normal <code>sale.order</code> with a <code>website_id</code>.
+Everything you learnt about sales, delivery and invoicing still
+applies.</p>
+<h3 id="key-concepts-3">Key concepts</h3>
+<table>
+<thead>
+<tr>
+<th>Concept</th>
+<th>Technical model</th>
+<th>What it is</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Website</td>
+<td><code>website</code></td>
+<td>One site (domain, theme, language, pricelists). Multi-website is
+possible.</td>
+</tr>
+<tr>
+<td>Published product</td>
+<td><code>product.template</code></td>
+<td>Visible in the shop when "Published" (<code>is_published</code>) is
+on and it can be sold (<code>sale_ok</code>).</td>
+</tr>
+<tr>
+<td>eCommerce category</td>
+<td><code>product.public.category</code></td>
+<td>Shop navigation categories (separate from internal product
+categories).</td>
+</tr>
+<tr>
+<td>Cart</td>
+<td><code>sale.order</code></td>
+<td>A cart is a draft quotation linked to the visitor. Unpaid carts
+appear under Abandoned Carts (<code>is_abandoned_cart</code>).</td>
+</tr>
+<tr>
+<td>Payment provider</td>
+<td><code>payment.provider</code></td>
+<td>A connector to a payment service: <code>payment_stripe</code>,
+<code>payment_paypal</code>, <code>payment_adyen</code>,
+<code>payment_mollie</code>... plus <code>payment_demo</code> (fake
+payments for testing) and <code>payment_custom</code> (Wire Transfer).
+Fields "Published" and "Live" (off = test mode).</td>
+</tr>
+<tr>
+<td>Payment transaction</td>
+<td><code>payment.transaction</code></td>
+<td>One payment attempt: Draft, Pending, Authorized, Confirmed,
+Canceled, Error.</td>
+</tr>
+</tbody>
+</table>
+<p><strong>From click to delivery:</strong></p>
+<ol type="1">
+<li>The visitor adds the Ergo Chair (Grey) to the cart - Odoo creates or
+updates a draft <code>sale.order</code> for the website.</li>
+<li>At checkout, the visitor gives an address and chooses a delivery
+method (<code>delivery.carrier</code>) and a payment method.</li>
+<li>The provider reports the payment; Odoo updates the
+<code>payment.transaction</code>.</li>
+<li>When the transaction is Confirmed (and the amount matches), Odoo
+confirms the sales order. With a Pending payment such as Wire Transfer,
+the quotation is only marked as sent and waits.</li>
+<li>Confirmation triggers the normal flow: with Inventory installed
+(<code>website_sale_stock</code>), a delivery order
+(<code>stock.picking</code>) is created; invoicing follows the product's
+Invoicing Policy, or is automatic if the setting is enabled.</li>
+</ol>
+<h3 id="settings-that-matter-3">Settings that matter</h3>
+<ul>
+<li><strong>Website &gt; Configuration &gt; Settings</strong>, eCommerce
+section: "Customer Accounts" (guest checkout or not), "Display Product
+Prices" (tax included or excluded), "Continue selling when
+out-of-stock", invoicing options (automatic invoice), "Order
+Confirmation" email, abandoned cart emails, "Orders Assignment" (default
+salesperson / team), "Click &amp; Collect".</li>
+<li><strong>Website &gt; Configuration &gt; eCommerce &gt;
+Payments</strong>: activate and configure payment providers. <strong>...
+&gt; Deliveries</strong>: shipping methods.</li>
+<li><strong>Website &gt; eCommerce &gt; Products &gt; Products</strong>
+and <strong>Categories</strong>: what is published and how it is
+grouped. <strong>Website &gt; eCommerce &gt; Orders &gt; Orders /
+Abandoned Carts</strong> to follow online sales.</li>
+</ul>
+<h3 id="maple-seating-scenario-3">Maple Seating scenario</h3>
+<p>Maple Seating publishes the Ergo Chair (with its Black/Grey variants)
+and the Task Stool in the shop category "Office chairs". The Assembly
+service is not published (it needs a quotation). For the launch they use
+the Demo provider to test, then switch to a real provider in Live mode.
+A customer buys two Grey Ergo Chairs online; the order appears under
+Website &gt; eCommerce &gt; Orders, is confirmed automatically on
+payment, and the warehouse sees a new delivery to pick.</p>
+<h3 id="exercise-3">Exercise</h3>
+<ol type="1">
+<li>Publish the "Ergo Chair" (use the "Published" toggle or "Go to
+Website" and publish from the site).</li>
+<li>Enable the "Demo" payment provider in Website &gt; Configuration
+&gt; eCommerce &gt; Payments and make sure it is published.</li>
+<li>Open the shop in a private browser window, buy one Grey Ergo Chair
+as a guest, and pay with the demo provider (choose a successful
+outcome).</li>
+<li>Back in the backend, open the order.</li>
+</ol>
+<p><strong>Expected result:</strong> a confirmed sales order (state
+"Sales Order") with the website set, a related payment transaction in
+Confirmed state, and - if Inventory is installed - a delivery order
+ready to process.</p>
+<h3 id="pitfall-3">Pitfall</h3>
+<p>Publishing products without checking stock and pricing settings: by
+default the shop may sell out-of-stock items, and the price shown
+follows the website's pricelist and tax display setting, not necessarily
+the price you see in the backend. Also, leaving a real provider in test
+mode (Live off) means "paid" orders were never actually paid.</p>
+<hr />
+<h2 id="5-point-of-sale">5. Point of Sale</h2>
+<h3 id="purpose-4">Purpose</h3>
+<p>The <strong>Point of Sale</strong> (<code>point_of_sale</code>) is a
+touch-screen cash register running in the browser, designed for the
+showroom counter: fast product selection, barcode scanning, receipts,
+cash and card payments, and it keeps working briefly if the network
+drops. Behind it, Odoo groups all sales of a shift into a
+<strong>session</strong>, and closing the session writes the stock moves
+and accounting entries.</p>
+<p><code>pos_restaurant</code> adds floor plans, tables, courses and
+kitchen order printing for bars and restaurants (enabled per POS with
+"Is a Bar/Restaurant"). Maple Seating does not need it, but you will
+meet it on hospitality projects.</p>
+<h3 id="key-concepts-4">Key concepts</h3>
+<table>
+<thead>
+<tr>
+<th>Concept</th>
+<th>Technical model</th>
+<th>What it is</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>POS configuration</td>
+<td><code>pos.config</code></td>
+<td>One register / shop, e.g. "Showroom". Holds its payment methods,
+pricelists, receipt settings.</td>
+</tr>
+<tr>
+<td>Session</td>
+<td><code>pos.session</code></td>
+<td>One opening-to-closing period of a register. States: Opening
+Control, In Progress, Closing Control, Closed &amp; Posted.</td>
+</tr>
+<tr>
+<td>POS order</td>
+<td><code>pos.order</code> / <code>pos.order.line</code></td>
+<td>A ticket. It is not a <code>sale.order</code>.</td>
+</tr>
+<tr>
+<td>Payment method</td>
+<td><code>pos.payment.method</code></td>
+<td>Type Cash, Bank (card) or Customer Account (pay later); linked to a
+journal. Card terminals integrate through modules such as
+<code>pos_stripe</code>, <code>pos_adyen</code>.</td>
+</tr>
+<tr>
+<td>Payment</td>
+<td><code>pos.payment</code></td>
+<td>One payment on a POS order.</td>
+</tr>
+<tr>
+<td>Floor / table</td>
+<td><code>restaurant.floor</code>, <code>restaurant.table</code></td>
+<td>From <code>pos_restaurant</code>.</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Stock impact (<code>pos_stock</code>):</strong> in 20.0,
+stock handling for the POS lives in the <code>pos_stock</code> bridge,
+auto-installed with Inventory. The setting "Update quantities in stock"
+decides whether each order creates its own delivery picking ("In real
+time", the default) or one picking is created for the whole session ("At
+the session closing").</p>
+<p><strong>Accounting impact:</strong> individual POS orders do not each
+create an invoice. When the session is closed, Odoo posts a summarised
+journal entry (sales by income account and tax, one receivable per
+payment method) and records any cash difference counted at closing. Only
+orders where the customer asked for an invoice get an individual
+<code>account.move</code>.</p>
+<h3 id="settings-that-matter-4">Settings that matter</h3>
+<ul>
+<li><strong>Point of Sale &gt; Configuration &gt; Settings</strong>
+(choose the POS at the top): Payment Methods, "Advanced Cash Control" is
+enabled automatically when a cash method exists, "Log in with
+Employees", "Flexible Pricelists", "Flexible Taxes", "Closing Entry by
+product", payment terminals, receipt printers, "Is a
+Bar/Restaurant".</li>
+<li><strong>Point of Sale &gt; Configuration &gt; Payment
+Methods</strong>: journal per method.</li>
+<li><strong>Point of Sale &gt; Products</strong>: which products are
+available in POS (<code>available_in_pos</code>) and POS
+categories.</li>
+</ul>
+<h3 id="maple-seating-scenario-4">Maple Seating scenario</h3>
+<p>The showroom has one register "Showroom" with two payment methods:
+Cash and Card. Each morning the sales assistant opens a session and
+counts the cash drawer. During the day she sells three Task Stools and
+one Black Ergo Chair; each sale removes stock from the warehouse
+immediately. At 6 pm she closes the session, counts the cash, and Odoo
+posts one journal entry for the day's showroom sales.</p>
+<h3 id="exercise-4">Exercise</h3>
+<ol type="1">
+<li>From Point of Sale &gt; Dashboard, open a session on the demo shop
+(make sure the "Task Stool" is available in POS).</li>
+<li>Sell two Task Stools paid in cash and one paid by card (Bank
+method).</li>
+<li>Close the session from the POS, entering the counted cash.</li>
+<li>In Point of Sale &gt; Orders &gt; Sessions, open the closed
+session.</li>
+</ol>
+<p><strong>Expected result:</strong> the session is "Closed &amp;
+Posted"; its smart buttons show the orders, the payments, the journal
+entry created at closing, and (with Inventory) the delivery pickings.
+The Task Stool's on-hand quantity has decreased by 3.</p>
+<h3 id="pitfall-4">Pitfall</h3>
+<p>Leaving sessions open for days. Until a session is closed, its sales
+are not posted to accounting (and, with "At the session closing", stock
+is not updated either), so reports look wrong. Train shops to close
+every day.</p>
+<hr />
+<h2 id="6-email-marketing-events-and-surveys">6. Email Marketing, Events
+and Surveys</h2>
+<h3 id="purpose-5">Purpose</h3>
+<p>Three lighter apps for marketing and customer engagement:</p>
+<ul>
+<li><strong>Email Marketing</strong> (<code>mass_mailing</code>) -
+design newsletters, send them to mailing lists or filtered contacts, and
+track opens, clicks and bounces.</li>
+<li><strong>Events</strong> (<code>event</code>,
+<code>website_event</code>) - organise events, sell or give away
+tickets, register attendees; <code>website_event</code> publishes them
+on the website, and <code>event_sale</code> /
+<code>website_event_sale</code> sell paid tickets.</li>
+<li><strong>Surveys</strong> (<code>survey</code>) - questionnaires,
+quizzes, live sessions and certifications.</li>
+</ul>
+<h3 id="key-concepts-5">Key concepts</h3>
+<table>
+<thead>
+<tr>
+<th>Concept</th>
+<th>Technical model</th>
+<th>What it is</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Mailing</td>
+<td><code>mailing.mailing</code></td>
+<td>One campaign email with its recipients and statistics.</td>
+</tr>
+<tr>
+<td>Mailing list / contact</td>
+<td><code>mailing.list</code>, <code>mailing.contact</code></td>
+<td>Subscribers that are not necessarily customers.</td>
+</tr>
+<tr>
+<td>Mailing trace</td>
+<td><code>mailing.trace</code></td>
+<td>Per-recipient delivery and engagement status.</td>
+</tr>
+<tr>
+<td>Event / ticket</td>
+<td><code>event.event</code>, <code>event.event.ticket</code></td>
+<td>The event and its ticket types.</td>
+</tr>
+<tr>
+<td>Registration</td>
+<td><code>event.registration</code></td>
+<td>One attendee.</td>
+</tr>
+<tr>
+<td>Survey</td>
+<td><code>survey.survey</code></td>
+<td>Survey Type: Survey, Live session, Assessment, Custom. "Is a
+Certification" for graded tests.</td>
+</tr>
+<tr>
+<td>Answer</td>
+<td><code>survey.user_input</code></td>
+<td>One participant's submission.</td>
+</tr>
+</tbody>
+</table>
+<h3 id="settings-that-matter-5">Settings that matter</h3>
+<ul>
+<li><strong>Email Marketing &gt; Configuration &gt; Settings</strong>:
+mailing campaigns, blacklist options, a dedicated mail server.</li>
+<li><strong>Events &gt; Configuration &gt; Settings</strong> and Event
+Templates: ticketing, online registration, automatic reminder emails
+(Mail Schedulers).</li>
+<li>Surveys have no global settings worth noting; options are on each
+survey (access mode, scoring, time limit).</li>
+</ul>
+<h3 id="maple-seating-scenario-5">Maple Seating scenario</h3>
+<p>Maple Seating hosts a "Showroom open day" (Events, published on the
+website with free tickets), sends an invitation newsletter to its
+"Office managers" mailing list (Email Marketing), and after the day
+sends a short satisfaction survey to attendees (Surveys).</p>
+<h3 id="exercise-5">Exercise</h3>
+<p>Create an event "Showroom open day" with one free ticket, publish it
+on the website, and register yourself from the website. Then create a
+two-question survey and answer it once using its share link.</p>
+<p><strong>Expected result:</strong> the event shows one attendee
+(Events &gt; Attendees or the event's smart button), and the survey
+shows one completed participation under its results.</p>
+<h3 id="pitfall-5">Pitfall</h3>
+<p>Sending a mass mailing from the default mail server without checking
+deliverability and opt-out: recipients who unsubscribe are blacklisted,
+and large sends from a misconfigured domain end up in spam. Test with a
+small list first.</p>
+<hr />
+<h2 id="7-dashboards">7. Dashboards</h2>
+<h3 id="purpose-6">Purpose</h3>
+<p>The <strong>Dashboards</strong> app
+(<code>spreadsheet_dashboard</code>) shows ready-made, spreadsheet-based
+dashboards (KPIs, charts, pivot tables) grouped by sections such as
+Sales, Inventory or Accounting. Each app contributes its dashboards
+through small auto-installed modules (for example
+<code>spreadsheet_dashboard_hr_timesheet</code>). Dashboards respect
+access rights: a user only sees data they are allowed to see.</p>
+<h3 id="key-concepts-6">Key concepts</h3>
+<table>
+<thead>
+<tr>
+<th>Concept</th>
+<th>Technical model</th>
+<th>What it is</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Dashboard</td>
+<td><code>spreadsheet.dashboard</code></td>
+<td>One spreadsheet dashboard with its data sources.</td>
+</tr>
+<tr>
+<td>Section</td>
+<td><code>spreadsheet.dashboard.group</code></td>
+<td>A group of dashboards in the left menu.</td>
+</tr>
+<tr>
+<td>Share link</td>
+<td><code>spreadsheet.dashboard.share</code></td>
+<td>A frozen, shareable snapshot.</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Settings:</strong> Dashboards &gt; Configuration &gt;
+Dashboards and Sections (choose which dashboards are visible and to
+which user groups). Editing dashboards as spreadsheets is an Enterprise
+feature; in Community you use the provided ones.</p>
+<p><strong>Scenario and exercise:</strong> Maple Seating's manager opens
+Dashboards each Monday to check sales and timesheet KPIs.
+<em>Exercise:</em> open the Dashboards app, pick a Sales-related
+dashboard and change its date filter. <em>Expected result:</em> figures
+update for the chosen period. <em>Pitfall:</em> dashboards show only
+what the user can access - a manager who "sees nothing" usually lacks
+rights on the underlying app.</p>
+<hr />
+<h2 id="apps-you-will-meet-in-enterprise">Apps you will meet in
+Enterprise</h2>
+<p>These are <strong>not</strong> in this repository. Customers often
+ask about them; know what they are, then check the official
+documentation.</p>
+<table>
+<thead>
+<tr>
+<th>App</th>
+<th>Status</th>
+<th>One-line description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Helpdesk</td>
+<td>Enterprise only</td>
+<td>Support tickets with SLAs, often combined with timesheets.</td>
+</tr>
+<tr>
+<td>Field Service</td>
+<td>Enterprise only</td>
+<td>On-site interventions planned and executed from mobile (relevant for
+installers).</td>
+</tr>
+<tr>
+<td>Planning</td>
+<td>Enterprise only</td>
+<td>Shift and resource scheduling.</td>
+</tr>
+<tr>
+<td>Payroll</td>
+<td>Enterprise only</td>
+<td>Payslips and salary rules, country-specific.</td>
+</tr>
+<tr>
+<td>Appraisals</td>
+<td>Enterprise only</td>
+<td>Employee evaluation cycles.</td>
+</tr>
+<tr>
+<td>Sign</td>
+<td>Enterprise only</td>
+<td>Electronic signature of documents.</td>
+</tr>
+<tr>
+<td>Documents</td>
+<td>Enterprise only</td>
+<td>Centralised document management.</td>
+</tr>
+<tr>
+<td>Knowledge</td>
+<td>Enterprise only</td>
+<td>Internal wiki.</td>
+</tr>
+<tr>
+<td>Studio</td>
+<td>Enterprise only</td>
+<td>No-code customisation of models, views and reports.</td>
+</tr>
+<tr>
+<td>Rental</td>
+<td>Enterprise only</td>
+<td>Renting products by period.</td>
+</tr>
+<tr>
+<td>Subscriptions</td>
+<td>Enterprise only</td>
+<td>Recurring contracts and invoicing.</td>
+</tr>
+<tr>
+<td>Marketing Automation</td>
+<td>Enterprise only</td>
+<td>Multi-step automated marketing campaigns.</td>
+</tr>
+</tbody>
+</table>
+<h2 id="self-check">Self-check</h2>
+<ol type="1">
+<li>What two fields on a service product decide that selling it creates
+a task and invoices the hours worked?</li>
+</ol>
+<details><summary>Answer</summary>
+"Create on Order" (`service_tracking`) set to Task (or Project & Task), and "Invoicing Policy" (`service_policy`) set to Based on Timesheets. The bridge modules `sale_project` and `sale_timesheet` provide this behaviour.
+</details>
+
+<ol start="2" type="1">
+<li>In which model is a timesheet entry stored, and why does that
+matter?</li>
+</ol>
+<details><summary>Answer</summary>
+`account.analytic.line`. Because timesheets are analytic lines, their cost (employee Hourly Cost x hours) appears in analytic and project margin reports next to invoices and vendor bills.
+</details>
+
+<ol start="3" type="1">
+<li>Jane's expense of 45.00 should be billed to Acme. What must be
+configured, and when does the line appear on the sales order?</li>
+</ol>
+<details><summary>Answer</summary>
+The expense product needs "Re-Invoice Costs" = At cost or At Sales price, and the expense needs "Reinvoice to" set to a confirmed sales order. The line is added when the expense's journal entry is posted.
+</details>
+
+<ol start="4" type="1">
+<li>What is the difference between "Send message" and "Log note" in the
+chatter?</li>
+</ol>
+<details><summary>Answer</summary>
+"Send message" is emailed to all followers, possibly including the customer. "Log note" is internal and only notifies people you mention.
+</details>
+
+<ol start="5" type="1">
+<li>A customer pays online with the Demo provider. Which records are
+created, in order?</li>
+</ol>
+<details><summary>Answer</summary>
+A draft `sale.order` (the cart, linked to the website), a `payment.transaction`, then on a Confirmed transaction the order is confirmed, which creates a delivery `stock.picking` (with Inventory) and later an invoice depending on the invoicing settings.
+</details>
+
+<ol start="6" type="1">
+<li>When does a POS sale appear in accounting?</li>
+</ol>
+<details><summary>Answer</summary>
+When the session is closed: Odoo posts a summarised journal entry for the session. Only orders invoiced individually get their own customer invoice.
+</details>
+
+<ol start="7" type="1">
+<li>In Odoo 20.0, where do you configure leave types such as "Paid Time
+Off"?</li>
+</ol>
+<details><summary>Answer</summary>
+Time Off > Configuration > Time Types. They are stored as `hr.work.entry.type` records with fields such as "Requires Allocation" and "Time Off Validation".
+</details>
+
+<ol start="8" type="1">
+<li>A customer wants support tickets and a digital signature on
+quotations. What do you tell them about Community?</li>
+</ol>
+<details><summary>Answer</summary>
+Helpdesk and Sign are Enterprise only; they are not available in Odoo Community. You can approximate tickets with a Project fed by an email alias, but that is a workaround, not the same product.
+</details>
+
+<h2 id="further-practice">Further practice</h2>
+<ul>
+<li>Repeat Exercise 1 with Invoicing Policy "Prepaid/Fixed Price" and
+compare what the invoice contains before any time is logged.</li>
+<li>Set the POS "Update quantities in stock" option to "At the session
+closing", run a session, and compare the pickings with the real-time
+mode.</li>
+<li>Try a Wire Transfer (<code>payment_custom</code>) checkout in the
+shop and observe that the order stays a quotation until you confirm
+it.</li>
+<li>Browse the official user documentation for each app: <a
+href="https://www.odoo.com/documentation/master/applications.html">https://www.odoo.com/documentation/master/applications.html</a></li>
+<li>Take the free functional courses on Odoo eLearning: <a
+href="https://www.odoo.com/slides">https://www.odoo.com/slides</a></li>
+</ul>
+</body>
+</html>

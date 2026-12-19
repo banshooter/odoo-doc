@@ -1,0 +1,897 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc 3.14" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>Odoo 20.0 - Run and Deploy Guide</title>
+  <style>
+    /* Default styles provided by pandoc.
+    ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+    */
+    html {
+      color: #1a1a1a;
+      color: light-dark(#1a1a1a, #fdfdfd);
+      background-color: #fdfdfd;
+      background-color: light-dark(#fdfdfd, #1a1a1a);
+      color-scheme: light dark;
+    }
+    body {
+      margin: 0 auto;
+      max-width: 36em;
+      padding-left: 50px;
+      padding-right: 50px;
+      padding-top: 50px;
+      padding-bottom: 50px;
+      hyphens: auto;
+      overflow-wrap: break-word;
+      text-rendering: optimizeLegibility;
+      font-kerning: normal;
+    }
+    @media (max-width: 600px) {
+      body {
+        font-size: 0.9em;
+        padding: 12px;
+      }
+      h1 {
+        font-size: 1.8em;
+      }
+    }
+    p {
+      margin: 1em 0;
+    }
+    a, a:visited {
+      color: inherit;
+    }
+    img {
+      max-width: 100%;
+    }
+    svg {
+      height: auto;
+      max-width: 100%;
+    }
+    h1, h2, h3, h4, h5, h6 {
+      margin-top: 1.4em;
+    }
+    h5, h6 {
+      font-size: 1em;
+      font-style: italic;
+    }
+    h6 {
+      font-weight: normal;
+    }
+    ol, ul {
+      padding-left: 1.7em;
+      margin-top: 1em;
+    }
+    li > ol, li > ul {
+      margin-top: 0;
+    }
+    blockquote {
+      margin: 1em 0 1em 1.7em;
+      padding-left: 1em;
+      border-left: 2px solid;
+      border-color: #e6e6e6;
+      border-color: light-dark(#e6e6e6, #4c4c4c);
+      color: #606060;
+      color: light-dark(#606060, #b6b6b6);
+    }
+    code {
+      white-space: pre-wrap;
+      font-family: Menlo, Monaco, Consolas, 'Lucida Console', monospace;
+      font-size: 85%;
+      margin: 0;
+      hyphens: manual;
+    }
+    pre {
+      margin: 1em 0;
+      overflow: auto;
+    }
+    pre code {
+      padding: 0;
+      overflow: visible;
+      overflow-wrap: normal;
+    }
+    .sourceCode {
+     background-color: transparent;
+     overflow: visible;
+    }
+    hr {
+      border: none;
+      border-top: 1px solid currentColor;
+      height: 1px;
+      margin: 1em 0;
+    }
+    table {
+      margin: 1em 0;
+      border-collapse: collapse;
+      width: 100%;
+      overflow-x: auto;
+      display: block;
+      font-variant-numeric: lining-nums tabular-nums;
+    }
+    table caption {
+      margin-bottom: 0.75em;
+    }
+    tbody {
+      margin-top: 0.5em;
+      border-top: 1px solid currentColor;
+      border-bottom: 1px solid currentColor;
+    }
+    th {
+      border-top: 1px solid currentColor;
+      padding: 0.25em 0.5em 0.25em 0.5em;
+    }
+    td {
+      padding: 0.125em 0.5em 0.25em 0.5em;
+    }
+    header {
+      margin-bottom: 4em;
+      text-align: center;
+    }
+    #TOC li {
+      list-style: none;
+    }
+    #TOC ul {
+      padding-left: 1.3em;
+    }
+    #TOC > ul {
+      padding-left: 0;
+    }
+    #TOC a:not(:hover) {
+      text-decoration: none;
+    }
+    span.smallcaps{font-variant: small-caps;}
+    em, em em em, em em em em em {
+      font-style: italic;
+    }
+    em em, em em em em {
+      font-style: normal;
+    }
+    div.columns{display: flex; gap: 1.5em;}
+    div.column{flex: auto;}
+    @media screen {
+    div.columns{gap: min(4vw, 1.5em);}
+    div.column{overflow-x: auto;}
+    }
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    /* The extra [class] is a hack that increases specificity enough to
+       override a similar rule in reveal.js */
+    ul.task-list[class]{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      font-size: inherit;
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1.6em;
+      vertical-align: middle;
+    }
+    /* CSS for syntax highlighting */
+    html { -webkit-text-size-adjust: 100%; }
+    pre > code.sourceCode { white-space: pre; position: relative; }
+    pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+    pre > code.sourceCode > span:empty { height: 1.2em; }
+    .sourceCode { overflow: visible; }
+    code.sourceCode > span { color: inherit; text-decoration: inherit; }
+    div.sourceCode { margin: 1em 0; }
+    pre.sourceCode { margin: 0; }
+    @media screen {
+    div.sourceCode { overflow: auto; }
+    }
+    @media print {
+    pre > code.sourceCode { white-space: pre-wrap; }
+    pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+    }
+    pre.numberSource code
+      { counter-reset: source-line 0; }
+    pre.numberSource code > span
+      { position: relative; left: -4em; counter-increment: source-line; }
+    pre.numberSource code > span > a:first-child::before
+      { content: counter(source-line);
+        position: relative; left: -1em; text-align: right; vertical-align: baseline;
+        border: none; display: inline-block;
+        -webkit-touch-callout: none; -webkit-user-select: none;
+        -khtml-user-select: none; -moz-user-select: none;
+        -ms-user-select: none; user-select: none;
+        padding: 0 4px; width: 4em;
+        color: #aaaaaa;
+      }
+    pre.numberSource { margin-left: 3em; border-left: 1px solid #aaaaaa;  padding-left: 4px; }
+    div.sourceCode
+      {   }
+    @media screen {
+    pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+    }
+    code span.al { color: #ff0000; font-weight: bold; } /* Alert */
+    code span.an { color: #60a0b0; font-weight: bold; font-style: italic; } /* Annotation */
+    code span.at { color: #7d9029; } /* Attribute */
+    code span.bn { color: #40a070; } /* BaseN */
+    code span.bu { color: #008000; } /* BuiltIn */
+    code span.cf { color: #007020; font-weight: bold; } /* ControlFlow */
+    code span.ch { color: #4070a0; } /* Char */
+    code span.cn { color: #880000; } /* Constant */
+    code span.co { color: #60a0b0; font-style: italic; } /* Comment */
+    code span.cv { color: #60a0b0; font-weight: bold; font-style: italic; } /* CommentVar */
+    code span.do { color: #ba2121; font-style: italic; } /* Documentation */
+    code span.dt { color: #902000; } /* DataType */
+    code span.dv { color: #40a070; } /* DecVal */
+    code span.er { color: #ff0000; font-weight: bold; } /* Error */
+    code span.ex { } /* Extension */
+    code span.fl { color: #40a070; } /* Float */
+    code span.fu { color: #06287e; } /* Function */
+    code span.im { color: #008000; font-weight: bold; } /* Import */
+    code span.in { color: #60a0b0; font-weight: bold; font-style: italic; } /* Information */
+    code span.kw { color: #007020; font-weight: bold; } /* Keyword */
+    code span.op { color: #666666; } /* Operator */
+    code span.ot { color: #007020; } /* Other */
+    code span.pp { color: #bc7a00; } /* Preprocessor */
+    code span.sc { color: #4070a0; } /* SpecialChar */
+    code span.ss { color: #bb6688; } /* SpecialString */
+    code span.st { color: #4070a0; } /* String */
+    code span.va { color: #19177c; } /* Variable */
+    code span.vs { color: #4070a0; } /* VerbatimString */
+    code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } /* Warning */
+    @media print {
+      html {
+        color-scheme: light only;
+      }
+      html, body, pre, code {
+        background-color: transparent;
+      }
+      body, a, a:visited, blockquote {
+        color: black;
+      }
+      pre, code {
+        padding: 0;
+      }
+      p, h2, h3 {
+        orphans: 3;
+        widows: 3;
+      }
+      h2, h3, h4 {
+        page-break-after: avoid;
+      }
+    }  </style>
+  <style>
+  :root{--fg:#1f2328;--muted:#59636e;--bg:#fff;--code:#f6f8fa;--border:#d1d9e0;--accent:#714b67}
+  @media (prefers-color-scheme:dark){:root{--fg:#e6edf3;--muted:#9198a1;--bg:#0d1117;--code:#161b22;--border:#30363d;--accent:#c39bd3}}
+  html{background:var(--bg);color:var(--fg)}
+  body{font:16px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif;max-width:980px;margin:0 auto;padding:2rem 1.5rem 4rem;background:var(--bg);color:var(--fg)}
+  header#title-block-header{display:none}
+  h1{color:var(--accent);border-bottom:2px solid var(--accent);padding-bottom:.3em}
+  h2{border-bottom:1px solid var(--border);padding-bottom:.25em;margin-top:2.2em}
+  h3{margin-top:1.6em}
+  a{color:var(--accent)}
+  code{font:0.88em ui-monospace,SFMono-Regular,Menlo,monospace;background:var(--code);padding:.15em .35em;border-radius:4px}
+  pre{background:var(--code);border:1px solid var(--border);border-radius:6px;padding:1em;overflow:auto;line-height:1.45}
+  pre code{background:none;padding:0}
+  table{border-collapse:collapse;width:100%;margin:1em 0;display:block;overflow-x:auto}
+  th,td{border:1px solid var(--border);padding:.45em .75em;text-align:left;vertical-align:top}
+  th{background:var(--code)}
+  blockquote{margin:1em 0;padding:.5em 1em;border-left:4px solid var(--accent);color:var(--muted);background:var(--code);border-radius:0 6px 6px 0}
+  blockquote p{margin:.4em 0}
+  nav#TOC{background:var(--code);border:1px solid var(--border);border-radius:6px;padding:.75em 1.25em;margin:1.5em 0}
+  nav#TOC>ul{margin:0;padding-left:1.1em}
+  nav#TOC ul ul{padding-left:1.2em}
+  nav#TOC::before{content:"Contents";font-weight:600;display:block;margin-bottom:.3em}
+  ul.task-list{list-style:none;padding-left:1em}
+  .docnav{font-size:.9em;margin-bottom:1.5em;color:var(--muted)}
+  .docnav a{margin-right:1em}
+  code span.co{color:var(--muted)}
+  </style>
+</head>
+<body>
+<div class="docnav"><a href="../README.html"><b>Learning path</b></a><a href="../01-erp-and-odoo-basics.html" title="ERP and Odoo Basics">01</a><a href="../02-sales-crm.html" title="Sales and CRM">02</a><a href="../03-purchase.html" title="Purchase">03</a><a href="../04-inventory.html" title="Inventory">04</a><a href="../05-accounting.html" title="Accounting and Invoicing">05</a><a href="../06-manufacturing.html" title="Manufacturing">06</a><a href="../07-other-apps.html" title="Other Apps">07</a><a href="../08-configuration-toolkit.html" title="Configuration Toolkit">08</a><a href="../09-implementation-methodology.html" title="Implementation Methodology">09</a><a href="../10-technical-primer.html" title="Technical Primer for Consultants">10</a><a href="../11-capstone-project.html" title="Capstone Project">11</a><a href="../reference/ARCHITECTURE.html">Reference</a></div>
+<header id="title-block-header">
+<h1 class="title">Odoo 20.0 - Run and Deploy Guide</h1>
+</header>
+<nav id="TOC" role="doc-toc">
+<ul>
+<li><a href="#odoo-200---run-and-deploy-guide"
+id="toc-odoo-200---run-and-deploy-guide">Odoo 20.0 - Run and Deploy
+Guide</a>
+<ul>
+<li><a href="#1-requirements" id="toc-1-requirements">1.
+Requirements</a></li>
+<li><a href="#2-run-locally-development"
+id="toc-2-run-locally-development">2. Run locally (development)</a></li>
+<li><a href="#3-deploy-to-production" id="toc-3-deploy-to-production">3.
+Deploy to production</a></li>
+<li><a href="#4-operations" id="toc-4-operations">4. Operations</a></li>
+</ul></li>
+</ul>
+</nav>
+<h1 id="odoo-200---run-and-deploy-guide">Odoo 20.0 - Run and Deploy
+Guide</h1>
+<blockquote>
+<p>How to run this repository locally for development, and how to deploy
+it to a production server. Commands assume you are at the repository
+root (<code>/path/to/odoo</code>, the directory that contains
+<code>odoo-bin</code>).</p>
+</blockquote>
+<h2 id="1-requirements">1. Requirements</h2>
+<table>
+<thead>
+<tr>
+<th>Component</th>
+<th>Version / notes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Python</td>
+<td><strong>3.12 - 3.14</strong>
+(<code>MIN_PY_VERSION</code>/<code>MAX_PY_VERSION</code> in
+<code>odoo/release.py</code>)</td>
+</tr>
+<tr>
+<td>PostgreSQL</td>
+<td><strong>16 or newer</strong> (<code>MIN_PG_VERSION = 16</code>)</td>
+</tr>
+<tr>
+<td>Python packages</td>
+<td><code>requirements.txt</code> (pinned to Ubuntu 24.04 / Debian 12-13
+versions)</td>
+</tr>
+<tr>
+<td>wkhtmltopdf</td>
+<td><strong>0.12.6 with patched Qt</strong> for PDF reports (optional
+for development)</td>
+</tr>
+<tr>
+<td>System libs (to build wheels)</td>
+<td><code>libpq-dev</code>, <code>libldap2-dev</code>,
+<code>libsasl2-dev</code>, <code>libxml2-dev</code>,
+<code>libxslt1-dev</code>, <code>libjpeg-dev</code>, build tools</td>
+</tr>
+<tr>
+<td>Chrome / Chromium</td>
+<td>Only to run browser tests (tours)</td>
+</tr>
+<tr>
+<td>Node.js</td>
+<td><strong>Not required</strong> to run Odoo. Assets are bundled by the
+server.</td>
+</tr>
+</tbody>
+</table>
+<h2 id="2-run-locally-development">2. Run locally (development)</h2>
+<h3 id="21-macos-homebrew">2.1 macOS (Homebrew)</h3>
+<div class="sourceCode" id="cb1"><pre class="sourceCode sh"><code class="sourceCode bash"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="co"># PostgreSQL</span></span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="ex">brew</span> install postgresql@16</span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="ex">brew</span> services start postgresql@16</span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a><span class="ex">createuser</span> <span class="at">-s</span> <span class="st">&quot;</span><span class="va">$USER</span><span class="st">&quot;</span>        <span class="co"># superuser role matching your login (dev only!)</span></span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a><span class="co"># Libraries needed to build some Python packages</span></span>
+<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a><span class="ex">brew</span> install libpq openldap libxml2 libxslt jpeg</span>
+<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a><span class="co"># Python environment</span></span>
+<span id="cb1-10"><a href="#cb1-10" aria-hidden="true" tabindex="-1"></a><span class="bu">cd</span> /path/to/odoo</span>
+<span id="cb1-11"><a href="#cb1-11" aria-hidden="true" tabindex="-1"></a><span class="ex">python3</span> <span class="at">-m</span> venv .venv</span>
+<span id="cb1-12"><a href="#cb1-12" aria-hidden="true" tabindex="-1"></a><span class="bu">source</span> .venv/bin/activate</span>
+<span id="cb1-13"><a href="#cb1-13" aria-hidden="true" tabindex="-1"></a><span class="ex">pip</span> install <span class="at">--upgrade</span> pip wheel</span>
+<span id="cb1-14"><a href="#cb1-14" aria-hidden="true" tabindex="-1"></a><span class="ex">pip</span> install <span class="at">-r</span> requirements.txt</span></code></pre></div>
+<blockquote>
+<p>If <code>python-ldap</code> or <code>psycopg2</code> fail to build,
+make sure Homebrew's <code>libpq</code> and <code>openldap</code> are on
+your <code>PATH</code>/<code>LDFLAGS</code>, or temporarily remove
+<code>python-ldap</code> from a local copy of the requirements (it is
+only needed by <code>auth_ldap</code>).</p>
+</blockquote>
+<h3 id="22-ubuntu--debian">2.2 Ubuntu / Debian</h3>
+<div class="sourceCode" id="cb2"><pre class="sourceCode sh"><code class="sourceCode bash"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="fu">sudo</span> apt update</span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a><span class="fu">sudo</span> apt install <span class="at">-y</span> postgresql postgresql-client python3-venv python3-dev <span class="dt">\</span></span>
+<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a>    build-essential libpq-dev libldap2-dev libsasl2-dev libxml2-dev libxslt1-dev libjpeg-dev</span>
+<span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a><span class="fu">sudo</span> <span class="at">-u</span> postgres createuser <span class="at">-s</span> <span class="st">&quot;</span><span class="va">$USER</span><span class="st">&quot;</span></span>
+<span id="cb2-5"><a href="#cb2-5" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-6"><a href="#cb2-6" aria-hidden="true" tabindex="-1"></a><span class="bu">cd</span> /path/to/odoo</span>
+<span id="cb2-7"><a href="#cb2-7" aria-hidden="true" tabindex="-1"></a><span class="ex">python3</span> <span class="at">-m</span> venv .venv <span class="kw">&amp;&amp;</span> <span class="bu">source</span> .venv/bin/activate</span>
+<span id="cb2-8"><a href="#cb2-8" aria-hidden="true" tabindex="-1"></a><span class="ex">pip</span> install <span class="at">-r</span> requirements.txt</span>
+<span id="cb2-9"><a href="#cb2-9" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-10"><a href="#cb2-10" aria-hidden="true" tabindex="-1"></a><span class="co"># Alternative: install all runtime deps as Debian packages</span></span>
+<span id="cb2-11"><a href="#cb2-11" aria-hidden="true" tabindex="-1"></a><span class="fu">sudo</span> ./setup/debinstall.sh</span></code></pre></div>
+<h3 id="23-start-the-server">2.3 Start the server</h3>
+<div class="sourceCode" id="cb3"><pre class="sourceCode sh"><code class="sourceCode bash"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="bu">source</span> .venv/bin/activate</span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a><span class="co"># Create a database and install the base module + an app</span></span>
+<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a><span class="ex">./odoo-bin</span> <span class="at">-d</span> odoo-dev <span class="at">-i</span> base,sale <span class="at">--dev</span><span class="op">=</span>all</span>
+<span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-6"><a href="#cb3-6" aria-hidden="true" tabindex="-1"></a><span class="co"># Open http://localhost:8069  (login: admin / password: admin on a fresh db)</span></span></code></pre></div>
+<p>Common flags:</p>
+<table>
+<thead>
+<tr>
+<th>Flag</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>-d, --database</code></td>
+<td>Database to use (created on first <code>-i</code> if it does not
+exist).</td>
+</tr>
+<tr>
+<td><code>-i, --init mod1,mod2</code></td>
+<td>Install modules.</td>
+</tr>
+<tr>
+<td><code>-u, --update mod1,mod2</code></td>
+<td>Update modules (after changing fields, XML data).</td>
+</tr>
+<tr>
+<td><code>--addons-path=addons,../my-addons</code></td>
+<td>Where to find modules (default: <code>odoo/addons</code> +
+<code>addons</code>). Add your own directories here.</td>
+</tr>
+<tr>
+<td><code>--with-demo</code> / <code>--without-demo</code></td>
+<td>Load or skip demo data.</td>
+</tr>
+<tr>
+<td><code>--dev=all</code></td>
+<td>Auto-reload on Python changes, read views from XML files, verbose
+access errors.</td>
+</tr>
+<tr>
+<td><code>-p, --http-port</code></td>
+<td>HTTP port (default 8069).</td>
+</tr>
+<tr>
+<td><code>--stop-after-init</code></td>
+<td>Exit once install/update/tests are done.</td>
+</tr>
+<tr>
+<td><code>-c, --config FILE</code></td>
+<td>Read options from a config file.</td>
+</tr>
+<tr>
+<td><code>-s, --save</code></td>
+<td>Save current options to <code>~/.odoorc</code>.</td>
+</tr>
+<tr>
+<td><code>--log-level=debug</code></td>
+<td>Verbose logs.</td>
+</tr>
+</tbody>
+</table>
+<p>Using a config file is easiest:</p>
+<div class="sourceCode" id="cb4"><pre
+class="sourceCode ini"><code class="sourceCode ini"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="co">; ~/.odoorc  (or pass with -c ./odoo-dev.conf)</span></span>
+<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a><span class="kw">[options]</span></span>
+<span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a><span class="dt">db_host </span><span class="ot">=</span><span class="st"> </span><span class="kw">False</span></span>
+<span id="cb4-4"><a href="#cb4-4" aria-hidden="true" tabindex="-1"></a><span class="dt">db_port </span><span class="ot">=</span><span class="st"> </span><span class="kw">False</span></span>
+<span id="cb4-5"><a href="#cb4-5" aria-hidden="true" tabindex="-1"></a><span class="dt">db_user </span><span class="ot">=</span><span class="st"> </span><span class="kw">False</span></span>
+<span id="cb4-6"><a href="#cb4-6" aria-hidden="true" tabindex="-1"></a><span class="dt">db_password </span><span class="ot">=</span><span class="st"> </span><span class="kw">False</span></span>
+<span id="cb4-7"><a href="#cb4-7" aria-hidden="true" tabindex="-1"></a><span class="dt">addons_path </span><span class="ot">=</span><span class="st"> /path/to/odoo/odoo/addons,/path/to/odoo/addons,/path/to/my-addons</span></span>
+<span id="cb4-8"><a href="#cb4-8" aria-hidden="true" tabindex="-1"></a><span class="dt">dev_mode </span><span class="ot">=</span><span class="st"> all</span></span>
+<span id="cb4-9"><a href="#cb4-9" aria-hidden="true" tabindex="-1"></a><span class="dt">http_port </span><span class="ot">=</span><span class="st"> </span><span class="dv">8069</span></span></code></pre></div>
+<p>The config file can also be selected with the <code>ODOO_RC</code>
+environment variable, and DB settings with the standard
+<code>PGHOST</code>, <code>PGPORT</code>, <code>PGUSER</code>,
+<code>PGPASSWORD</code>, <code>PGDATABASE</code> variables.</p>
+<h3 id="24-other-useful-commands">2.4 Other useful commands</h3>
+<div class="sourceCode" id="cb5"><pre class="sourceCode sh"><code class="sourceCode bash"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="ex">./odoo-bin</span> <span class="at">--help</span>                         <span class="co"># all options</span></span>
+<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a><span class="co"># Sub-commands always come first: ./odoo-bin &lt;command&gt; [options]</span></span>
+<span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a><span class="ex">./odoo-bin</span> help                           <span class="co"># list sub-commands</span></span>
+<span id="cb5-4"><a href="#cb5-4" aria-hidden="true" tabindex="-1"></a><span class="ex">./odoo-bin</span> shell <span class="at">-d</span> odoo-dev              <span class="co"># Python shell with `env`</span></span>
+<span id="cb5-5"><a href="#cb5-5" aria-hidden="true" tabindex="-1"></a><span class="ex">./odoo-bin</span> scaffold my_module ../my-addons  <span class="co"># new module skeleton</span></span>
+<span id="cb5-6"><a href="#cb5-6" aria-hidden="true" tabindex="-1"></a><span class="ex">./odoo-bin</span> start <span class="at">--path</span> ../my-addons      <span class="co"># quick start for a project folder</span></span>
+<span id="cb5-7"><a href="#cb5-7" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-8"><a href="#cb5-8" aria-hidden="true" tabindex="-1"></a><span class="ex">./odoo-bin</span> module install <span class="at">-d</span> odoo-dev sale_stock</span>
+<span id="cb5-9"><a href="#cb5-9" aria-hidden="true" tabindex="-1"></a><span class="ex">./odoo-bin</span> module upgrade <span class="at">-d</span> odoo-dev sale</span>
+<span id="cb5-10"><a href="#cb5-10" aria-hidden="true" tabindex="-1"></a><span class="ex">./odoo-bin</span> module uninstall <span class="at">-d</span> odoo-dev sale_stock</span>
+<span id="cb5-11"><a href="#cb5-11" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-12"><a href="#cb5-12" aria-hidden="true" tabindex="-1"></a><span class="ex">./odoo-bin</span> db dump odoo-dev backup.zip    <span class="co"># db + filestore as zip</span></span>
+<span id="cb5-13"><a href="#cb5-13" aria-hidden="true" tabindex="-1"></a><span class="ex">./odoo-bin</span> db load restored backup.zip <span class="at">-n</span> <span class="co"># restore and neutralize</span></span>
+<span id="cb5-14"><a href="#cb5-14" aria-hidden="true" tabindex="-1"></a><span class="ex">./odoo-bin</span> db duplicate odoo-dev odoo-copy</span>
+<span id="cb5-15"><a href="#cb5-15" aria-hidden="true" tabindex="-1"></a><span class="ex">./odoo-bin</span> db drop odoo-copy</span>
+<span id="cb5-16"><a href="#cb5-16" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-17"><a href="#cb5-17" aria-hidden="true" tabindex="-1"></a><span class="ex">./odoo-bin</span> neutralize <span class="at">-d</span> restored         <span class="co"># disable crons/mail servers etc. on a prod copy</span></span></code></pre></div>
+<h3 id="25-run-tests">2.5 Run tests</h3>
+<div class="sourceCode" id="cb6"><pre class="sourceCode sh"><code class="sourceCode bash"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="ex">./odoo-bin</span> <span class="at">-d</span> test_db <span class="at">-i</span> sale <span class="at">--test-enable</span> <span class="at">--stop-after-init</span> <span class="at">--without-demo</span></span>
+<span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a><span class="ex">./odoo-bin</span> <span class="at">-d</span> test_db <span class="at">-u</span> sale <span class="at">--test-tags</span> /sale:TestSaleOrder <span class="at">--stop-after-init</span></span></code></pre></div>
+<p>Use a dedicated, throwaway database for tests.</p>
+<h2 id="3-deploy-to-production">3. Deploy to production</h2>
+<h3 id="31-choose-an-installation-method">3.1 Choose an installation
+method</h3>
+<table>
+<thead>
+<tr>
+<th>Method</th>
+<th>When to use</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Source checkout + venv</strong> (this repo)</td>
+<td>You run custom modules, follow the 20.0 branch, or want full
+control. Described below.</td>
+</tr>
+<tr>
+<td><strong>Debian/Ubuntu package</strong></td>
+<td>Official nightly <code>.deb</code> from <a
+href="https://nightly.odoo.com">https://nightly.odoo.com</a>, or build
+it yourself with <code>setup/package.py</code>. Installs
+<code>/usr/bin/odoo</code>, <code>/etc/odoo/odoo.conf</code>, a systemd
+unit and an <code>odoo</code> system user (see
+<code>debian/</code>).</td>
+</tr>
+<tr>
+<td><strong>Docker</strong></td>
+<td>The official image <code>odoo:20.0</code> on Docker Hub, maintained
+outside this repo. (<code>setup/docker/</code> here only contains
+packaging build images, not a runtime image.)</td>
+</tr>
+<tr>
+<td><strong>Odoo.sh / Odoo Online</strong></td>
+<td>Managed hosting by Odoo S.A.</td>
+</tr>
+</tbody>
+</table>
+<h3 id="32-source-install-on-ubuntu-2404-step-by-step">3.2 Source
+install on Ubuntu 24.04 (step by step)</h3>
+<div class="sourceCode" id="cb7"><pre class="sourceCode sh"><code class="sourceCode bash"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a><span class="co"># 1. System user and directories</span></span>
+<span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a><span class="fu">sudo</span> adduser <span class="at">--system</span> <span class="at">--group</span> <span class="at">--home</span> /opt/odoo <span class="at">--shell</span> /bin/bash odoo</span>
+<span id="cb7-3"><a href="#cb7-3" aria-hidden="true" tabindex="-1"></a><span class="fu">sudo</span> mkdir <span class="at">-p</span> /var/lib/odoo /var/log/odoo /etc/odoo</span>
+<span id="cb7-4"><a href="#cb7-4" aria-hidden="true" tabindex="-1"></a><span class="fu">sudo</span> chown odoo:odoo /var/lib/odoo /var/log/odoo</span>
+<span id="cb7-5"><a href="#cb7-5" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-6"><a href="#cb7-6" aria-hidden="true" tabindex="-1"></a><span class="co"># 2. PostgreSQL (role WITHOUT superuser rights)</span></span>
+<span id="cb7-7"><a href="#cb7-7" aria-hidden="true" tabindex="-1"></a><span class="fu">sudo</span> apt install <span class="at">-y</span> postgresql</span>
+<span id="cb7-8"><a href="#cb7-8" aria-hidden="true" tabindex="-1"></a><span class="fu">sudo</span> <span class="at">-u</span> postgres createuser <span class="at">--createdb</span> <span class="at">--no-superuser</span> <span class="at">--no-createrole</span> odoo</span>
+<span id="cb7-9"><a href="#cb7-9" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-10"><a href="#cb7-10" aria-hidden="true" tabindex="-1"></a><span class="co"># 3. Code and dependencies</span></span>
+<span id="cb7-11"><a href="#cb7-11" aria-hidden="true" tabindex="-1"></a><span class="fu">sudo</span> <span class="at">-u</span> odoo git clone <span class="at">--depth</span> 1 <span class="at">--branch</span> 20.0 https://github.com/odoo/odoo.git /opt/odoo/odoo</span>
+<span id="cb7-12"><a href="#cb7-12" aria-hidden="true" tabindex="-1"></a><span class="fu">sudo</span> apt install <span class="at">-y</span> python3-venv python3-dev build-essential libpq-dev <span class="dt">\</span></span>
+<span id="cb7-13"><a href="#cb7-13" aria-hidden="true" tabindex="-1"></a>    libldap2-dev libsasl2-dev libxml2-dev libxslt1-dev libjpeg-dev</span>
+<span id="cb7-14"><a href="#cb7-14" aria-hidden="true" tabindex="-1"></a><span class="fu">sudo</span> <span class="at">-u</span> odoo python3 <span class="at">-m</span> venv /opt/odoo/venv</span>
+<span id="cb7-15"><a href="#cb7-15" aria-hidden="true" tabindex="-1"></a><span class="fu">sudo</span> <span class="at">-u</span> odoo /opt/odoo/venv/bin/pip install <span class="at">-r</span> /opt/odoo/odoo/requirements.txt</span>
+<span id="cb7-16"><a href="#cb7-16" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-17"><a href="#cb7-17" aria-hidden="true" tabindex="-1"></a><span class="co"># 4. wkhtmltopdf 0.12.6 (patched Qt) for PDF reports</span></span>
+<span id="cb7-18"><a href="#cb7-18" aria-hidden="true" tabindex="-1"></a><span class="co">#    Download the .deb for your distribution from</span></span>
+<span id="cb7-19"><a href="#cb7-19" aria-hidden="true" tabindex="-1"></a><span class="co">#    https://github.com/wkhtmltopdf/packaging/releases and install it:</span></span>
+<span id="cb7-20"><a href="#cb7-20" aria-hidden="true" tabindex="-1"></a><span class="co"># sudo apt install ./wkhtmltox_0.12.6.1-*.deb</span></span></code></pre></div>
+<h3 id="33-production-configuration">3.3 Production configuration</h3>
+<p><code>/etc/odoo/odoo.conf</code> (owned by <code>odoo</code>, mode
+<code>640</code>):</p>
+<div class="sourceCode" id="cb8"><pre
+class="sourceCode ini"><code class="sourceCode ini"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a><span class="kw">[options]</span></span>
+<span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a><span class="co">; --- database</span></span>
+<span id="cb8-3"><a href="#cb8-3" aria-hidden="true" tabindex="-1"></a><span class="dt">db_host </span><span class="ot">=</span><span class="st"> False          ; False = local unix socket</span></span>
+<span id="cb8-4"><a href="#cb8-4" aria-hidden="true" tabindex="-1"></a><span class="dt">db_port </span><span class="ot">=</span><span class="st"> </span><span class="kw">False</span></span>
+<span id="cb8-5"><a href="#cb8-5" aria-hidden="true" tabindex="-1"></a><span class="dt">db_user </span><span class="ot">=</span><span class="st"> odoo</span></span>
+<span id="cb8-6"><a href="#cb8-6" aria-hidden="true" tabindex="-1"></a><span class="dt">db_password </span><span class="ot">=</span><span class="st"> </span><span class="kw">False</span></span>
+<span id="cb8-7"><a href="#cb8-7" aria-hidden="true" tabindex="-1"></a><span class="dt">dbfilter </span><span class="ot">=</span><span class="st"> ^%d$          ; one database per (sub)domain; or a fixed name</span></span>
+<span id="cb8-8"><a href="#cb8-8" aria-hidden="true" tabindex="-1"></a><span class="dt">list_db </span><span class="ot">=</span><span class="st"> False          ; hide database manager</span></span>
+<span id="cb8-9"><a href="#cb8-9" aria-hidden="true" tabindex="-1"></a><span class="dt">admin_passwd </span><span class="ot">=</span><span class="st"> &lt;long random master password&gt;  ; hashed automatically when set from the UI</span></span>
+<span id="cb8-10"><a href="#cb8-10" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb8-11"><a href="#cb8-11" aria-hidden="true" tabindex="-1"></a><span class="co">; --- paths</span></span>
+<span id="cb8-12"><a href="#cb8-12" aria-hidden="true" tabindex="-1"></a><span class="dt">addons_path </span><span class="ot">=</span><span class="st"> /opt/odoo/odoo/odoo/addons,/opt/odoo/odoo/addons,/opt/odoo/custom-addons</span></span>
+<span id="cb8-13"><a href="#cb8-13" aria-hidden="true" tabindex="-1"></a><span class="dt">data_dir </span><span class="ot">=</span><span class="st"> /var/lib/odoo</span></span>
+<span id="cb8-14"><a href="#cb8-14" aria-hidden="true" tabindex="-1"></a><span class="dt">logfile </span><span class="ot">=</span><span class="st"> /var/log/odoo/odoo-server.log</span></span>
+<span id="cb8-15"><a href="#cb8-15" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb8-16"><a href="#cb8-16" aria-hidden="true" tabindex="-1"></a><span class="co">; --- network</span></span>
+<span id="cb8-17"><a href="#cb8-17" aria-hidden="true" tabindex="-1"></a><span class="dt">http_interface </span><span class="ot">=</span><span class="st"> 127.0.0.1   ; only the reverse proxy talks to Odoo</span></span>
+<span id="cb8-18"><a href="#cb8-18" aria-hidden="true" tabindex="-1"></a><span class="dt">http_port </span><span class="ot">=</span><span class="st"> </span><span class="dv">8069</span></span>
+<span id="cb8-19"><a href="#cb8-19" aria-hidden="true" tabindex="-1"></a><span class="dt">gevent_port </span><span class="ot">=</span><span class="st"> </span><span class="dv">8072</span></span>
+<span id="cb8-20"><a href="#cb8-20" aria-hidden="true" tabindex="-1"></a><span class="dt">proxy_mode </span><span class="ot">=</span><span class="st"> True            ; trust X-Forwarded-* headers from the proxy</span></span>
+<span id="cb8-21"><a href="#cb8-21" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb8-22"><a href="#cb8-22" aria-hidden="true" tabindex="-1"></a><span class="co">; --- multiprocessing</span></span>
+<span id="cb8-23"><a href="#cb8-23" aria-hidden="true" tabindex="-1"></a><span class="dt">workers </span><span class="ot">=</span><span class="st"> 5                  ; ~ (2 x CPU cores) + 1</span></span>
+<span id="cb8-24"><a href="#cb8-24" aria-hidden="true" tabindex="-1"></a><span class="dt">max_cron_threads </span><span class="ot">=</span><span class="st"> </span><span class="dv">1</span></span>
+<span id="cb8-25"><a href="#cb8-25" aria-hidden="true" tabindex="-1"></a><span class="dt">limit_memory_soft </span><span class="ot">=</span><span class="st"> 2147483648   ; 2 GiB</span></span>
+<span id="cb8-26"><a href="#cb8-26" aria-hidden="true" tabindex="-1"></a><span class="dt">limit_memory_hard </span><span class="ot">=</span><span class="st"> 2684354560   ; 2.5 GiB</span></span>
+<span id="cb8-27"><a href="#cb8-27" aria-hidden="true" tabindex="-1"></a><span class="dt">limit_time_cpu </span><span class="ot">=</span><span class="st"> </span><span class="dv">600</span></span>
+<span id="cb8-28"><a href="#cb8-28" aria-hidden="true" tabindex="-1"></a><span class="dt">limit_time_real </span><span class="ot">=</span><span class="st"> </span><span class="dv">1200</span></span>
+<span id="cb8-29"><a href="#cb8-29" aria-hidden="true" tabindex="-1"></a><span class="dt">limit_request </span><span class="ot">=</span><span class="st"> </span><span class="dv">65536</span></span></code></pre></div>
+<p>Sizing rule of thumb: <code>workers = 2 * CPUs + 1</code>, each
+worker handling roughly 6 concurrent users; budget ~150 MB RAM per
+worker typical, up to <code>limit_memory_hard</code> peak.</p>
+<p><strong><code>workers &gt; 0</code> is mandatory in
+production</strong> so that the gevent process for websockets
+(<code>/websocket</code>, live chat, notifications) is started.</p>
+<h3 id="34-systemd-service">3.4 systemd service</h3>
+<p><code>/etc/systemd/system/odoo.service</code> (based on
+<code>debian/odoo.service</code>):</p>
+<div class="sourceCode" id="cb9"><pre
+class="sourceCode ini"><code class="sourceCode ini"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a><span class="kw">[Unit]</span></span>
+<span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a><span class="dt">Description</span><span class="ot">=</span><span class="st">Odoo</span></span>
+<span id="cb9-3"><a href="#cb9-3" aria-hidden="true" tabindex="-1"></a><span class="dt">After</span><span class="ot">=</span><span class="st">network.target postgresql.service</span></span>
+<span id="cb9-4"><a href="#cb9-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb9-5"><a href="#cb9-5" aria-hidden="true" tabindex="-1"></a><span class="kw">[Service]</span></span>
+<span id="cb9-6"><a href="#cb9-6" aria-hidden="true" tabindex="-1"></a><span class="dt">Type</span><span class="ot">=</span><span class="st">simple</span></span>
+<span id="cb9-7"><a href="#cb9-7" aria-hidden="true" tabindex="-1"></a><span class="dt">User</span><span class="ot">=</span><span class="st">odoo</span></span>
+<span id="cb9-8"><a href="#cb9-8" aria-hidden="true" tabindex="-1"></a><span class="dt">Group</span><span class="ot">=</span><span class="st">odoo</span></span>
+<span id="cb9-9"><a href="#cb9-9" aria-hidden="true" tabindex="-1"></a><span class="dt">ExecStart</span><span class="ot">=</span><span class="st">/opt/odoo/venv/bin/python3 /opt/odoo/odoo/odoo-bin --config /etc/odoo/odoo.conf</span></span>
+<span id="cb9-10"><a href="#cb9-10" aria-hidden="true" tabindex="-1"></a><span class="dt">KillMode</span><span class="ot">=</span><span class="st">mixed</span></span>
+<span id="cb9-11"><a href="#cb9-11" aria-hidden="true" tabindex="-1"></a><span class="dt">Restart</span><span class="ot">=</span><span class="st">on-failure</span></span>
+<span id="cb9-12"><a href="#cb9-12" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb9-13"><a href="#cb9-13" aria-hidden="true" tabindex="-1"></a><span class="kw">[Install]</span></span>
+<span id="cb9-14"><a href="#cb9-14" aria-hidden="true" tabindex="-1"></a><span class="dt">WantedBy</span><span class="ot">=</span><span class="st">multi-user.target</span></span></code></pre></div>
+<div class="sourceCode" id="cb10"><pre
+class="sourceCode sh"><code class="sourceCode bash"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a><span class="fu">sudo</span> systemctl daemon-reload</span>
+<span id="cb10-2"><a href="#cb10-2" aria-hidden="true" tabindex="-1"></a><span class="fu">sudo</span> systemctl enable <span class="at">--now</span> odoo</span>
+<span id="cb10-3"><a href="#cb10-3" aria-hidden="true" tabindex="-1"></a><span class="fu">sudo</span> journalctl <span class="at">-u</span> odoo <span class="at">-f</span>          <span class="co"># or tail -f /var/log/odoo/odoo-server.log</span></span></code></pre></div>
+<p>Initialize the first database (or use the web database manager before
+setting <code>list_db = False</code>):</p>
+<div class="sourceCode" id="cb11"><pre
+class="sourceCode sh"><code class="sourceCode bash"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a><span class="fu">sudo</span> <span class="at">-u</span> odoo /opt/odoo/venv/bin/python3 /opt/odoo/odoo/odoo-bin <span class="dt">\</span></span>
+<span id="cb11-2"><a href="#cb11-2" aria-hidden="true" tabindex="-1"></a>    <span class="at">-c</span> /etc/odoo/odoo.conf <span class="at">-d</span> mycompany <span class="at">-i</span> base <span class="at">--without-demo</span> <span class="at">--stop-after-init</span></span></code></pre></div>
+<h3 id="35-reverse-proxy-nginx--https">3.5 Reverse proxy (nginx +
+HTTPS)</h3>
+<div class="sourceCode" id="cb12"><pre
+class="sourceCode nginx"><code class="sourceCode nginx"><span id="cb12-1"><a href="#cb12-1" aria-hidden="true" tabindex="-1"></a><span class="dt">upstream</span> odoo      <span class="op">{</span> <span class="dt">server</span> <span class="dv">127</span>.<span class="dv">0</span>.<span class="dv">0</span>.<span class="dv">1</span>:<span class="dv">8069</span><span class="op">;</span> <span class="op">}</span></span>
+<span id="cb12-2"><a href="#cb12-2" aria-hidden="true" tabindex="-1"></a><span class="dt">upstream</span> odoochat  <span class="op">{</span> <span class="dt">server</span> <span class="dv">127</span>.<span class="dv">0</span>.<span class="dv">0</span>.<span class="dv">1</span>:<span class="dv">8072</span><span class="op">;</span> <span class="op">}</span></span>
+<span id="cb12-3"><a href="#cb12-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb12-4"><a href="#cb12-4" aria-hidden="true" tabindex="-1"></a><span class="dt">map</span> <span class="va">$http_upgrade</span> <span class="va">$connection_upgrade</span> <span class="op">{</span></span>
+<span id="cb12-5"><a href="#cb12-5" aria-hidden="true" tabindex="-1"></a>    default upgrade;</span>
+<span id="cb12-6"><a href="#cb12-6" aria-hidden="true" tabindex="-1"></a>    <span class="st">&#39;&#39;</span>      close;</span>
+<span id="cb12-7"><a href="#cb12-7" aria-hidden="true" tabindex="-1"></a><span class="op">}</span></span>
+<span id="cb12-8"><a href="#cb12-8" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb12-9"><a href="#cb12-9" aria-hidden="true" tabindex="-1"></a><span class="dt">server</span> <span class="op">{</span></span>
+<span id="cb12-10"><a href="#cb12-10" aria-hidden="true" tabindex="-1"></a>    <span class="dt">listen</span> <span class="dv">80</span><span class="op">;</span></span>
+<span id="cb12-11"><a href="#cb12-11" aria-hidden="true" tabindex="-1"></a>    <span class="dt">server_name</span> erp.example.com<span class="op">;</span></span>
+<span id="cb12-12"><a href="#cb12-12" aria-hidden="true" tabindex="-1"></a>    <span class="dt">return</span> <span class="dv">301</span> https://<span class="va">$host$request_uri</span><span class="op">;</span></span>
+<span id="cb12-13"><a href="#cb12-13" aria-hidden="true" tabindex="-1"></a><span class="op">}</span></span>
+<span id="cb12-14"><a href="#cb12-14" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb12-15"><a href="#cb12-15" aria-hidden="true" tabindex="-1"></a><span class="dt">server</span> <span class="op">{</span></span>
+<span id="cb12-16"><a href="#cb12-16" aria-hidden="true" tabindex="-1"></a>    <span class="dt">listen</span> <span class="dv">443</span> <span class="kw">ssl</span> http2<span class="op">;</span></span>
+<span id="cb12-17"><a href="#cb12-17" aria-hidden="true" tabindex="-1"></a>    <span class="dt">server_name</span> erp.example.com<span class="op">;</span></span>
+<span id="cb12-18"><a href="#cb12-18" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb12-19"><a href="#cb12-19" aria-hidden="true" tabindex="-1"></a>    <span class="dt">ssl_certificate</span>     /etc/letsencrypt/live/erp.example.com/fullchain.pem<span class="op">;</span></span>
+<span id="cb12-20"><a href="#cb12-20" aria-hidden="true" tabindex="-1"></a>    <span class="dt">ssl_certificate_key</span> /etc/letsencrypt/live/erp.example.com/privkey.pem<span class="op">;</span></span>
+<span id="cb12-21"><a href="#cb12-21" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb12-22"><a href="#cb12-22" aria-hidden="true" tabindex="-1"></a>    <span class="dt">proxy_read_timeout</span> <span class="dv">720s</span><span class="op">;</span></span>
+<span id="cb12-23"><a href="#cb12-23" aria-hidden="true" tabindex="-1"></a>    <span class="dt">proxy_connect_timeout</span> <span class="dv">720s</span><span class="op">;</span></span>
+<span id="cb12-24"><a href="#cb12-24" aria-hidden="true" tabindex="-1"></a>    <span class="dt">proxy_send_timeout</span> <span class="dv">720s</span><span class="op">;</span></span>
+<span id="cb12-25"><a href="#cb12-25" aria-hidden="true" tabindex="-1"></a>    <span class="dt">client_max_body_size</span> <span class="dv">100m</span><span class="op">;</span></span>
+<span id="cb12-26"><a href="#cb12-26" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb12-27"><a href="#cb12-27" aria-hidden="true" tabindex="-1"></a>    <span class="co"># Websocket (bus) -&gt; gevent worker</span></span>
+<span id="cb12-28"><a href="#cb12-28" aria-hidden="true" tabindex="-1"></a>    <span class="dt">location</span> /websocket <span class="op">{</span></span>
+<span id="cb12-29"><a href="#cb12-29" aria-hidden="true" tabindex="-1"></a>        <span class="dt">proxy_pass</span> http://odoochat<span class="op">;</span></span>
+<span id="cb12-30"><a href="#cb12-30" aria-hidden="true" tabindex="-1"></a>        <span class="dt">proxy_set_header</span> Upgrade <span class="va">$http_upgrade</span><span class="op">;</span></span>
+<span id="cb12-31"><a href="#cb12-31" aria-hidden="true" tabindex="-1"></a>        <span class="dt">proxy_set_header</span> Connection <span class="va">$connection_upgrade</span><span class="op">;</span></span>
+<span id="cb12-32"><a href="#cb12-32" aria-hidden="true" tabindex="-1"></a>        <span class="dt">proxy_set_header</span> X-Forwarded-Host <span class="va">$host</span><span class="op">;</span></span>
+<span id="cb12-33"><a href="#cb12-33" aria-hidden="true" tabindex="-1"></a>        <span class="dt">proxy_set_header</span> X-Forwarded-For <span class="va">$proxy_add_x_forwarded_for</span><span class="op">;</span></span>
+<span id="cb12-34"><a href="#cb12-34" aria-hidden="true" tabindex="-1"></a>        <span class="dt">proxy_set_header</span> X-Forwarded-Proto <span class="va">$scheme</span><span class="op">;</span></span>
+<span id="cb12-35"><a href="#cb12-35" aria-hidden="true" tabindex="-1"></a>        <span class="dt">proxy_set_header</span> X-Real-IP <span class="va">$remote_addr</span><span class="op">;</span></span>
+<span id="cb12-36"><a href="#cb12-36" aria-hidden="true" tabindex="-1"></a>    <span class="op">}</span></span>
+<span id="cb12-37"><a href="#cb12-37" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb12-38"><a href="#cb12-38" aria-hidden="true" tabindex="-1"></a>    <span class="co"># Everything else -&gt; HTTP workers</span></span>
+<span id="cb12-39"><a href="#cb12-39" aria-hidden="true" tabindex="-1"></a>    <span class="dt">location</span> / <span class="op">{</span></span>
+<span id="cb12-40"><a href="#cb12-40" aria-hidden="true" tabindex="-1"></a>        <span class="dt">proxy_pass</span> http://odoo<span class="op">;</span></span>
+<span id="cb12-41"><a href="#cb12-41" aria-hidden="true" tabindex="-1"></a>        <span class="dt">proxy_set_header</span> X-Forwarded-Host <span class="va">$host</span><span class="op">;</span></span>
+<span id="cb12-42"><a href="#cb12-42" aria-hidden="true" tabindex="-1"></a>        <span class="dt">proxy_set_header</span> X-Forwarded-For <span class="va">$proxy_add_x_forwarded_for</span><span class="op">;</span></span>
+<span id="cb12-43"><a href="#cb12-43" aria-hidden="true" tabindex="-1"></a>        <span class="dt">proxy_set_header</span> X-Forwarded-Proto <span class="va">$scheme</span><span class="op">;</span></span>
+<span id="cb12-44"><a href="#cb12-44" aria-hidden="true" tabindex="-1"></a>        <span class="dt">proxy_set_header</span> X-Real-IP <span class="va">$remote_addr</span><span class="op">;</span></span>
+<span id="cb12-45"><a href="#cb12-45" aria-hidden="true" tabindex="-1"></a>        <span class="dt">proxy_redirect</span> <span class="kw">off</span><span class="op">;</span></span>
+<span id="cb12-46"><a href="#cb12-46" aria-hidden="true" tabindex="-1"></a>    <span class="op">}</span></span>
+<span id="cb12-47"><a href="#cb12-47" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb12-48"><a href="#cb12-48" aria-hidden="true" tabindex="-1"></a>    <span class="dt">gzip</span> <span class="kw">on</span><span class="op">;</span></span>
+<span id="cb12-49"><a href="#cb12-49" aria-hidden="true" tabindex="-1"></a>    <span class="dt">gzip_types</span> text/css text/plain text/xml application/xml application/javascript application/json<span class="op">;</span></span>
+<span id="cb12-50"><a href="#cb12-50" aria-hidden="true" tabindex="-1"></a><span class="op">}</span></span></code></pre></div>
+<p>Get a certificate with
+<code>certbot --nginx -d erp.example.com</code>.</p>
+<h3 id="36-alternative-wsgi-server">3.6 Alternative: WSGI server</h3>
+<p><code>setup/odoo-wsgi.example.py</code> shows how to run Odoo under
+gunicorn/uwsgi
+(<code>gunicorn odoo.http:root --pythonpath . -c odoo-wsgi.py</code>).
+In that mode crons and websockets are <strong>not</strong> handled; you
+must run a separate <code>odoo-bin --no-http</code> process for crons
+and handle long polling separately. The built-in prefork server is the
+recommended setup.</p>
+<h3 id="37-docker-quick-reference">3.7 Docker (quick reference)</h3>
+<div class="sourceCode" id="cb13"><pre
+class="sourceCode yaml"><code class="sourceCode yaml"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1"></a><span class="co"># docker-compose.yml - uses the official image published on Docker Hub</span></span>
+<span id="cb13-2"><a href="#cb13-2" aria-hidden="true" tabindex="-1"></a><span class="fu">services</span><span class="kw">:</span></span>
+<span id="cb13-3"><a href="#cb13-3" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">db</span><span class="kw">:</span></span>
+<span id="cb13-4"><a href="#cb13-4" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">image</span><span class="kw">:</span><span class="at"> postgres:16</span></span>
+<span id="cb13-5"><a href="#cb13-5" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">environment</span><span class="kw">:</span></span>
+<span id="cb13-6"><a href="#cb13-6" aria-hidden="true" tabindex="-1"></a><span class="at">      </span><span class="fu">POSTGRES_USER</span><span class="kw">:</span><span class="at"> odoo</span></span>
+<span id="cb13-7"><a href="#cb13-7" aria-hidden="true" tabindex="-1"></a><span class="at">      </span><span class="fu">POSTGRES_PASSWORD</span><span class="kw">:</span><span class="at"> odoo</span></span>
+<span id="cb13-8"><a href="#cb13-8" aria-hidden="true" tabindex="-1"></a><span class="at">      </span><span class="fu">POSTGRES_DB</span><span class="kw">:</span><span class="at"> postgres</span></span>
+<span id="cb13-9"><a href="#cb13-9" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">volumes</span><span class="kw">:</span><span class="at"> </span><span class="kw">[</span><span class="at">db-data:/var/lib/postgresql/data</span><span class="kw">]</span></span>
+<span id="cb13-10"><a href="#cb13-10" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">odoo</span><span class="kw">:</span></span>
+<span id="cb13-11"><a href="#cb13-11" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">image</span><span class="kw">:</span><span class="at"> odoo:20.0</span></span>
+<span id="cb13-12"><a href="#cb13-12" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">depends_on</span><span class="kw">:</span><span class="at"> </span><span class="kw">[</span><span class="at">db</span><span class="kw">]</span></span>
+<span id="cb13-13"><a href="#cb13-13" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">ports</span><span class="kw">:</span><span class="at"> </span><span class="kw">[</span><span class="st">&quot;8069:8069&quot;</span><span class="kw">,</span><span class="at"> </span><span class="st">&quot;8072:8072&quot;</span><span class="kw">]</span></span>
+<span id="cb13-14"><a href="#cb13-14" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">environment</span><span class="kw">:</span></span>
+<span id="cb13-15"><a href="#cb13-15" aria-hidden="true" tabindex="-1"></a><span class="at">      </span><span class="fu">HOST</span><span class="kw">:</span><span class="at"> db</span></span>
+<span id="cb13-16"><a href="#cb13-16" aria-hidden="true" tabindex="-1"></a><span class="at">      </span><span class="fu">USER</span><span class="kw">:</span><span class="at"> odoo</span></span>
+<span id="cb13-17"><a href="#cb13-17" aria-hidden="true" tabindex="-1"></a><span class="at">      </span><span class="fu">PASSWORD</span><span class="kw">:</span><span class="at"> odoo</span></span>
+<span id="cb13-18"><a href="#cb13-18" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">volumes</span><span class="kw">:</span></span>
+<span id="cb13-19"><a href="#cb13-19" aria-hidden="true" tabindex="-1"></a><span class="at">      </span><span class="kw">- </span><span class="at">odoo-data:/var/lib/odoo</span></span>
+<span id="cb13-20"><a href="#cb13-20" aria-hidden="true" tabindex="-1"></a><span class="at">      </span><span class="kw">- </span><span class="at">./custom-addons:/mnt/extra-addons</span></span>
+<span id="cb13-21"><a href="#cb13-21" aria-hidden="true" tabindex="-1"></a><span class="fu">volumes</span><span class="kw">:</span></span>
+<span id="cb13-22"><a href="#cb13-22" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">db-data</span><span class="kw">:</span></span>
+<span id="cb13-23"><a href="#cb13-23" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">odoo-data</span><span class="kw">:</span></span></code></pre></div>
+<p>To run <em>this checkout</em> in Docker instead, mount it over the
+image's Odoo sources or build your own image from a Python base +
+<code>requirements.txt</code>.</p>
+<h3 id="38-deploying-a-subset-of-apps-eg-inventory-only">3.8 Deploying a
+subset of apps (e.g. Inventory only)</h3>
+<p>Odoo is a <strong>modular monolith</strong>: every app (Inventory,
+Sales, Accounting, ...) is a module running in the same server process
+against the same database. Apps cannot be deployed as separate services,
+but you choose which modules are <strong>installed</strong> in a
+database. Modules that are not installed have no tables, no menus, and
+cost no memory or load time.</p>
+<p><strong>Install only what you need.</strong> Do the normal deployment
+above, then create the database with just the app you want:</p>
+<div class="sourceCode" id="cb14"><pre
+class="sourceCode sh"><code class="sourceCode bash"><span id="cb14-1"><a href="#cb14-1" aria-hidden="true" tabindex="-1"></a><span class="ex">./odoo-bin</span> <span class="at">-c</span> /etc/odoo/odoo.conf <span class="at">-d</span> warehouse <span class="at">-i</span> stock <span class="at">--without-demo</span> <span class="at">--stop-after-init</span></span></code></pre></div>
+<p>Odoo resolves the dependency tree from the module manifests. For
+<code>stock</code> this installs 18 modules:</p>
+<p><code>base, web, bus, mail, portal, product, uom, resource, barcodes, barcodes_gs1_nomenclature, base_address_extended, base_setup, auth_signup, digest, html_editor, http_routing, web_tour, stock</code></p>
+<p>plus roughly 15-20 small <code>auto_install</code> helpers whose
+dependencies are now present (<code>base_import</code>,
+<code>auth_totp</code>, <code>rpc</code>, <code>mail_bot</code>, ...):
+about 35 of the ~650 modules. Accounting, Sales, Purchase,
+Manufacturing, Website, etc. are not installed.</p>
+<p>To see the direct dependencies of any app, read the
+<code>depends</code> key of its
+<code>addons/&lt;module&gt;/__manifest__.py</code>.</p>
+<p><strong>Optional: ship only that code.</strong> To shrink an image or
+the code to audit, copy just the required module directories into a
+separate folder and use it in <code>addons_path</code>:</p>
+<div class="sourceCode" id="cb15"><pre
+class="sourceCode ini"><code class="sourceCode ini"><span id="cb15-1"><a href="#cb15-1" aria-hidden="true" tabindex="-1"></a><span class="dt">addons_path </span><span class="ot">=</span><span class="st"> /opt/odoo/odoo/odoo/addons,/opt/odoo/stock-only-addons</span></span></code></pre></div>
+<p>This is rarely worth it: if a dependency or an
+<code>auto_install</code> module is missing, installation fails, and
+adding apps later means copying more modules. Installing only
+<code>stock</code> gives the same runtime result.</p>
+<p><strong>Add apps later</strong> in the same database, from the Apps
+menu or with:</p>
+<div class="sourceCode" id="cb16"><pre
+class="sourceCode sh"><code class="sourceCode bash"><span id="cb16-1"><a href="#cb16-1" aria-hidden="true" tabindex="-1"></a><span class="ex">./odoo-bin</span> module install <span class="at">-c</span> /etc/odoo/odoo.conf <span class="at">-d</span> warehouse purchase</span></code></pre></div>
+<p>Bridge modules install themselves automatically when both sides are
+present (installing <code>purchase</code> next to <code>stock</code>
+adds <code>purchase_stock</code>).</p>
+<p><strong>Scale parts independently</strong> by running several
+processes on the same code and database, each with a different role
+(each still loads every installed module):</p>
+<table>
+<thead>
+<tr>
+<th>Role</th>
+<th>How</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Web traffic</td>
+<td><code>workers = N</code> on one or more servers behind a load
+balancer; the data directory (filestore, sessions) must be shared
+between them.</td>
+</tr>
+<tr>
+<td>Background jobs only</td>
+<td><code>odoo-bin -c ... --no-http --max-cron-threads=2</code> on a
+separate machine; set <code>max_cron_threads = 0</code> on the web
+servers.</td>
+</tr>
+<tr>
+<td>Read-only queries</td>
+<td>A PostgreSQL replica configured with <code>db_replica_host</code> /
+<code>db_replica_port</code>.</td>
+</tr>
+</tbody>
+</table>
+<p><strong>A truly separate Inventory service</strong> means a separate
+Odoo instance (its own database) with only <code>stock</code> installed,
+integrated with your other systems through the JSON-2 API
+(<code>/json/2/&lt;model&gt;/&lt;method&gt;</code>, with an API key).
+Records are then not shared between the two instances.</p>
+<h2 id="4-operations">4. Operations</h2>
+<h3 id="41-updating-the-code">4.1 Updating the code</h3>
+<div class="sourceCode" id="cb17"><pre
+class="sourceCode sh"><code class="sourceCode bash"><span id="cb17-1"><a href="#cb17-1" aria-hidden="true" tabindex="-1"></a><span class="fu">sudo</span> <span class="at">-u</span> odoo git <span class="at">-C</span> /opt/odoo/odoo pull <span class="at">--ff-only</span></span>
+<span id="cb17-2"><a href="#cb17-2" aria-hidden="true" tabindex="-1"></a><span class="fu">sudo</span> <span class="at">-u</span> odoo /opt/odoo/venv/bin/pip install <span class="at">-r</span> /opt/odoo/odoo/requirements.txt</span>
+<span id="cb17-3"><a href="#cb17-3" aria-hidden="true" tabindex="-1"></a><span class="fu">sudo</span> systemctl restart odoo</span></code></pre></div>
+<p>Stable (20.0) fixes are designed to work after a simple pull +
+restart. Update modules (<code>-u</code>) only when a release note or
+your own module change requires it, and <strong>always on a copy
+first</strong>:</p>
+<div class="sourceCode" id="cb18"><pre
+class="sourceCode sh"><code class="sourceCode bash"><span id="cb18-1"><a href="#cb18-1" aria-hidden="true" tabindex="-1"></a><span class="fu">sudo</span> systemctl stop odoo</span>
+<span id="cb18-2"><a href="#cb18-2" aria-hidden="true" tabindex="-1"></a><span class="fu">sudo</span> <span class="at">-u</span> odoo /opt/odoo/venv/bin/python3 /opt/odoo/odoo/odoo-bin <span class="at">-c</span> /etc/odoo/odoo.conf <span class="dt">\</span></span>
+<span id="cb18-3"><a href="#cb18-3" aria-hidden="true" tabindex="-1"></a>    <span class="at">-d</span> mycompany <span class="at">-u</span> my_module <span class="at">--stop-after-init</span></span>
+<span id="cb18-4"><a href="#cb18-4" aria-hidden="true" tabindex="-1"></a><span class="fu">sudo</span> systemctl start odoo</span></code></pre></div>
+<p>Upgrading to a <strong>new major version</strong> (e.g. 20.0 -&gt;
+21.0) requires a database migration (Odoo's upgrade service, <a
+href="https://upgrade.odoo.com">https://upgrade.odoo.com</a>, or
+OpenUpgrade for community); it is not a plain <code>git pull</code>.</p>
+<h3 id="42-backups">4.2 Backups</h3>
+<p>A backup is <strong>database + filestore</strong>
+(<code>&lt;data_dir&gt;/filestore/&lt;db&gt;</code>):</p>
+<div class="sourceCode" id="cb19"><pre
+class="sourceCode sh"><code class="sourceCode bash"><span id="cb19-1"><a href="#cb19-1" aria-hidden="true" tabindex="-1"></a><span class="co"># All-in-one zip (same format as the web database manager)</span></span>
+<span id="cb19-2"><a href="#cb19-2" aria-hidden="true" tabindex="-1"></a><span class="co"># (the sub-command comes first: odoo-bin db -c &lt;conf&gt; dump ...)</span></span>
+<span id="cb19-3"><a href="#cb19-3" aria-hidden="true" tabindex="-1"></a><span class="fu">sudo</span> <span class="at">-u</span> odoo /opt/odoo/venv/bin/python3 /opt/odoo/odoo/odoo-bin db <span class="at">-c</span> /etc/odoo/odoo.conf <span class="dt">\</span></span>
+<span id="cb19-4"><a href="#cb19-4" aria-hidden="true" tabindex="-1"></a>    dump mycompany /backups/mycompany-<span class="va">$(</span><span class="fu">date</span> +%F<span class="va">)</span>.zip</span>
+<span id="cb19-5"><a href="#cb19-5" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb19-6"><a href="#cb19-6" aria-hidden="true" tabindex="-1"></a><span class="co"># Or manually</span></span>
+<span id="cb19-7"><a href="#cb19-7" aria-hidden="true" tabindex="-1"></a><span class="ex">pg_dump</span> <span class="at">-Fc</span> mycompany <span class="op">&gt;</span> /backups/mycompany.dump</span>
+<span id="cb19-8"><a href="#cb19-8" aria-hidden="true" tabindex="-1"></a><span class="fu">tar</span> czf /backups/mycompany-filestore.tgz <span class="at">-C</span> /var/lib/odoo/filestore mycompany</span></code></pre></div>
+<p>Restore to a staging copy with
+<code>odoo-bin db load staging backup.zip -n</code> (<code>-n</code>
+neutralizes: disables outgoing mail, crons, payment providers,
+etc.).</p>
+<h3 id="43-security-checklist">4.3 Security checklist</h3>
+<ul class="task-list">
+<li><label><input type="checkbox" />Strong <code>admin_passwd</code>
+(master password); <code>list_db = False</code>; <code>dbfilter</code>
+set.</label></li>
+<li><label><input type="checkbox" />Odoo listens on
+<code>127.0.0.1</code> only; HTTPS terminated at the proxy;
+<code>proxy_mode = True</code>.</label></li>
+<li><label><input type="checkbox" />PostgreSQL role is
+<strong>not</strong> a superuser; never run Odoo as
+<code>root</code>.</label></li>
+<li><label><input type="checkbox" />Firewall: only 80/443 (and SSH)
+open.</label></li>
+<li><label><input type="checkbox" />Regular, tested, off-site backups of
+DB <strong>and</strong> filestore.</label></li>
+<li><label><input type="checkbox" />Change the default
+<code>admin</code> user password; enable 2FA for
+administrators.</label></li>
+<li><label><input type="checkbox" />Keep the 20.0 checkout updated
+(security fixes land there).</label></li>
+<li><label><input type="checkbox" />Consider
+<code>setup/sandboxing/</code> (bwrap/firejail) to confine the
+process.</label></li>
+</ul>
+<h3 id="44-troubleshooting">4.4 Troubleshooting</h3>
+<table>
+<thead>
+<tr>
+<th>Symptom</th>
+<th>Likely cause / fix</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>psycopg2.OperationalError: could not connect</code></td>
+<td>PostgreSQL not running, or wrong
+<code>db_host</code>/<code>db_user</code>; check
+<code>pg_hba.conf</code>.</td>
+</tr>
+<tr>
+<td><code>role "xyz" does not exist</code></td>
+<td>Create the PostgreSQL role matching <code>db_user</code> (or your
+login in dev).</td>
+</tr>
+<tr>
+<td>Live updates / chat not working, <code>/websocket</code>
+404/400</td>
+<td><code>workers = 0</code>, or nginx not routing
+<code>/websocket</code> to port 8072 with Upgrade headers.</td>
+</tr>
+<tr>
+<td>Wrong redirect URLs (http instead of https)</td>
+<td><code>proxy_mode = True</code> missing, or proxy not sending
+<code>X-Forwarded-*</code>.</td>
+</tr>
+<tr>
+<td>PDF reports are blank / unstyled</td>
+<td>wkhtmltopdf missing or not the patched-Qt build;
+<code>web.base.url</code> must be reachable from the server.</td>
+</tr>
+<tr>
+<td>Workers killed, <code>virtual memory limit reached</code></td>
+<td>Raise <code>limit_memory_soft/hard</code> or reduce load per
+worker.</td>
+</tr>
+<tr>
+<td>Changed a field/view but nothing happens</td>
+<td>Restart the server and update the module with
+<code>-u my_module</code> (or use <code>--dev=all</code> in
+development).</td>
+</tr>
+<tr>
+<td>Module not found</td>
+<td>Its parent directory is missing from <code>addons_path</code>; then
+"Update Apps List" in Apps.</td>
+</tr>
+</tbody>
+</table>
+</body>
+</html>

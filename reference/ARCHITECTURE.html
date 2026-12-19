@@ -1,0 +1,804 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc 3.14" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>Odoo 20.0 - Architecture Overview</title>
+  <style>
+    /* Default styles provided by pandoc.
+    ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+    */
+    html {
+      color: #1a1a1a;
+      color: light-dark(#1a1a1a, #fdfdfd);
+      background-color: #fdfdfd;
+      background-color: light-dark(#fdfdfd, #1a1a1a);
+      color-scheme: light dark;
+    }
+    body {
+      margin: 0 auto;
+      max-width: 36em;
+      padding-left: 50px;
+      padding-right: 50px;
+      padding-top: 50px;
+      padding-bottom: 50px;
+      hyphens: auto;
+      overflow-wrap: break-word;
+      text-rendering: optimizeLegibility;
+      font-kerning: normal;
+    }
+    @media (max-width: 600px) {
+      body {
+        font-size: 0.9em;
+        padding: 12px;
+      }
+      h1 {
+        font-size: 1.8em;
+      }
+    }
+    p {
+      margin: 1em 0;
+    }
+    a, a:visited {
+      color: inherit;
+    }
+    img {
+      max-width: 100%;
+    }
+    svg {
+      height: auto;
+      max-width: 100%;
+    }
+    h1, h2, h3, h4, h5, h6 {
+      margin-top: 1.4em;
+    }
+    h5, h6 {
+      font-size: 1em;
+      font-style: italic;
+    }
+    h6 {
+      font-weight: normal;
+    }
+    ol, ul {
+      padding-left: 1.7em;
+      margin-top: 1em;
+    }
+    li > ol, li > ul {
+      margin-top: 0;
+    }
+    blockquote {
+      margin: 1em 0 1em 1.7em;
+      padding-left: 1em;
+      border-left: 2px solid;
+      border-color: #e6e6e6;
+      border-color: light-dark(#e6e6e6, #4c4c4c);
+      color: #606060;
+      color: light-dark(#606060, #b6b6b6);
+    }
+    code {
+      white-space: pre-wrap;
+      font-family: Menlo, Monaco, Consolas, 'Lucida Console', monospace;
+      font-size: 85%;
+      margin: 0;
+      hyphens: manual;
+    }
+    pre {
+      margin: 1em 0;
+      overflow: auto;
+    }
+    pre code {
+      padding: 0;
+      overflow: visible;
+      overflow-wrap: normal;
+    }
+    .sourceCode {
+     background-color: transparent;
+     overflow: visible;
+    }
+    hr {
+      border: none;
+      border-top: 1px solid currentColor;
+      height: 1px;
+      margin: 1em 0;
+    }
+    table {
+      margin: 1em 0;
+      border-collapse: collapse;
+      width: 100%;
+      overflow-x: auto;
+      display: block;
+      font-variant-numeric: lining-nums tabular-nums;
+    }
+    table caption {
+      margin-bottom: 0.75em;
+    }
+    tbody {
+      margin-top: 0.5em;
+      border-top: 1px solid currentColor;
+      border-bottom: 1px solid currentColor;
+    }
+    th {
+      border-top: 1px solid currentColor;
+      padding: 0.25em 0.5em 0.25em 0.5em;
+    }
+    td {
+      padding: 0.125em 0.5em 0.25em 0.5em;
+    }
+    header {
+      margin-bottom: 4em;
+      text-align: center;
+    }
+    #TOC li {
+      list-style: none;
+    }
+    #TOC ul {
+      padding-left: 1.3em;
+    }
+    #TOC > ul {
+      padding-left: 0;
+    }
+    #TOC a:not(:hover) {
+      text-decoration: none;
+    }
+    span.smallcaps{font-variant: small-caps;}
+    em, em em em, em em em em em {
+      font-style: italic;
+    }
+    em em, em em em em {
+      font-style: normal;
+    }
+    div.columns{display: flex; gap: 1.5em;}
+    div.column{flex: auto;}
+    @media screen {
+    div.columns{gap: min(4vw, 1.5em);}
+    div.column{overflow-x: auto;}
+    }
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    /* The extra [class] is a hack that increases specificity enough to
+       override a similar rule in reveal.js */
+    ul.task-list[class]{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      font-size: inherit;
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1.6em;
+      vertical-align: middle;
+    }
+    @media print {
+      html {
+        color-scheme: light only;
+      }
+      html, body, pre, code {
+        background-color: transparent;
+      }
+      body, a, a:visited, blockquote {
+        color: black;
+      }
+      pre, code {
+        padding: 0;
+      }
+      p, h2, h3 {
+        orphans: 3;
+        widows: 3;
+      }
+      h2, h3, h4 {
+        page-break-after: avoid;
+      }
+    }  </style>
+  <style>
+  :root{--fg:#1f2328;--muted:#59636e;--bg:#fff;--code:#f6f8fa;--border:#d1d9e0;--accent:#714b67}
+  @media (prefers-color-scheme:dark){:root{--fg:#e6edf3;--muted:#9198a1;--bg:#0d1117;--code:#161b22;--border:#30363d;--accent:#c39bd3}}
+  html{background:var(--bg);color:var(--fg)}
+  body{font:16px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif;max-width:980px;margin:0 auto;padding:2rem 1.5rem 4rem;background:var(--bg);color:var(--fg)}
+  header#title-block-header{display:none}
+  h1{color:var(--accent);border-bottom:2px solid var(--accent);padding-bottom:.3em}
+  h2{border-bottom:1px solid var(--border);padding-bottom:.25em;margin-top:2.2em}
+  h3{margin-top:1.6em}
+  a{color:var(--accent)}
+  code{font:0.88em ui-monospace,SFMono-Regular,Menlo,monospace;background:var(--code);padding:.15em .35em;border-radius:4px}
+  pre{background:var(--code);border:1px solid var(--border);border-radius:6px;padding:1em;overflow:auto;line-height:1.45}
+  pre code{background:none;padding:0}
+  table{border-collapse:collapse;width:100%;margin:1em 0;display:block;overflow-x:auto}
+  th,td{border:1px solid var(--border);padding:.45em .75em;text-align:left;vertical-align:top}
+  th{background:var(--code)}
+  blockquote{margin:1em 0;padding:.5em 1em;border-left:4px solid var(--accent);color:var(--muted);background:var(--code);border-radius:0 6px 6px 0}
+  blockquote p{margin:.4em 0}
+  nav#TOC{background:var(--code);border:1px solid var(--border);border-radius:6px;padding:.75em 1.25em;margin:1.5em 0}
+  nav#TOC>ul{margin:0;padding-left:1.1em}
+  nav#TOC ul ul{padding-left:1.2em}
+  nav#TOC::before{content:"Contents";font-weight:600;display:block;margin-bottom:.3em}
+  ul.task-list{list-style:none;padding-left:1em}
+  .docnav{font-size:.9em;margin-bottom:1.5em;color:var(--muted)}
+  .docnav a{margin-right:1em}
+  code span.co{color:var(--muted)}
+  </style>
+</head>
+<body>
+<div class="docnav"><a href="../README.html"><b>Learning path</b></a><a href="../01-erp-and-odoo-basics.html" title="ERP and Odoo Basics">01</a><a href="../02-sales-crm.html" title="Sales and CRM">02</a><a href="../03-purchase.html" title="Purchase">03</a><a href="../04-inventory.html" title="Inventory">04</a><a href="../05-accounting.html" title="Accounting and Invoicing">05</a><a href="../06-manufacturing.html" title="Manufacturing">06</a><a href="../07-other-apps.html" title="Other Apps">07</a><a href="../08-configuration-toolkit.html" title="Configuration Toolkit">08</a><a href="../09-implementation-methodology.html" title="Implementation Methodology">09</a><a href="../10-technical-primer.html" title="Technical Primer for Consultants">10</a><a href="../11-capstone-project.html" title="Capstone Project">11</a><a href="../reference/ARCHITECTURE.html">Reference</a></div>
+<header id="title-block-header">
+<h1 class="title">Odoo 20.0 - Architecture Overview</h1>
+</header>
+<nav id="TOC" role="doc-toc">
+<ul>
+<li><a href="#odoo-200---architecture-overview"
+id="toc-odoo-200---architecture-overview">Odoo 20.0 - Architecture
+Overview</a>
+<ul>
+<li><a href="#1-the-big-picture" id="toc-1-the-big-picture">1. The big
+picture</a></li>
+<li><a href="#2-repository-layout" id="toc-2-repository-layout">2.
+Repository layout</a></li>
+<li><a href="#3-process-model-how-the-server-runs"
+id="toc-3-process-model-how-the-server-runs">3. Process model (how the
+server runs)</a></li>
+<li><a href="#4-request-lifecycle" id="toc-4-request-lifecycle">4.
+Request lifecycle</a></li>
+<li><a href="#5-registry-environment-and-orm"
+id="toc-5-registry-environment-and-orm">5. Registry, environment and
+ORM</a></li>
+<li><a href="#6-modules-addons" id="toc-6-modules-addons">6. Modules
+(addons)</a></li>
+<li><a href="#7-views-data-and-the-ui"
+id="toc-7-views-data-and-the-ui">7. Views, data and the UI</a></li>
+<li><a href="#8-web-client-frontend" id="toc-8-web-client-frontend">8.
+Web client (frontend)</a></li>
+<li><a href="#9-storage" id="toc-9-storage">9. Storage</a></li>
+<li><a href="#10-external-interfaces"
+id="toc-10-external-interfaces">10. External interfaces</a></li>
+<li><a href="#11-where-to-look-next" id="toc-11-where-to-look-next">11.
+Where to look next</a></li>
+</ul></li>
+</ul>
+</nav>
+<h1 id="odoo-200---architecture-overview">Odoo 20.0 - Architecture
+Overview</h1>
+<blockquote>
+<p>Audience: developers who are new to this repository. Scope: the Odoo
+Community server at branch <code>20.0</code>
+(<code>odoo/release.py</code> -&gt;
+<code>version_info = (20, 0, 0, FINAL, 0, '')</code>, i.e. a
+<strong>released, stable</strong> version). Python 3.12 - 3.14,
+PostgreSQL as the only database.</p>
+</blockquote>
+<h2 id="1-the-big-picture">1. The big picture</h2>
+<p>Odoo is a single Python application server that serves a web client,
+a website, and RPC APIs on top of one PostgreSQL database per tenant.
+Almost everything a user sees (Sales, Accounting, Inventory, Website,
+...) is an <strong>addon</strong> (module) plugged into a small
+<strong>framework</strong> core.</p>
+<pre><code>               Browser (web client / website / portal / POS)
+                 |   HTTP, JSON-RPC, JSON-2, websocket (bus)
+                 v
+   +-----------------------------------------------------------+
+   |  odoo-bin  -&gt;  odoo.cli  -&gt;  odoo.service.server           |
+   |   Threaded | Prefork (workers) | Gevent (long polling)    |
+   +-----------------------------------------------------------+
+   |  odoo.http  (WSGI app: router, dispatchers, sessions)      |
+   +-----------------------------------------------------------+
+   |  Registry (one per database)  &lt;-  odoo.modules (loader)    |
+   |  ORM: odoo.orm / odoo.models / odoo.fields / odoo.api      |
+   |  Environment (cr, uid, context) + cache + transaction      |
+   +-----------------------------------------------------------+
+   |  Addons: base, web, mail, bus, account, sale, stock, ...   |
+   |  (Python models + XML views/data + JS/Owl/SCSS assets)     |
+   +-----------------------------------------------------------+
+   |  odoo.sql_db (psycopg2 connection pool)                    |
+   +-----------------------------------------------------------+
+                 |
+                 v
+           PostgreSQL  (+ filestore on disk for attachments)</code></pre>
+<h2 id="2-repository-layout">2. Repository layout</h2>
+<table>
+<thead>
+<tr>
+<th>Path</th>
+<th>What it is</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>odoo-bin</code></td>
+<td>Entry point script. Runs <code>odoo.cli.main()</code>.</td>
+</tr>
+<tr>
+<td><code>odoo/</code></td>
+<td>The framework package (importable as <code>odoo</code>).</td>
+</tr>
+<tr>
+<td><code>odoo/addons/</code></td>
+<td>Framework-level addons, mainly <code>base</code> plus framework test
+modules (<code>test_*</code>).</td>
+</tr>
+<tr>
+<td><code>addons/</code></td>
+<td>~650 business and technical addons (<code>web</code>,
+<code>mail</code>, <code>account</code>, <code>sale</code>,
+<code>stock</code>, <code>website</code>, <code>l10n_*</code>,
+...).</td>
+</tr>
+<tr>
+<td><code>setup/</code></td>
+<td>Packaging: Debian/RPM/Windows builders, Docker build files, WSGI
+example, sandboxing (<code>bwrap</code>, <code>firejail</code>).</td>
+</tr>
+<tr>
+<td><code>debian/</code></td>
+<td>Debian packaging: default <code>odoo.conf</code>, systemd unit
+<code>odoo.service</code>, <code>postinst</code>, ...</td>
+</tr>
+<tr>
+<td><code>skills/</code></td>
+<td>Machine- and human-readable house rules (coding guidelines, git,
+stable policy, security, review). Read these!</td>
+</tr>
+<tr>
+<td><code>requirements.txt</code></td>
+<td>Pinned Python dependencies (aligned with Ubuntu 24.04 / Debian 12-13
+packages).</td>
+</tr>
+<tr>
+<td><code>ruff.toml</code></td>
+<td>Linter configuration used by the CI (runbot).</td>
+</tr>
+<tr>
+<td><code>setup.py</code>, <code>setup.cfg</code>,
+<code>MANIFEST.in</code></td>
+<td>Python packaging metadata.</td>
+</tr>
+</tbody>
+</table>
+<h3 id="21-inside-odoo-the-framework">2.1 Inside <code>odoo/</code> (the
+framework)</h3>
+<table>
+<thead>
+<tr>
+<th>Package</th>
+<th>Responsibility</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>odoo/cli/</code></td>
+<td>Sub-commands of <code>odoo-bin</code>: <code>server</code>
+(default), <code>shell</code>, <code>scaffold</code>, <code>db</code>,
+<code>module</code>, <code>start</code>, <code>i18n</code>,
+<code>neutralize</code>, <code>obfuscate</code>, <code>deploy</code>,
+<code>cloc</code>, <code>upgrade_code</code>, <code>help</code>. Each is
+a <code>Command</code> subclass.</td>
+</tr>
+<tr>
+<td><code>odoo/service/</code></td>
+<td>Process model: <code>ThreadedServer</code>,
+<code>PreforkServer</code> (+ <code>WorkerHTTP</code>,
+<code>WorkerCron</code>), <code>GeventServer</code>; file watchers for
+<code>--dev=reload</code>; RPC services (<code>common</code>,
+<code>model</code>).</td>
+</tr>
+<tr>
+<td><code>odoo/http/</code></td>
+<td>Werkzeug-based WSGI application (<code>router.Application</code>,
+exposed as <code>odoo.http.root</code>), <code>Request</code>,
+<code>Response</code>, <code>Stream</code>, sessions, routing map, and
+the dispatchers <code>HttpDispatcher</code>,
+<code>JsonRPCDispatcher</code>, <code>Json2Dispatcher</code>.</td>
+</tr>
+<tr>
+<td><code>odoo/orm/</code></td>
+<td>The ORM implementation: <code>models.py</code>
+(<code>BaseModel</code>, <code>Model</code>, <code>AbstractModel</code>,
+<code>TransientModel</code>), all field types
+(<code>fields_*.py</code>), <code>environments.py</code>
+(<code>Environment</code>, <code>Transaction</code>,
+<code>Cache</code>), <code>registry.py</code>, <code>domains.py</code>,
+<code>query.py</code>, <code>decorators.py</code> (<code>@api.*</code>),
+<code>commands.py</code> (x2many <code>Command</code>).</td>
+</tr>
+<tr>
+<td><code>odoo/models</code>, <code>odoo/fields</code>,
+<code>odoo/api</code></td>
+<td>Thin public facades re-exporting from <code>odoo.orm</code>. Import
+from these in addon code.</td>
+</tr>
+<tr>
+<td><code>odoo/modules/</code></td>
+<td>Module discovery, manifest parsing, dependency graph
+(<code>module_graph.py</code>), install/update loading
+(<code>loading.py</code>), migrations (<code>migration.py</code>),
+database creation (<code>db.py</code>), neutralization.</td>
+</tr>
+<tr>
+<td><code>odoo/sql_db.py</code></td>
+<td>psycopg2 connection pool and <code>Cursor</code> wrapper.</td>
+</tr>
+<tr>
+<td><code>odoo/tools/</code></td>
+<td>Utilities: config parser (<code>config.py</code>), XML/CSV data
+import (<code>convert.py</code>), translations, <code>safe_eval</code>,
+image/PDF helpers, SQL helpers, profiler, misc.</td>
+</tr>
+<tr>
+<td><code>odoo/tests/</code></td>
+<td>Test framework: <code>TransactionCase</code>, <code>HttpCase</code>,
+tags, test runner, browser (Chrome) driver for tours.</td>
+</tr>
+<tr>
+<td><code>odoo/upgrade/</code>, <code>odoo/upgrade_code/</code></td>
+<td>Hooks for database upgrade scripts and automatic source-code upgrade
+scripts.</td>
+</tr>
+<tr>
+<td><code>odoo/exceptions.py</code></td>
+<td><code>UserError</code>, <code>ValidationError</code>,
+<code>AccessError</code>, <code>MissingError</code>, ...</td>
+</tr>
+</tbody>
+</table>
+<h2 id="3-process-model-how-the-server-runs">3. Process model (how the
+server runs)</h2>
+<p><code>odoo-bin</code> -&gt; <code>odoo.cli.command.main()</code>
+-&gt; <code>odoo.cli.server.Server.run()</code> -&gt;
+<code>odoo.service.server.start()</code> picks one of three servers:</p>
+<table>
+<thead>
+<tr>
+<th>Mode</th>
+<th>When</th>
+<th>Notes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>ThreadedServer</strong></td>
+<td><code>--workers=0</code> (default)</td>
+<td>One process, one thread per HTTP request, plus cron threads
+(<code>--max-cron-threads</code>, default 2). Ideal for development.
+Supports <code>--dev=reload</code>.</td>
+</tr>
+<tr>
+<td><strong>PreforkServer</strong></td>
+<td><code>--workers=N</code> (N &gt; 0, Unix only)</td>
+<td>A master process forks N <code>WorkerHTTP</code> processes and
+<code>--max-cron-threads</code> <code>WorkerCron</code> processes.
+Workers are recycled on memory/time limits
+(<code>--limit-memory-soft/hard</code>,
+<code>--limit-time-cpu/real</code>, <code>--limit-request</code>).
+Production mode.</td>
+</tr>
+<tr>
+<td><strong>GeventServer</strong></td>
+<td>Spawned automatically by the prefork master on
+<code>--gevent-port</code> (default 8072)</td>
+<td>Handles long-lived connections: the <code>bus</code> websocket
+(<code>/websocket</code>) used for live notifications, chat, etc.</td>
+</tr>
+</tbody>
+</table>
+<p>The main HTTP port is <code>--http-port</code> (default
+<strong>8069</strong>). In production a reverse proxy (nginx, ...)
+routes <code>/websocket</code> to 8072 and everything else to 8069 (see
+the deployment guide).</p>
+<p>Background jobs are <code>ir.cron</code> records executed by cron
+threads/workers; they coordinate across processes using PostgreSQL locks
+and <code>LISTEN/NOTIFY</code>.</p>
+<h2 id="4-request-lifecycle">4. Request lifecycle</h2>
+<ol type="1">
+<li>The WSGI server (Odoo's own, or gunicorn/uwsgi via
+<code>setup/odoo-wsgi.example.py</code>) calls
+<code>odoo.http.root</code> (<code>Application.__call__</code>).</li>
+<li>Static files (<code>/&lt;module&gt;/static/...</code>) are served
+directly.</li>
+<li>A <code>Request</code> is built; the session is loaded from the
+session store (filesystem, in the data dir).</li>
+<li>The database is selected (session, <code>?db=</code>,
+<code>--db-filter</code>, or the only available one). Its
+<strong>Registry</strong> is fetched (loaded on first use).</li>
+<li>The URL is matched against the routing map built from all
+<code>@http.route</code> methods of the installed modules'
+controllers.</li>
+<li><code>ir.http</code> (a model, so modules can extend it) performs
+authentication
+(<code>auth='user' | 'public' | 'none' | 'bearer'</code>), then the
+matched <strong>dispatcher</strong> runs the endpoint:
+<ul>
+<li><code>type='http'</code> -&gt; <code>HttpDispatcher</code> (HTML
+pages, file downloads, forms; CSRF checked)</li>
+<li><code>type='jsonrpc'</code> -&gt; <code>JsonRPCDispatcher</code>
+(used by the web client: <code>/web/dataset/call_kw/...</code>)</li>
+<li><code>type='json2'</code> -&gt; <code>Json2Dispatcher</code>
+(<code>/json/2/&lt;model&gt;/&lt;method&gt;</code>, bearer API-key auth:
+the modern external API, provided by the <code>rpc</code> addon)</li>
+</ul></li>
+<li>The endpoint runs inside a database transaction; on success it
+commits, on exception it rolls back. Serialization failures (concurrent
+updates) are retried automatically
+(<code>odoo/http/retrying.py</code>).</li>
+<li>Post-commit hooks (<code>cr.postcommit</code>) run, the response is
+sent.</li>
+</ol>
+<h2 id="5-registry-environment-and-orm">5. Registry, environment and
+ORM</h2>
+<ul>
+<li><strong>Registry</strong> (<code>odoo/orm/registry.py</code>): one
+per database, maps model names (<code>'res.partner'</code>) to Python
+classes built from all installed modules. Rebuilt when modules are
+installed/updated; other workers detect the change through sequence
+counters in the database and reload.</li>
+<li><strong>Model classes are composed dynamically.</strong> Every
+module can <code>_inherit = 'res.partner'</code> to add fields or
+override methods. At load time the registry builds the final class by
+stacking all these definitions in dependency order, so
+<code>super()</code> walks through every module's override.
+<ul>
+<li><code>_inherit</code> (same <code>_name</code>): extend in
+place.</li>
+<li><code>_inherit</code> + new <code>_name</code>: copy (prototype
+inheritance).</li>
+<li><code>_inherits = {'res.partner': 'partner_id'}</code>: delegation
+(composition).</li>
+</ul></li>
+<li><strong>Environment</strong> (<code>self.env</code>): bundles the
+cursor (<code>env.cr</code>), the user (<code>env.uid</code> /
+<code>env.user</code>), the <code>context</code>, and the company.
+Recordsets carry their environment; <code>with_user()</code>,
+<code>with_company()</code>, <code>with_context()</code>,
+<code>sudo()</code> return new recordsets in a modified
+environment.</li>
+<li><strong>Recordsets</strong>: every model operation works on ordered
+sets of records (<code>self</code> may hold 0..N records). Field values
+are fetched lazily and batched via the per-transaction
+<strong>cache</strong>; writes are buffered and <strong>flushed</strong>
+to SQL before queries that depend on them.</li>
+<li><strong>Computed fields</strong> (<code>compute=</code>,
+<code>@api.depends</code>) are recomputed automatically when
+dependencies change; <code>store=True</code> persists them.</li>
+<li><strong>Constraints</strong>: <code>@api.constrains</code> (Python)
+and model-level SQL constraints/indexes declared as class attributes
+(<code>models.Constraint</code>, <code>models.Index</code>).</li>
+<li><strong>Domains</strong> (<code>[('state', '=', 'sale')]</code> or
+<code>odoo.orm.domains.Domain</code>) express filters and are translated
+to SQL by <code>odoo/orm/query.py</code>.</li>
+</ul>
+<h3 id="51-security-model">5.1 Security model</h3>
+<ul>
+<li><strong>Users and groups</strong>: <code>res.users</code>,
+<code>res.groups</code>.</li>
+<li><strong>Access rights (new in this version)</strong>: the old
+<code>ir.model.access</code> (ACLs) and <code>ir.rule</code> (record
+rules) are unified into a single <strong><code>ir.access</code></strong>
+model, declared in <code>security/ir.access.csv</code> with columns
+<code>id,name,model_id,group_id/id,operation,domain</code>.
+<ul>
+<li>Rows with a group grant permissions (OR-ed); rows without a group
+are global restrictions (AND-ed). No row = no access (default
+deny).</li>
+</ul></li>
+<li><code>sudo()</code> bypasses access checks - use it deliberately and
+narrowly.</li>
+<li>Field-level: <code>groups=</code> attribute on fields and view
+elements.</li>
+</ul>
+<h2 id="6-modules-addons">6. Modules (addons)</h2>
+<p>A module is a directory with a <code>__manifest__.py</code> and an
+<code>__init__.py</code>:</p>
+<pre><code>my_module/
+  __init__.py            # imports models, controllers, wizard, ...
+  __manifest__.py        # name, version, depends, data, demo, assets, license
+  models/                # one model per file: sale_order.py, res_partner.py
+  views/                 # *_views.xml, *_templates.xml, *_menus.xml
+  security/              # ir.access.csv, &lt;module&gt;_security.xml (groups)
+  data/                  # *_data.xml (loaded always), *_demo.xml (demo only)
+  controllers/           # HTTP routes
+  wizard/                # TransientModel dialogs
+  report/                # QWeb PDF reports, SQL-view reports
+  static/src/            # JS (Owl), XML templates, SCSS
+  static/tests/          # JS tests (Hoot) and tours
+  tests/                 # Python tests (test_*.py, imported in tests/__init__.py)
+  i18n/                  # .pot / .po translations
+  populate/              # data generators for performance testing</code></pre>
+<h3 id="61-loading">6.1 Loading</h3>
+<p><code>odoo/modules/loading.py</code>:</p>
+<ol type="1">
+<li>Discover modules from <code>--addons-path</code>.</li>
+<li>Build the dependency graph from <code>depends</code>
+(<code>module_graph.py</code>).</li>
+<li>Load <code>base</code> first, then modules in topological order:
+import Python code, register model classes, set up the database schema
+(tables/columns/constraints), then load the XML/CSV files listed in
+<code>data</code> (and <code>demo</code> if demo data is enabled).</li>
+<li>Run migration scripts
+(<code>migrations/&lt;version&gt;/pre-*.py</code>,
+<code>post-*.py</code>, <code>end-*.py</code>) when updating with
+<code>-u</code>.</li>
+<li>Install <code>auto_install</code> modules whose dependencies are all
+installed (this is how <strong>bridge modules</strong> like
+<code>sale_stock</code> appear).</li>
+</ol>
+<p>Module state lives in the <code>ir.module.module</code> table.
+<code>-i mod</code> installs, <code>-u mod</code> updates (re-reads XML
+data and upgrades schema).</p>
+<h3 id="62-key-foundation-modules">6.2 Key foundation modules</h3>
+<table>
+<thead>
+<tr>
+<th>Module</th>
+<th>Role</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>base</code> (<code>odoo/addons/base</code>)</td>
+<td>The kernel data model: <code>ir.model</code>,
+<code>ir.ui.view</code>, <code>ir.actions.*</code>,
+<code>ir.cron</code>, <code>ir.attachment</code>, <code>ir.http</code>,
+<code>ir.qweb</code>, <code>ir.access</code>, <code>res.users</code>,
+<code>res.partner</code>, <code>res.company</code>,
+<code>res.currency</code>, ...</td>
+</tr>
+<tr>
+<td><code>web</code></td>
+<td>The web client (Owl framework, views, assets bundles), core JS
+services, JS test framework (Hoot).</td>
+</tr>
+<tr>
+<td><code>bus</code></td>
+<td>Real-time notifications over websocket (served by the gevent
+worker).</td>
+</tr>
+<tr>
+<td><code>mail</code></td>
+<td>Chatter, messaging, followers, activities, email gateway. Most
+business models inherit <code>mail.thread</code>.</td>
+</tr>
+<tr>
+<td><code>portal</code>, <code>website</code></td>
+<td>Customer-facing portal and CMS / website builder.</td>
+</tr>
+<tr>
+<td><code>account</code>, <code>sale</code>, <code>purchase</code>,
+<code>stock</code>, <code>mrp</code>, <code>hr</code>,
+<code>project</code>, <code>point_of_sale</code>, <code>crm</code></td>
+<td>Business apps.</td>
+</tr>
+<tr>
+<td><code>l10n_*</code></td>
+<td>Country localizations (charts of accounts, taxes, e-invoicing).</td>
+</tr>
+<tr>
+<td><code>&lt;app&gt;_&lt;app&gt;</code> (e.g. <code>sale_stock</code>,
+<code>project_purchase</code>)</td>
+<td>Bridge modules, <code>auto_install</code> when both apps are
+present.</td>
+</tr>
+</tbody>
+</table>
+<h2 id="7-views-data-and-the-ui">7. Views, data and the UI</h2>
+<ul>
+<li><strong>XML data files</strong> create records
+(<code>&lt;record model="ir.ui.view" id="..."&gt;</code>) identified by
+<strong>XML ids</strong> (<code>module.record_id</code>, stored in
+<code>ir.model.data</code>). This is how views, menus, actions, groups,
+sequences, crons, email templates, etc. are shipped.</li>
+<li><strong>Views</strong> (<code>ir.ui.view</code>): <code>list</code>,
+<code>form</code>, <code>kanban</code>, <code>search</code>,
+<code>calendar</code>, <code>pivot</code>, <code>graph</code>, ... Views
+inherit each other with XPath (<code>inherit_id</code> +
+<code>&lt;xpath expr="//field[@name='partner_id']" position="after"&gt;</code>).</li>
+<li><strong>QWeb</strong> is the XML template engine used both
+server-side (<code>ir.qweb</code>: website pages, PDF reports, emails)
+and client-side (Owl templates).</li>
+<li><strong>Actions</strong> (<code>ir.actions.act_window</code>,
+<code>ir.actions.server</code>, ...) and <strong>menus</strong>
+(<code>ir.ui.menu</code>) wire the UI together.</li>
+<li><strong>PDF reports</strong> are QWeb templates rendered to HTML,
+converted to PDF with wkhtmltopdf.</li>
+</ul>
+<h2 id="8-web-client-frontend">8. Web client (frontend)</h2>
+<ul>
+<li>Lives in <code>addons/web/static/src/</code>: <code>core/</code>
+(services, registries, components), <code>views/</code>,
+<code>fields/</code>, <code>model/</code>, <code>webclient/</code>,
+<code>public/</code> (website/portal "interactions").</li>
+<li>Built on <strong>Owl</strong> (Odoo's component framework, vendored
+in <code>addons/web/static/lib/owl</code>). Vendored libraries live in
+<code>static/lib/</code>.</li>
+<li>Native ES modules (imports use the <code>@&lt;module&gt;/...</code>
+alias, e.g. <code>import { registry } from "@web/core/registry"</code>),
+transpiled and bundled server-side by <code>ir.asset</code> /
+<code>assetsbundle.py</code>; <strong>no Node build step is
+required</strong> to run Odoo.</li>
+<li>Modules contribute files to bundles
+(<code>web.assets_backend</code>, <code>web.assets_frontend</code>,
+<code>web.assets_unit_tests</code>, ...) via the <code>assets</code> key
+of their manifest.</li>
+<li>Extension is done through <strong>registries</strong>
+(<code>registry.category("fields")</code>, <code>"views"</code>,
+<code>"services"</code>, <code>"actions"</code>, ...) and
+<code>patch()</code>.</li>
+<li>Talks to the server via JSON-RPC (<code>orm</code> service -&gt;
+<code>/web/dataset/call_kw</code>) and receives live updates through the
+<code>bus</code> websocket.</li>
+<li>JS unit tests use <strong>Hoot</strong> (<code>/web/tests</code>);
+end-to-end UI flows use <strong>tours</strong> (<code>web_tour</code>)
+driven by <code>HttpCase.start_tour()</code> with headless Chrome.</li>
+</ul>
+<h2 id="9-storage">9. Storage</h2>
+<ul>
+<li><strong>PostgreSQL</strong>: all business data, one database per
+tenant. Odoo creates and migrates the schema itself (no separate
+migration tool).</li>
+<li><strong>Filestore</strong>: binary attachments
+(<code>ir.attachment</code>) are stored on disk in
+<code>&lt;data_dir&gt;/filestore/&lt;dbname&gt;/</code>.
+<code>--data-dir</code> (default <code>~/.local/share/Odoo</code> on
+Linux, <code>~/Library/Application Support/Odoo</code> on macOS) also
+holds sessions. <strong>Back up the database and the filestore
+together.</strong></li>
+<li><strong>Caches</strong>: ORM cache per transaction,
+<code>ormcache</code> per registry (invalidated across workers via the
+database), asset bundles cached as attachments.</li>
+</ul>
+<h2 id="10-external-interfaces">10. External interfaces</h2>
+<table>
+<thead>
+<tr>
+<th>Interface</th>
+<th>Endpoint</th>
+<th>Notes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Web client JSON-RPC</td>
+<td><code>/web/dataset/call_kw/&lt;model&gt;/&lt;method&gt;</code></td>
+<td>Session-authenticated, internal use.</td>
+</tr>
+<tr>
+<td>JSON-2 API</td>
+<td><code>/json/2/&lt;model&gt;/&lt;method&gt;</code></td>
+<td><code>rpc</code> addon. Bearer API key; preferred for
+integrations.</td>
+</tr>
+<tr>
+<td>XML-RPC / JSON-RPC (legacy)</td>
+<td><code>/xmlrpc</code>, <code>/xmlrpc/2/*</code>,
+<code>/jsonrpc</code></td>
+<td><code>rpc</code> addon. Deprecated since Odoo 19; prefer
+JSON-2.</td>
+</tr>
+<tr>
+<td>Controllers</td>
+<td>any <code>@http.route</code></td>
+<td>Website pages, portal, webhooks, payment callbacks.</td>
+</tr>
+<tr>
+<td>Email</td>
+<td><code>mail</code> gateway (fetchmail /
+<code>mail.thread.message_process</code>)</td>
+<td>Incoming email creates/updates records.</td>
+</tr>
+<tr>
+<td>Websocket</td>
+<td><code>/websocket</code></td>
+<td>Real-time bus (gevent port).</td>
+</tr>
+</tbody>
+</table>
+<h2 id="11-where-to-look-next">11. Where to look next</h2>
+<ul>
+<li><code>skills/odoo-guidelines/</code> - house rules for Python/XML
+(with a table of "read this when ...").</li>
+<li><code>skills/odoo-web-guidelines/</code> - house rules for
+JS/Owl/SCSS.</li>
+<li><code>skills/odoo-git/</code> and
+<code>skills/odoo-stable-policy/</code> - commits, branches, and what is
+allowed on a stable branch like <code>20.0</code>.</li>
+<li><code>odoo/addons/base/models/</code> - read
+<code>ir_model.py</code>, <code>ir_ui_view.py</code>,
+<code>res_partner.py</code> to see the framework from the inside.</li>
+<li>Official developer docs: <a
+href="https://www.odoo.com/documentation/master/developer.html">https://www.odoo.com/documentation/master/developer.html</a></li>
+<li>Companion documents: <code>DEVELOPER_GUIDELINES.md</code> and
+<code>DEPLOYMENT.md</code>.</li>
+</ul>
+</body>
+</html>

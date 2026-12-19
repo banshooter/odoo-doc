@@ -1,0 +1,789 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc 3.14" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>Odoo 20.0 - Developer Guidelines</title>
+  <style>
+    /* Default styles provided by pandoc.
+    ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+    */
+    html {
+      color: #1a1a1a;
+      color: light-dark(#1a1a1a, #fdfdfd);
+      background-color: #fdfdfd;
+      background-color: light-dark(#fdfdfd, #1a1a1a);
+      color-scheme: light dark;
+    }
+    body {
+      margin: 0 auto;
+      max-width: 36em;
+      padding-left: 50px;
+      padding-right: 50px;
+      padding-top: 50px;
+      padding-bottom: 50px;
+      hyphens: auto;
+      overflow-wrap: break-word;
+      text-rendering: optimizeLegibility;
+      font-kerning: normal;
+    }
+    @media (max-width: 600px) {
+      body {
+        font-size: 0.9em;
+        padding: 12px;
+      }
+      h1 {
+        font-size: 1.8em;
+      }
+    }
+    p {
+      margin: 1em 0;
+    }
+    a, a:visited {
+      color: inherit;
+    }
+    img {
+      max-width: 100%;
+    }
+    svg {
+      height: auto;
+      max-width: 100%;
+    }
+    h1, h2, h3, h4, h5, h6 {
+      margin-top: 1.4em;
+    }
+    h5, h6 {
+      font-size: 1em;
+      font-style: italic;
+    }
+    h6 {
+      font-weight: normal;
+    }
+    ol, ul {
+      padding-left: 1.7em;
+      margin-top: 1em;
+    }
+    li > ol, li > ul {
+      margin-top: 0;
+    }
+    blockquote {
+      margin: 1em 0 1em 1.7em;
+      padding-left: 1em;
+      border-left: 2px solid;
+      border-color: #e6e6e6;
+      border-color: light-dark(#e6e6e6, #4c4c4c);
+      color: #606060;
+      color: light-dark(#606060, #b6b6b6);
+    }
+    code {
+      white-space: pre-wrap;
+      font-family: Menlo, Monaco, Consolas, 'Lucida Console', monospace;
+      font-size: 85%;
+      margin: 0;
+      hyphens: manual;
+    }
+    pre {
+      margin: 1em 0;
+      overflow: auto;
+    }
+    pre code {
+      padding: 0;
+      overflow: visible;
+      overflow-wrap: normal;
+    }
+    .sourceCode {
+     background-color: transparent;
+     overflow: visible;
+    }
+    hr {
+      border: none;
+      border-top: 1px solid currentColor;
+      height: 1px;
+      margin: 1em 0;
+    }
+    table {
+      margin: 1em 0;
+      border-collapse: collapse;
+      width: 100%;
+      overflow-x: auto;
+      display: block;
+      font-variant-numeric: lining-nums tabular-nums;
+    }
+    table caption {
+      margin-bottom: 0.75em;
+    }
+    tbody {
+      margin-top: 0.5em;
+      border-top: 1px solid currentColor;
+      border-bottom: 1px solid currentColor;
+    }
+    th {
+      border-top: 1px solid currentColor;
+      padding: 0.25em 0.5em 0.25em 0.5em;
+    }
+    td {
+      padding: 0.125em 0.5em 0.25em 0.5em;
+    }
+    header {
+      margin-bottom: 4em;
+      text-align: center;
+    }
+    #TOC li {
+      list-style: none;
+    }
+    #TOC ul {
+      padding-left: 1.3em;
+    }
+    #TOC > ul {
+      padding-left: 0;
+    }
+    #TOC a:not(:hover) {
+      text-decoration: none;
+    }
+    span.smallcaps{font-variant: small-caps;}
+    em, em em em, em em em em em {
+      font-style: italic;
+    }
+    em em, em em em em {
+      font-style: normal;
+    }
+    div.columns{display: flex; gap: 1.5em;}
+    div.column{flex: auto;}
+    @media screen {
+    div.columns{gap: min(4vw, 1.5em);}
+    div.column{overflow-x: auto;}
+    }
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    /* The extra [class] is a hack that increases specificity enough to
+       override a similar rule in reveal.js */
+    ul.task-list[class]{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      font-size: inherit;
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1.6em;
+      vertical-align: middle;
+    }
+    /* CSS for syntax highlighting */
+    html { -webkit-text-size-adjust: 100%; }
+    pre > code.sourceCode { white-space: pre; position: relative; }
+    pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+    pre > code.sourceCode > span:empty { height: 1.2em; }
+    .sourceCode { overflow: visible; }
+    code.sourceCode > span { color: inherit; text-decoration: inherit; }
+    div.sourceCode { margin: 1em 0; }
+    pre.sourceCode { margin: 0; }
+    @media screen {
+    div.sourceCode { overflow: auto; }
+    }
+    @media print {
+    pre > code.sourceCode { white-space: pre-wrap; }
+    pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+    }
+    pre.numberSource code
+      { counter-reset: source-line 0; }
+    pre.numberSource code > span
+      { position: relative; left: -4em; counter-increment: source-line; }
+    pre.numberSource code > span > a:first-child::before
+      { content: counter(source-line);
+        position: relative; left: -1em; text-align: right; vertical-align: baseline;
+        border: none; display: inline-block;
+        -webkit-touch-callout: none; -webkit-user-select: none;
+        -khtml-user-select: none; -moz-user-select: none;
+        -ms-user-select: none; user-select: none;
+        padding: 0 4px; width: 4em;
+        color: #aaaaaa;
+      }
+    pre.numberSource { margin-left: 3em; border-left: 1px solid #aaaaaa;  padding-left: 4px; }
+    div.sourceCode
+      {   }
+    @media screen {
+    pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+    }
+    code span.al { color: #ff0000; font-weight: bold; } /* Alert */
+    code span.an { color: #60a0b0; font-weight: bold; font-style: italic; } /* Annotation */
+    code span.at { color: #7d9029; } /* Attribute */
+    code span.bn { color: #40a070; } /* BaseN */
+    code span.bu { color: #008000; } /* BuiltIn */
+    code span.cf { color: #007020; font-weight: bold; } /* ControlFlow */
+    code span.ch { color: #4070a0; } /* Char */
+    code span.cn { color: #880000; } /* Constant */
+    code span.co { color: #60a0b0; font-style: italic; } /* Comment */
+    code span.cv { color: #60a0b0; font-weight: bold; font-style: italic; } /* CommentVar */
+    code span.do { color: #ba2121; font-style: italic; } /* Documentation */
+    code span.dt { color: #902000; } /* DataType */
+    code span.dv { color: #40a070; } /* DecVal */
+    code span.er { color: #ff0000; font-weight: bold; } /* Error */
+    code span.ex { } /* Extension */
+    code span.fl { color: #40a070; } /* Float */
+    code span.fu { color: #06287e; } /* Function */
+    code span.im { color: #008000; font-weight: bold; } /* Import */
+    code span.in { color: #60a0b0; font-weight: bold; font-style: italic; } /* Information */
+    code span.kw { color: #007020; font-weight: bold; } /* Keyword */
+    code span.op { color: #666666; } /* Operator */
+    code span.ot { color: #007020; } /* Other */
+    code span.pp { color: #bc7a00; } /* Preprocessor */
+    code span.sc { color: #4070a0; } /* SpecialChar */
+    code span.ss { color: #bb6688; } /* SpecialString */
+    code span.st { color: #4070a0; } /* String */
+    code span.va { color: #19177c; } /* Variable */
+    code span.vs { color: #4070a0; } /* VerbatimString */
+    code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } /* Warning */
+    @media print {
+      html {
+        color-scheme: light only;
+      }
+      html, body, pre, code {
+        background-color: transparent;
+      }
+      body, a, a:visited, blockquote {
+        color: black;
+      }
+      pre, code {
+        padding: 0;
+      }
+      p, h2, h3 {
+        orphans: 3;
+        widows: 3;
+      }
+      h2, h3, h4 {
+        page-break-after: avoid;
+      }
+    }  </style>
+  <style>
+  :root{--fg:#1f2328;--muted:#59636e;--bg:#fff;--code:#f6f8fa;--border:#d1d9e0;--accent:#714b67}
+  @media (prefers-color-scheme:dark){:root{--fg:#e6edf3;--muted:#9198a1;--bg:#0d1117;--code:#161b22;--border:#30363d;--accent:#c39bd3}}
+  html{background:var(--bg);color:var(--fg)}
+  body{font:16px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif;max-width:980px;margin:0 auto;padding:2rem 1.5rem 4rem;background:var(--bg);color:var(--fg)}
+  header#title-block-header{display:none}
+  h1{color:var(--accent);border-bottom:2px solid var(--accent);padding-bottom:.3em}
+  h2{border-bottom:1px solid var(--border);padding-bottom:.25em;margin-top:2.2em}
+  h3{margin-top:1.6em}
+  a{color:var(--accent)}
+  code{font:0.88em ui-monospace,SFMono-Regular,Menlo,monospace;background:var(--code);padding:.15em .35em;border-radius:4px}
+  pre{background:var(--code);border:1px solid var(--border);border-radius:6px;padding:1em;overflow:auto;line-height:1.45}
+  pre code{background:none;padding:0}
+  table{border-collapse:collapse;width:100%;margin:1em 0;display:block;overflow-x:auto}
+  th,td{border:1px solid var(--border);padding:.45em .75em;text-align:left;vertical-align:top}
+  th{background:var(--code)}
+  blockquote{margin:1em 0;padding:.5em 1em;border-left:4px solid var(--accent);color:var(--muted);background:var(--code);border-radius:0 6px 6px 0}
+  blockquote p{margin:.4em 0}
+  nav#TOC{background:var(--code);border:1px solid var(--border);border-radius:6px;padding:.75em 1.25em;margin:1.5em 0}
+  nav#TOC>ul{margin:0;padding-left:1.1em}
+  nav#TOC ul ul{padding-left:1.2em}
+  nav#TOC::before{content:"Contents";font-weight:600;display:block;margin-bottom:.3em}
+  ul.task-list{list-style:none;padding-left:1em}
+  .docnav{font-size:.9em;margin-bottom:1.5em;color:var(--muted)}
+  .docnav a{margin-right:1em}
+  code span.co{color:var(--muted)}
+  </style>
+</head>
+<body>
+<div class="docnav"><a href="../README.html"><b>Learning path</b></a><a href="../01-erp-and-odoo-basics.html" title="ERP and Odoo Basics">01</a><a href="../02-sales-crm.html" title="Sales and CRM">02</a><a href="../03-purchase.html" title="Purchase">03</a><a href="../04-inventory.html" title="Inventory">04</a><a href="../05-accounting.html" title="Accounting and Invoicing">05</a><a href="../06-manufacturing.html" title="Manufacturing">06</a><a href="../07-other-apps.html" title="Other Apps">07</a><a href="../08-configuration-toolkit.html" title="Configuration Toolkit">08</a><a href="../09-implementation-methodology.html" title="Implementation Methodology">09</a><a href="../10-technical-primer.html" title="Technical Primer for Consultants">10</a><a href="../11-capstone-project.html" title="Capstone Project">11</a><a href="../reference/ARCHITECTURE.html">Reference</a></div>
+<header id="title-block-header">
+<h1 class="title">Odoo 20.0 - Developer Guidelines</h1>
+</header>
+<nav id="TOC" role="doc-toc">
+<ul>
+<li><a href="#odoo-200---developer-guidelines"
+id="toc-odoo-200---developer-guidelines">Odoo 20.0 - Developer
+Guidelines</a>
+<ul>
+<li><a href="#0-first-know-which-branch-you-are-on"
+id="toc-0-first-know-which-branch-you-are-on">0. First: know which
+branch you are on</a></li>
+<li><a href="#1-getting-set-up-for-development"
+id="toc-1-getting-set-up-for-development">1. Getting set up for
+development</a></li>
+<li><a href="#2-where-does-my-code-go"
+id="toc-2-where-does-my-code-go">2. Where does my code go?</a></li>
+<li><a href="#3-module-structure-and-naming"
+id="toc-3-module-structure-and-naming">3. Module structure and
+naming</a></li>
+<li><a href="#4-python-and-orm-rules-highlights"
+id="toc-4-python-and-orm-rules-highlights">4. Python and ORM rules
+(highlights)</a></li>
+<li><a href="#5-security" id="toc-5-security">5. Security</a></li>
+<li><a href="#6-xml-views-actions-data"
+id="toc-6-xml-views-actions-data">6. XML: views, actions, data</a></li>
+<li><a href="#7-frontend-js--owl--scss"
+id="toc-7-frontend-js--owl--scss">7. Frontend (JS / Owl / SCSS)</a></li>
+<li><a href="#8-testing" id="toc-8-testing">8. Testing</a></li>
+<li><a href="#9-linting-and-style" id="toc-9-linting-and-style">9.
+Linting and style</a></li>
+<li><a href="#10-git-workflow" id="toc-10-git-workflow">10. Git
+workflow</a></li>
+<li><a href="#11-pre-pr-checklist" id="toc-11-pre-pr-checklist">11.
+Pre-PR checklist</a></li>
+</ul></li>
+</ul>
+</nav>
+<h1 id="odoo-200---developer-guidelines">Odoo 20.0 - Developer
+Guidelines</h1>
+<blockquote>
+<p>A condensed onboarding guide. The authoritative, detailed house rules
+live in the repository under <code>skills/</code> (they are written for
+AI agents <strong>and</strong> humans):</p>
+<table>
+<thead>
+<tr>
+<th>Topic</th>
+<th>Source of truth</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Python, ORM, XML, security, tests</td>
+<td><code>skills/odoo-guidelines/SKILL.md</code> +
+<code>guidelines/*.md</code></td>
+</tr>
+<tr>
+<td>JavaScript, Owl, SCSS, JS tests</td>
+<td><code>skills/odoo-web-guidelines/SKILL.md</code> +
+<code>guidelines/*.md</code></td>
+</tr>
+<tr>
+<td>Commits, branches, pull requests</td>
+<td><code>skills/odoo-git/SKILL.md</code></td>
+</tr>
+<tr>
+<td>What may change on a released branch</td>
+<td><code>skills/odoo-stable-policy/SKILL.md</code></td>
+</tr>
+<tr>
+<td>Security review</td>
+<td><code>skills/odoo-security/SKILL.md</code></td>
+</tr>
+<tr>
+<td>Code review checklist</td>
+<td><code>skills/odoo-review/SKILL.md</code></td>
+</tr>
+</tbody>
+</table>
+<p>Also: <code>CONTRIBUTING.md</code> and <a
+href="https://github.com/odoo/odoo/wiki/Contributing">https://github.com/odoo/odoo/wiki/Contributing</a>.</p>
+</blockquote>
+<h2 id="0-first-know-which-branch-you-are-on">0. First: know which
+branch you are on</h2>
+<p><code>20.0</code> is a <strong>released (stable)</strong>
+version:</p>
+<div class="sourceCode" id="cb1"><pre class="sourceCode sh"><code class="sourceCode bash"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="fu">grep</span> <span class="st">&#39;^version_info&#39;</span> odoo/release.py</span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="co"># version_info = (20, 0, 0, FINAL, 0, &#39;&#39;)   -&gt; FINAL = stable policy applies</span></span></code></pre></div>
+<p>On a stable branch:</p>
+<ul>
+<li>Only <strong>bug fixes</strong> (and localizations). Features and
+improvements go to <code>master</code>.</li>
+<li><strong>No data-model changes</strong>: do not add, remove or change
+the type of stored columns.</li>
+<li><strong>Do not change public method signatures</strong> (methods
+without <code>_</code> prefix); avoid changing private ones too.</li>
+<li><strong>Keep XML ids</strong>; do not edit existing translatable
+source strings (not even typos).</li>
+<li>The fix must work on a database that is <strong>not updated</strong>
+(<code>-u</code>): Python/JS may not rely on a modified view, template
+or data record.</li>
+<li>Keep the diff minimal; no reformatting or cosmetic changes.</li>
+</ul>
+<p>A fix merged in the oldest affected stable branch is forward-ported
+by bots to newer branches.</p>
+<h2 id="1-getting-set-up-for-development">1. Getting set up for
+development</h2>
+<p>See <code>DEPLOYMENT.md</code> section 2 for the full local setup.
+Short version:</p>
+<div class="sourceCode" id="cb2"><pre class="sourceCode sh"><code class="sourceCode bash"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="ex">python3</span> <span class="at">-m</span> venv .venv <span class="kw">&amp;&amp;</span> <span class="bu">source</span> .venv/bin/activate</span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a><span class="ex">pip</span> install <span class="at">-r</span> requirements.txt</span>
+<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a><span class="ex">createdb</span> odoo-dev   <span class="co"># PostgreSQL must be running</span></span>
+<span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a><span class="ex">./odoo-bin</span> <span class="at">-d</span> odoo-dev <span class="at">-i</span> base <span class="at">--dev</span><span class="op">=</span>all</span></code></pre></div>
+<p>Useful development flags:</p>
+<table>
+<thead>
+<tr>
+<th>Flag</th>
+<th>Effect</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>--dev=all</code></td>
+<td>Enables <code>reload</code> (restart on Python change),
+<code>qweb</code>, <code>xml</code> (read views from files, no
+<code>-u</code> needed for view edits), <code>access</code> (log access
+errors with details).</td>
+</tr>
+<tr>
+<td><code>-u my_module</code></td>
+<td>Update a module (needed after changing fields or data files without
+<code>--dev=xml</code>).</td>
+</tr>
+<tr>
+<td><code>--stop-after-init</code></td>
+<td>Exit after install/update/tests instead of serving.</td>
+</tr>
+<tr>
+<td><code>--log-level=debug</code> / <code>--log-sql</code></td>
+<td>More logging / log every SQL query.</td>
+</tr>
+<tr>
+<td><code>?debug=1</code> (URL)</td>
+<td>Developer mode in the web client (technical menus, view metadata).
+<code>?debug=assets</code> serves unminified JS.</td>
+</tr>
+<tr>
+<td><code>./odoo-bin shell -d odoo-dev</code></td>
+<td>Python REPL with <code>env</code> ready
+(<code>env['res.partner'].search([])</code>). Remember
+<code>env.cr.commit()</code> if you want to persist.</td>
+</tr>
+<tr>
+<td><code>./odoo-bin scaffold my_module /path/to/addons</code></td>
+<td>Generate a module skeleton.</td>
+</tr>
+</tbody>
+</table>
+<h2 id="2-where-does-my-code-go">2. Where does my code go?</h2>
+<p>Decide before you write code
+(<code>skills/odoo-guidelines/guidelines/architecture.md</code>):</p>
+<ol type="1">
+<li><strong>An existing module owns the concern</strong> -&gt; extend it
+(invoicing -&gt; <code>account</code>).</li>
+<li><strong>Reusable capability, no owner</strong> -&gt; a new module
+depending only on what it needs.</li>
+<li><strong>Connects two apps</strong> -&gt; a <strong>bridge</strong>
+module <code>&lt;app&gt;_&lt;app&gt;</code> with
+<code>auto_install</code> (e.g. <code>sale_stock</code>), or the
+existing module that already depends on both.</li>
+</ol>
+<p>Never put a reusable capability inside a business app:
+<code>depends</code> is the install footprint.</p>
+<p>For your own custom modules, <strong>do not modify core
+files</strong>: create a separate addons directory and add it to
+<code>--addons-path</code>. Extend core behavior with
+<code>_inherit</code>, view inheritance, and JS
+<code>patch()</code>.</p>
+<h2 id="3-module-structure-and-naming">3. Module structure and
+naming</h2>
+<ul>
+<li>Directories: <code>models/</code>, <code>views/</code>,
+<code>controllers/</code>, <code>data/</code>, <code>security/</code>,
+<code>static/</code>, optional <code>wizard/</code>,
+<code>report/</code>, <code>tests/</code>, <code>populate/</code>.</li>
+<li><strong>One model per file</strong>, file named after the model:
+<code>res_partner.py</code>, <code>sale_order_line.py</code> (also when
+only extending with <code>_inherit</code>).</li>
+<li>XML suffixes: <code>*_views.xml</code> (backend views),
+<code>*_templates.xml</code> (QWeb/portal), <code>*_menus.xml</code>,
+<code>*_data.xml</code>, <code>*_demo.xml</code>.</li>
+<li>Security: <code>security/ir.access.csv</code> (access rights) and
+<code>security/&lt;module&gt;_security.xml</code> (groups).</li>
+<li>All file/dir names: lowercase <code>[a-z0-9_]</code>.</li>
+</ul>
+<h2 id="4-python-and-orm-rules-highlights">4. Python and ORM rules
+(highlights)</h2>
+<h3 id="naming-and-layout">Naming and layout</h3>
+<ul>
+<li>Model names singular with dots: <code>sale.order.line</code>. Class
+name in CamelCase: <code>SaleOrderLine</code>.</li>
+<li>Many2one fields end with <code>_id</code>, x2many with
+<code>_ids</code>.</li>
+<li>Method name prefixes: <code>_compute_&lt;field&gt;</code>,
+<code>_inverse_&lt;field&gt;</code>, <code>_search_&lt;field&gt;</code>,
+<code>_onchange_&lt;field&gt;</code>,
+<code>_check_&lt;constraint&gt;</code>, <code>action_&lt;verb&gt;</code>
+(buttons), <code>_default_&lt;field&gt;</code>.</li>
+<li>Class layout order: private attributes (<code>_name</code>,
+<code>_description</code>, <code>_inherit</code>, <code>_order</code>)
+-&gt; default methods -&gt; fields -&gt; constraints/indexes -&gt;
+compute/inverse/search -&gt; onchange -&gt; constraints methods -&gt;
+CRUD overrides -&gt; actions -&gt; business methods.</li>
+</ul>
+<h3 id="imports">Imports</h3>
+<div class="sourceCode" id="cb3"><pre
+class="sourceCode python"><code class="sourceCode python"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> odoo <span class="im">import</span> Command, api, fields, models</span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> odoo.exceptions <span class="im">import</span> UserError, ValidationError</span></code></pre></div>
+<p>Import order (enforced by ruff isort): stdlib, third-party,
+<code>odoo</code>, then <code>odoo.addons.*</code>.</p>
+<h3 id="recordsets">Recordsets</h3>
+<ul>
+<li>Methods work on recordsets of any size: loop with
+<code>for record in self:</code>, or use <code>ensure_one()</code> when
+exactly one is required.</li>
+<li>Use <code>filtered</code>, <code>mapped</code>, <code>sorted</code>,
+<code>grouped</code> instead of manual loops where it reads better.</li>
+<li>Write x2many values with <code>Command</code>:
+<code>Command.create({...})</code>, <code>Command.link(id)</code>,
+<code>Command.set(ids)</code>.</li>
+<li>Pass behavior through <code>with_context(...)</code>, never by
+mutating <code>self.env.context</code>.</li>
+</ul>
+<h3 id="computes-onchange-constraints">Computes, onchange,
+constraints</h3>
+<ul>
+<li>Declare every dependency in <code>@api.depends(...)</code>; assign a
+value to <strong>every</strong> record in the compute (including the
+"else" case).</li>
+<li>Prefer computed fields with <code>store=True, readonly=False</code>
+over <code>@api.onchange</code>.</li>
+<li>Validation: <code>@api.constrains</code> raising
+<code>ValidationError</code>, or a SQL
+<code>models.Constraint</code>.</li>
+<li>End <code>_order</code> on a unique field (e.g.
+<code>'date desc, id desc'</code>) to get a deterministic order.</li>
+</ul>
+<h3 id="overrides">Overrides</h3>
+<ul>
+<li>Always call <code>super()</code> and change only what differs.</li>
+<li>Logic that must run for every create/update/delete goes in
+<code>create</code> (decorated <code>@api.model_create_multi</code>,
+receives a list of dicts), <code>write</code>, or
+<code>@api.ondelete(at_uninstall=False)</code> - not in a button or
+onchange.</li>
+<li>Set a state, never flip it: <code>action_archive()</code> sets
+<code>active=False</code>; avoid toggles.</li>
+</ul>
+<h3 id="transactions-and-sql">Transactions and SQL</h3>
+<ul>
+<li><strong>Never call <code>cr.commit()</code></strong> in business
+code: the framework manages transactions; tests and request retries
+depend on that.</li>
+<li>Do not swallow exceptions broadly
+(<code>except Exception: pass</code>); use <code>savepoint()</code> if
+you must recover from a failing sub-operation.</li>
+<li>Prefer the ORM. With raw SQL: use <code>SQL(...)</code> / parameters
+(never string formatting with user input), <code>flush_model()</code>
+before reading, and <code>invalidate_model()</code> after writing.</li>
+</ul>
+<h3 id="translations">Translations</h3>
+<ul>
+<li>Wrap user-facing static strings with the environment's translator:
+<code>self.env._("Order %s is locked", order.name)</code>. Never
+translate dynamic content or f-strings: <code>self.env._(f"...")</code>
+is wrong.</li>
+</ul>
+<h3 id="performance">Performance</h3>
+<ul>
+<li>No ORM calls (<code>search</code>, <code>create</code>,
+<code>read_group</code>, ...) inside loops over records; batch them
+(<code>create(vals_list)</code>, <code>_read_group</code>, one
+<code>search</code> with <code>in</code>).</li>
+<li>Use <code>search_fetch(domain, field_names)</code> when you read the
+results right after.</li>
+<li>Never read an unbounded x2many (<code>message_ids</code>, followers,
+logs) just to count or filter; use <code>search_count</code> / a domain
+instead.</li>
+</ul>
+<h2 id="5-security">5. Security</h2>
+<ul>
+<li><p>Access rights in this version use the unified
+<strong><code>ir.access</code></strong> model, in
+<code>security/ir.access.csv</code>:</p>
+<div class="sourceCode" id="cb4"><pre
+class="sourceCode csv"><code class="sourceCode csv"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a>id,<span class="va">name,</span><span class="st">model_id,</span><span class="bu">group_id/id,</span><span class="pp">operation,</span><span class="ch">domain</span></span>
+<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a>access_book_user,<span class="va">book user,</span><span class="st">library.book,</span><span class="bu">base.group_user,</span><span class="pp">r,</span></span>
+<span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a>access_book_manager,<span class="va">book manager,</span><span class="st">library.book,</span><span class="bu">my_module.group_manager,</span><span class="pp">crud,</span></span>
+<span id="cb4-4"><a href="#cb4-4" aria-hidden="true" tabindex="-1"></a>restrict_book_company,<span class="va">book multi-company,</span><span class="st">library.book,</span><span class="bu">,</span><span class="pp">crud,</span><span class="ch">&quot;[(&#39;company_id&#39;, &#39;in&#39;, company_ids)]&quot;</span></span></code></pre></div>
+<ul>
+<li><code>operation</code> is a subset of <code>crud</code>. Rows
+<strong>with</strong> a group grant (OR-ed); rows
+<strong>without</strong> a group restrict everyone (AND-ed).</li>
+<li>Every new model needs at least one permission row, otherwise nobody
+can access it.</li>
+<li>Be very careful granting
+<code>c</code>/<code>u</code>/<code>d</code> to
+<code>base.group_portal</code>, <code>base.group_public</code> or
+<code>base.group_everyone</code>.</li>
+</ul></li>
+<li><p><code>sudo()</code> bypasses all checks: use it as narrowly as
+possible, and never on data derived from user input without validating
+it.</p></li>
+<li><p>Controllers: choose <code>auth=</code> deliberately
+(<code>user</code>, <code>public</code>, <code>none</code>,
+<code>bearer</code>); <code>type='http'</code> POST routes are CSRF
+protected - keep it that way.</p></li>
+<li><p>Never use <code>eval</code>; use
+<code>odoo.tools.safe_eval</code> when evaluating expressions.</p></li>
+<li><p>Do not build SQL or HTML from strings with user input; use
+<code>SQL()</code> and QWeb/<code>Markup</code> escaping.</p></li>
+</ul>
+<h2 id="6-xml-views-actions-data">6. XML: views, actions, data</h2>
+<ul>
+<li><p>Record ids: <code>&lt;model_name&gt;_view_&lt;type&gt;</code>
+(e.g. <code>sale_order_view_form</code>),
+<code>&lt;model&gt;_action</code>,
+<code>&lt;module&gt;_menu_&lt;name&gt;</code>.</p></li>
+<li><p>Extend views by <strong>name anchors</strong>, never by
+position:</p>
+<div class="sourceCode" id="cb5"><pre
+class="sourceCode xml"><code class="sourceCode xml"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a>&lt;<span class="kw">record</span> <span class="ot">id=</span><span class="st">&quot;view_partner_form_inherit_library&quot;</span> <span class="ot">model=</span><span class="st">&quot;ir.ui.view&quot;</span>&gt;</span>
+<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a>    &lt;<span class="kw">field</span> <span class="ot">name=</span><span class="st">&quot;name&quot;</span>&gt;res.partner.form.inherit.library&lt;/<span class="kw">field</span>&gt;</span>
+<span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a>    &lt;<span class="kw">field</span> <span class="ot">name=</span><span class="st">&quot;model&quot;</span>&gt;res.partner&lt;/<span class="kw">field</span>&gt;</span>
+<span id="cb5-4"><a href="#cb5-4" aria-hidden="true" tabindex="-1"></a>    &lt;<span class="kw">field</span> <span class="ot">name=</span><span class="st">&quot;inherit_id&quot;</span> <span class="ot">ref=</span><span class="st">&quot;base.view_partner_form&quot;</span>/&gt;</span>
+<span id="cb5-5"><a href="#cb5-5" aria-hidden="true" tabindex="-1"></a>    &lt;<span class="kw">field</span> <span class="ot">name=</span><span class="st">&quot;arch&quot;</span> <span class="ot">type=</span><span class="st">&quot;xml&quot;</span>&gt;</span>
+<span id="cb5-6"><a href="#cb5-6" aria-hidden="true" tabindex="-1"></a>        &lt;<span class="kw">field</span> <span class="ot">name=</span><span class="st">&quot;email&quot;</span> <span class="ot">position=</span><span class="st">&quot;after&quot;</span>&gt;</span>
+<span id="cb5-7"><a href="#cb5-7" aria-hidden="true" tabindex="-1"></a>            &lt;<span class="kw">field</span> <span class="ot">name=</span><span class="st">&quot;library_card_number&quot;</span>/&gt;</span>
+<span id="cb5-8"><a href="#cb5-8" aria-hidden="true" tabindex="-1"></a>        &lt;/<span class="kw">field</span>&gt;</span>
+<span id="cb5-9"><a href="#cb5-9" aria-hidden="true" tabindex="-1"></a>    &lt;/<span class="kw">field</span>&gt;</span>
+<span id="cb5-10"><a href="#cb5-10" aria-hidden="true" tabindex="-1"></a>&lt;/<span class="kw">record</span>&gt;</span></code></pre></div>
+<p>Bad: <code>&lt;xpath expr="//group[2]/field[3]" ...&gt;</code> -
+breaks when anyone else edits the view.</p></li>
+<li><p>Use <code>noupdate="1"</code> only for data that users are
+expected to customize.</p></li>
+<li><p>Order in <code>__manifest__.py</code> <code>data</code> matters:
+groups/security, then data, views, and menus last (they reference
+actions).</p></li>
+</ul>
+<h2 id="7-frontend-js--owl--scss">7. Frontend (JS / Owl / SCSS)</h2>
+<p>Read <code>skills/odoo-web-guidelines/</code> before touching
+<code>static/</code>. Key points:</p>
+<ul>
+<li>Code lives in <code>static/src/</code>, tests in
+<code>static/tests/</code>; vendored libs in <code>static/lib/</code>
+(do not edit).</li>
+<li>ES modules with <code>@module/...</code> imports; add files to
+bundles through the manifest <code>assets</code> key.</li>
+<li>Components are <strong>Owl</strong> classes with a co-located XML
+template (<code>t-name="module.ComponentName"</code>).</li>
+<li>Extend via registries
+(<code>registry.category("fields").add(...)</code>) or
+<code>patch(Class.prototype, {...})</code>.</li>
+<li>Use services (<code>useService("orm")</code>, <code>"action"</code>,
+<code>"notification"</code>, <code>"dialog"</code>) rather than direct
+RPC.</li>
+<li>SCSS: use Bootstrap utility classes and existing variables before
+writing new CSS.</li>
+</ul>
+<h2 id="8-testing">8. Testing</h2>
+<h3 id="python-tests">Python tests</h3>
+<div class="sourceCode" id="cb6"><pre
+class="sourceCode python"><code class="sourceCode python"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> odoo.tests <span class="im">import</span> tagged</span>
+<span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> odoo.addons.base.tests.common <span class="im">import</span> BaseCommon</span>
+<span id="cb6-3"><a href="#cb6-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb6-4"><a href="#cb6-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb6-5"><a href="#cb6-5" aria-hidden="true" tabindex="-1"></a><span class="at">@tagged</span>(<span class="st">&#39;post_install&#39;</span>, <span class="st">&#39;-at_install&#39;</span>)</span>
+<span id="cb6-6"><a href="#cb6-6" aria-hidden="true" tabindex="-1"></a><span class="kw">class</span> TestLibraryBook(BaseCommon):</span>
+<span id="cb6-7"><a href="#cb6-7" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb6-8"><a href="#cb6-8" aria-hidden="true" tabindex="-1"></a>    <span class="at">@classmethod</span></span>
+<span id="cb6-9"><a href="#cb6-9" aria-hidden="true" tabindex="-1"></a>    <span class="kw">def</span> setUpClass(cls):</span>
+<span id="cb6-10"><a href="#cb6-10" aria-hidden="true" tabindex="-1"></a>        <span class="bu">super</span>().setUpClass()</span>
+<span id="cb6-11"><a href="#cb6-11" aria-hidden="true" tabindex="-1"></a>        cls.book <span class="op">=</span> cls.env[<span class="st">&#39;library.book&#39;</span>].create({<span class="st">&#39;name&#39;</span>: <span class="st">&#39;Dune&#39;</span>})</span>
+<span id="cb6-12"><a href="#cb6-12" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb6-13"><a href="#cb6-13" aria-hidden="true" tabindex="-1"></a>    <span class="kw">def</span> test_archive_book_keeps_open_loans(<span class="va">self</span>):</span>
+<span id="cb6-14"><a href="#cb6-14" aria-hidden="true" tabindex="-1"></a>        <span class="va">self</span>.book.action_archive()</span>
+<span id="cb6-15"><a href="#cb6-15" aria-hidden="true" tabindex="-1"></a>        <span class="va">self</span>.assertFalse(<span class="va">self</span>.book.active)</span></code></pre></div>
+<ul>
+<li>Base classes: <code>TransactionCase</code> / <code>BaseCommon</code>
+(rolled back after each test), <code>HttpCase</code> (browser/HTTP,
+tours).</li>
+<li>File must be <code>tests/test_*.py</code> <strong>and</strong>
+imported in <code>tests/__init__.py</code>, otherwise it is silently
+skipped.</li>
+<li>Tag exactly one of <code>post_install</code> (default) or
+<code>at_install</code>.</li>
+<li>Build shared records once in <code>setUpClass</code>.</li>
+<li>Wrap expected error logs in
+<code>with mute_logger('odoo.models'):</code>.</li>
+<li>A bug fix comes with a test that <strong>fails without the
+fix</strong>. Check it.</li>
+<li>Time-dependent tests: use
+<code>self.mock_datetime_and_now(dt)</code> instead of bare
+<code>freeze_time</code>.</li>
+</ul>
+<h3 id="running-tests">Running tests</h3>
+<div class="sourceCode" id="cb7"><pre class="sourceCode sh"><code class="sourceCode bash"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Install the module and run its tests on a throwaway database</span></span>
+<span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a><span class="ex">./odoo-bin</span> <span class="at">-d</span> test_db <span class="at">-i</span> my_module <span class="at">--test-enable</span> <span class="at">--stop-after-init</span></span>
+<span id="cb7-3"><a href="#cb7-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-4"><a href="#cb7-4" aria-hidden="true" tabindex="-1"></a><span class="co"># Run a selection (module, class, method)</span></span>
+<span id="cb7-5"><a href="#cb7-5" aria-hidden="true" tabindex="-1"></a><span class="ex">./odoo-bin</span> <span class="at">-d</span> test_db <span class="at">-u</span> sale <span class="at">--test-tags</span> /sale:TestSaleOrder.test_invoice_flow <span class="at">--stop-after-init</span></span>
+<span id="cb7-6"><a href="#cb7-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-7"><a href="#cb7-7" aria-hidden="true" tabindex="-1"></a><span class="co"># Tags syntax: [-][tag][/module][:class][.method], comma separated</span></span>
+<span id="cb7-8"><a href="#cb7-8" aria-hidden="true" tabindex="-1"></a><span class="ex">./odoo-bin</span> <span class="at">-d</span> test_db <span class="at">-u</span> stock <span class="at">--test-tags</span> <span class="st">&#39;/stock,-slow&#39;</span> <span class="at">--stop-after-init</span></span></code></pre></div>
+<p>Check the final <code>... of N tests</code> line: a wrong tag selects
+nothing without an error.</p>
+<h3 id="js-tests">JS tests</h3>
+<ul>
+<li>Unit tests (Hoot): open <code>http://localhost:8069/web/tests</code>
+while logged in, or run them through the Python
+<code>WebSuite</code>.</li>
+<li>Tours (end-to-end): defined in JS
+(<code>registry.category("web_tour.tours")</code>), launched from Python
+with <code>self.start_tour("/odoo", "my_tour", login="admin")</code>.
+Requires Chrome/Chromium installed.</li>
+</ul>
+<h2 id="9-linting-and-style">9. Linting and style</h2>
+<ul>
+<li><p>Python is checked with <strong>ruff</strong> using
+<code>ruff.toml</code> at the repo root:</p>
+<div class="sourceCode" id="cb8"><pre
+class="sourceCode sh"><code class="sourceCode bash"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a><span class="ex">pip</span> install ruff</span>
+<span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a><span class="ex">ruff</span> check addons/my_module</span></code></pre></div></li>
+<li><p>Do not reformat code you are not changing (especially on
+stable).</p></li>
+<li><p>Comments: explain <em>why</em>, not <em>what</em>; plain ASCII
+punctuation (no curly quotes or em dashes) in comments, strings and
+commit messages.</p></li>
+</ul>
+<h2 id="10-git-workflow">10. Git workflow</h2>
+<h3 id="commit-message-format">Commit message format</h3>
+<pre><code>[FIX] sale: keep discount when duplicating an order
+
+Steps to reproduce:
+- Create a quotation with a discounted line
+- Duplicate it
+
+The discount is lost on the copy. It should be kept.
+
+The discount field was declared with copy=False.
+
+After this commit, the discount is copied with the line.
+
+opw-1234567</code></pre>
+<ul>
+<li>Header: <code>[TAG] module: imperative summary</code>, ~50 chars, no
+trailing period.</li>
+<li>Tags: <code>[FIX]</code>, <code>[IMP]</code>, <code>[REF]</code>,
+<code>[ADD]</code>, <code>[REM]</code>, <code>[MOV]</code>,
+<code>[REV]</code>, <code>[PERF]</code>, <code>[CLN]</code>,
+<code>[LINT]</code>, <code>[I18N]</code>.</li>
+<li>Body explains <strong>why</strong> (for fixes: steps to reproduce,
+actual vs expected), wrapped at ~72 chars.</li>
+<li>Trailers last: <code>task-123</code>, <code>opw-123</code>,
+<code>Fixes #123</code>, <code>Co-authored-by: ...</code> (people
+only).</li>
+</ul>
+<h3 id="branches-and-prs">Branches and PRs</h3>
+<ul>
+<li>Target the <strong>oldest supported version</strong> that has the
+bug; bots forward-port.</li>
+<li>Branch name: <code>&lt;target&gt;-&lt;topic&gt;</code>, e.g.
+<code>20.0-sale-discount-copy</code>.</li>
+<li>One logical change per commit, ideally one module per commit.</li>
+<li>Rebase on the target (never merge it in); squash fixups; push with
+<code>--force-with-lease</code>.</li>
+<li>External contributors sign the CLA once (see
+<code>doc/cla/</code>).</li>
+</ul>
+<h2 id="11-pre-pr-checklist">11. Pre-PR checklist</h2>
+<ul class="task-list">
+<li><label><input type="checkbox" />Right branch (stable = bug fix only,
+minimal diff)?</label></li>
+<li><label><input type="checkbox" />Code in the module that owns the
+concern?</label></li>
+<li><label><input type="checkbox" /><code>super()</code> called in
+overrides; batch-safe (<code>for rec in self</code>)?</label></li>
+<li><label><input type="checkbox" />No ORM calls in loops; no
+<code>cr.commit()</code>; no unsafe
+SQL/<code>sudo()</code>?</label></li>
+<li><label><input type="checkbox" />New model has <code>ir.access</code>
+rows?</label></li>
+<li><label><input type="checkbox" />View inheritance anchored on
+names?</label></li>
+<li><label><input type="checkbox" />User-facing strings translated with
+<code>self.env._()</code>?</label></li>
+<li><label><input type="checkbox" />Test added that fails without the
+fix, and passes with it?</label></li>
+<li><label><input type="checkbox" /><code>ruff check</code> clean on
+touched files?</label></li>
+<li><label><input type="checkbox" />Commit message follows the format
+and explains why?</label></li>
+</ul>
+</body>
+</html>

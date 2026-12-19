@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <menuitem id="equipment_loan_menu_root" name="Equipment Loan" sequence="100"/>
+    <menuitem id="equipment_loan_menu_equipment" name="Equipment"
+              parent="equipment_loan_menu_root" action="office_equipment_action"/>
+</odoo>

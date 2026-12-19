@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="res_partner_view_form_inherit_equipment_loan" model="ir.ui.view">
+        <field name="name">res.partner.form.inherit.equipment.loan</field>
+        <field name="model">res.partner</field>
+        <field name="inherit_id" ref="base.view_partner_form"/>
+        <field name="arch" type="xml">
+            <page name="internal_notes" position="before">
+                <page name="borrowed_equipment" string="Borrowed Equipment">
+                    <field name="equipment_ids" readonly="1">
+                        <list>
+                            <field name="name"/>
+                            <field name="serial_number"/>
+                            <field name="loan_date"/>
+                        </list>
+                    </field>
+                </page>
+            </page>
+        </field>
+    </record>
+</odoo>

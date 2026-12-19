@@ -1,0 +1,1189 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc 3.14" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>06 - Manufacturing</title>
+  <style>
+    /* Default styles provided by pandoc.
+    ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+    */
+    html {
+      color: #1a1a1a;
+      color: light-dark(#1a1a1a, #fdfdfd);
+      background-color: #fdfdfd;
+      background-color: light-dark(#fdfdfd, #1a1a1a);
+      color-scheme: light dark;
+    }
+    body {
+      margin: 0 auto;
+      max-width: 36em;
+      padding-left: 50px;
+      padding-right: 50px;
+      padding-top: 50px;
+      padding-bottom: 50px;
+      hyphens: auto;
+      overflow-wrap: break-word;
+      text-rendering: optimizeLegibility;
+      font-kerning: normal;
+    }
+    @media (max-width: 600px) {
+      body {
+        font-size: 0.9em;
+        padding: 12px;
+      }
+      h1 {
+        font-size: 1.8em;
+      }
+    }
+    p {
+      margin: 1em 0;
+    }
+    a, a:visited {
+      color: inherit;
+    }
+    img {
+      max-width: 100%;
+    }
+    svg {
+      height: auto;
+      max-width: 100%;
+    }
+    h1, h2, h3, h4, h5, h6 {
+      margin-top: 1.4em;
+    }
+    h5, h6 {
+      font-size: 1em;
+      font-style: italic;
+    }
+    h6 {
+      font-weight: normal;
+    }
+    ol, ul {
+      padding-left: 1.7em;
+      margin-top: 1em;
+    }
+    li > ol, li > ul {
+      margin-top: 0;
+    }
+    blockquote {
+      margin: 1em 0 1em 1.7em;
+      padding-left: 1em;
+      border-left: 2px solid;
+      border-color: #e6e6e6;
+      border-color: light-dark(#e6e6e6, #4c4c4c);
+      color: #606060;
+      color: light-dark(#606060, #b6b6b6);
+    }
+    code {
+      white-space: pre-wrap;
+      font-family: Menlo, Monaco, Consolas, 'Lucida Console', monospace;
+      font-size: 85%;
+      margin: 0;
+      hyphens: manual;
+    }
+    pre {
+      margin: 1em 0;
+      overflow: auto;
+    }
+    pre code {
+      padding: 0;
+      overflow: visible;
+      overflow-wrap: normal;
+    }
+    .sourceCode {
+     background-color: transparent;
+     overflow: visible;
+    }
+    hr {
+      border: none;
+      border-top: 1px solid currentColor;
+      height: 1px;
+      margin: 1em 0;
+    }
+    table {
+      margin: 1em 0;
+      border-collapse: collapse;
+      width: 100%;
+      overflow-x: auto;
+      display: block;
+      font-variant-numeric: lining-nums tabular-nums;
+    }
+    table caption {
+      margin-bottom: 0.75em;
+    }
+    tbody {
+      margin-top: 0.5em;
+      border-top: 1px solid currentColor;
+      border-bottom: 1px solid currentColor;
+    }
+    th {
+      border-top: 1px solid currentColor;
+      padding: 0.25em 0.5em 0.25em 0.5em;
+    }
+    td {
+      padding: 0.125em 0.5em 0.25em 0.5em;
+    }
+    header {
+      margin-bottom: 4em;
+      text-align: center;
+    }
+    #TOC li {
+      list-style: none;
+    }
+    #TOC ul {
+      padding-left: 1.3em;
+    }
+    #TOC > ul {
+      padding-left: 0;
+    }
+    #TOC a:not(:hover) {
+      text-decoration: none;
+    }
+    span.smallcaps{font-variant: small-caps;}
+    em, em em em, em em em em em {
+      font-style: italic;
+    }
+    em em, em em em em {
+      font-style: normal;
+    }
+    div.columns{display: flex; gap: 1.5em;}
+    div.column{flex: auto;}
+    @media screen {
+    div.columns{gap: min(4vw, 1.5em);}
+    div.column{overflow-x: auto;}
+    }
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    /* The extra [class] is a hack that increases specificity enough to
+       override a similar rule in reveal.js */
+    ul.task-list[class]{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      font-size: inherit;
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1.6em;
+      vertical-align: middle;
+    }
+    /* CSS for syntax highlighting */
+    html { -webkit-text-size-adjust: 100%; }
+    pre > code.sourceCode { white-space: pre; position: relative; }
+    pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+    pre > code.sourceCode > span:empty { height: 1.2em; }
+    .sourceCode { overflow: visible; }
+    code.sourceCode > span { color: inherit; text-decoration: inherit; }
+    div.sourceCode { margin: 1em 0; }
+    pre.sourceCode { margin: 0; }
+    @media screen {
+    div.sourceCode { overflow: auto; }
+    }
+    @media print {
+    pre > code.sourceCode { white-space: pre-wrap; }
+    pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+    }
+    pre.numberSource code
+      { counter-reset: source-line 0; }
+    pre.numberSource code > span
+      { position: relative; left: -4em; counter-increment: source-line; }
+    pre.numberSource code > span > a:first-child::before
+      { content: counter(source-line);
+        position: relative; left: -1em; text-align: right; vertical-align: baseline;
+        border: none; display: inline-block;
+        -webkit-touch-callout: none; -webkit-user-select: none;
+        -khtml-user-select: none; -moz-user-select: none;
+        -ms-user-select: none; user-select: none;
+        padding: 0 4px; width: 4em;
+        color: #aaaaaa;
+      }
+    pre.numberSource { margin-left: 3em; border-left: 1px solid #aaaaaa;  padding-left: 4px; }
+    div.sourceCode
+      {   }
+    @media screen {
+    pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+    }
+    code span.al { color: #ff0000; font-weight: bold; } /* Alert */
+    code span.an { color: #60a0b0; font-weight: bold; font-style: italic; } /* Annotation */
+    code span.at { color: #7d9029; } /* Attribute */
+    code span.bn { color: #40a070; } /* BaseN */
+    code span.bu { color: #008000; } /* BuiltIn */
+    code span.cf { color: #007020; font-weight: bold; } /* ControlFlow */
+    code span.ch { color: #4070a0; } /* Char */
+    code span.cn { color: #880000; } /* Constant */
+    code span.co { color: #60a0b0; font-style: italic; } /* Comment */
+    code span.cv { color: #60a0b0; font-weight: bold; font-style: italic; } /* CommentVar */
+    code span.do { color: #ba2121; font-style: italic; } /* Documentation */
+    code span.dt { color: #902000; } /* DataType */
+    code span.dv { color: #40a070; } /* DecVal */
+    code span.er { color: #ff0000; font-weight: bold; } /* Error */
+    code span.ex { } /* Extension */
+    code span.fl { color: #40a070; } /* Float */
+    code span.fu { color: #06287e; } /* Function */
+    code span.im { color: #008000; font-weight: bold; } /* Import */
+    code span.in { color: #60a0b0; font-weight: bold; font-style: italic; } /* Information */
+    code span.kw { color: #007020; font-weight: bold; } /* Keyword */
+    code span.op { color: #666666; } /* Operator */
+    code span.ot { color: #007020; } /* Other */
+    code span.pp { color: #bc7a00; } /* Preprocessor */
+    code span.sc { color: #4070a0; } /* SpecialChar */
+    code span.ss { color: #bb6688; } /* SpecialString */
+    code span.st { color: #4070a0; } /* String */
+    code span.va { color: #19177c; } /* Variable */
+    code span.vs { color: #4070a0; } /* VerbatimString */
+    code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } /* Warning */
+    @media print {
+      html {
+        color-scheme: light only;
+      }
+      html, body, pre, code {
+        background-color: transparent;
+      }
+      body, a, a:visited, blockquote {
+        color: black;
+      }
+      pre, code {
+        padding: 0;
+      }
+      p, h2, h3 {
+        orphans: 3;
+        widows: 3;
+      }
+      h2, h3, h4 {
+        page-break-after: avoid;
+      }
+    }  </style>
+  <style>
+  :root{--fg:#1f2328;--muted:#59636e;--bg:#fff;--code:#f6f8fa;--border:#d1d9e0;--accent:#714b67}
+  @media (prefers-color-scheme:dark){:root{--fg:#e6edf3;--muted:#9198a1;--bg:#0d1117;--code:#161b22;--border:#30363d;--accent:#c39bd3}}
+  html{background:var(--bg);color:var(--fg)}
+  body{font:16px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif;max-width:980px;margin:0 auto;padding:2rem 1.5rem 4rem;background:var(--bg);color:var(--fg)}
+  header#title-block-header{display:none}
+  h1{color:var(--accent);border-bottom:2px solid var(--accent);padding-bottom:.3em}
+  h2{border-bottom:1px solid var(--border);padding-bottom:.25em;margin-top:2.2em}
+  h3{margin-top:1.6em}
+  a{color:var(--accent)}
+  code{font:0.88em ui-monospace,SFMono-Regular,Menlo,monospace;background:var(--code);padding:.15em .35em;border-radius:4px}
+  pre{background:var(--code);border:1px solid var(--border);border-radius:6px;padding:1em;overflow:auto;line-height:1.45}
+  pre code{background:none;padding:0}
+  table{border-collapse:collapse;width:100%;margin:1em 0;display:block;overflow-x:auto}
+  th,td{border:1px solid var(--border);padding:.45em .75em;text-align:left;vertical-align:top}
+  th{background:var(--code)}
+  blockquote{margin:1em 0;padding:.5em 1em;border-left:4px solid var(--accent);color:var(--muted);background:var(--code);border-radius:0 6px 6px 0}
+  blockquote p{margin:.4em 0}
+  nav#TOC{background:var(--code);border:1px solid var(--border);border-radius:6px;padding:.75em 1.25em;margin:1.5em 0}
+  nav#TOC>ul{margin:0;padding-left:1.1em}
+  nav#TOC ul ul{padding-left:1.2em}
+  nav#TOC::before{content:"Contents";font-weight:600;display:block;margin-bottom:.3em}
+  ul.task-list{list-style:none;padding-left:1em}
+  .docnav{font-size:.9em;margin-bottom:1.5em;color:var(--muted)}
+  .docnav a{margin-right:1em}
+  code span.co{color:var(--muted)}
+  </style>
+</head>
+<body>
+<div class="docnav"><a href="README.html"><b>Learning path</b></a><a href="01-erp-and-odoo-basics.html" title="ERP and Odoo Basics">01</a><a href="02-sales-crm.html" title="Sales and CRM">02</a><a href="03-purchase.html" title="Purchase">03</a><a href="04-inventory.html" title="Inventory">04</a><a href="05-accounting.html" title="Accounting and Invoicing">05</a><a href="06-manufacturing.html" title="Manufacturing">06</a><a href="07-other-apps.html" title="Other Apps">07</a><a href="08-configuration-toolkit.html" title="Configuration Toolkit">08</a><a href="09-implementation-methodology.html" title="Implementation Methodology">09</a><a href="10-technical-primer.html" title="Technical Primer for Consultants">10</a><a href="11-capstone-project.html" title="Capstone Project">11</a><a href="reference/ARCHITECTURE.html">Reference</a></div>
+<header id="title-block-header">
+<h1 class="title">06 - Manufacturing</h1>
+</header>
+<nav id="TOC" role="doc-toc">
+<ul>
+<li><a href="#06---manufacturing" id="toc-06---manufacturing">06 -
+Manufacturing</a>
+<ul>
+<li><a href="#what-you-will-learn" id="toc-what-you-will-learn">What you
+will learn</a></li>
+<li><a href="#the-business-process" id="toc-the-business-process">The
+business process</a></li>
+<li><a href="#key-concepts" id="toc-key-concepts">Key concepts</a></li>
+<li><a href="#configuration-that-changes-behavior"
+id="toc-configuration-that-changes-behavior">Configuration that changes
+behavior</a></li>
+<li><a href="#typical-client-requirements-and-how-to-meet-them"
+id="toc-typical-client-requirements-and-how-to-meet-them">Typical client
+requirements and how to meet them</a></li>
+<li><a href="#hands-on-exercises" id="toc-hands-on-exercises">Hands-on
+exercises</a></li>
+<li><a href="#questions-clients-ask"
+id="toc-questions-clients-ask">Questions clients ask</a></li>
+<li><a href="#common-mistakes" id="toc-common-mistakes">Common
+mistakes</a></li>
+<li><a href="#self-check" id="toc-self-check">Self-check</a></li>
+<li><a href="#repair-and-maintenance-in-brief"
+id="toc-repair-and-maintenance-in-brief">Repair and Maintenance in
+brief</a></li>
+<li><a href="#further-practice" id="toc-further-practice">Further
+practice</a></li>
+</ul></li>
+</ul>
+</nav>
+<h1 id="06---manufacturing">06 - Manufacturing</h1>
+<blockquote>
+<p>Consultant Path, chapter 6 of 11. Previous: <a
+href="05-accounting.html">05 - Accounting and Invoicing</a>. Next: <a
+href="07-other-apps.html">07 - Other Apps</a>. Back to the <a
+href="README.html">learning path</a>.</p>
+</blockquote>
+<p>This chapter covers the <strong>Manufacturing</strong> app (technical
+module <code>mrp</code>, short for "Material Requirements Planning"),
+its bridges to Sales, Purchase and Accounting, and gives short overviews
+of the <strong>Repair</strong> and <strong>Maintenance</strong> apps.
+Every example uses our fictional company, <strong>Maple Seating
+Co.</strong>, which builds office chairs in its own workshop.</p>
+<p>All labels, menus and fields below were checked against the Odoo 20.0
+Community source code in this repository. Features that are not in this
+repository are marked <strong>(Enterprise only)</strong>.</p>
+<hr />
+<h2 id="what-you-will-learn">What you will learn</h2>
+<ul>
+<li>What a <strong>bill of materials</strong> (BoM) is, and the
+difference between a manufactured product, a <strong>kit</strong> and a
+<strong>subcontracted</strong> product.</li>
+<li>How a <strong>manufacturing order</strong> (MO) moves from Draft to
+Done, and what happens to stock at each step.</li>
+<li>Why components "disappear" into a virtual
+<strong>Production</strong> location, and how the finished chair comes
+out of it.</li>
+<li>How <strong>work centers</strong>, <strong>operations</strong> and
+<strong>work orders</strong> add time tracking and capacity
+planning.</li>
+<li>How Odoo decides to manufacture automatically (the
+<strong>Manufacture</strong> route, reordering rules, make to
+order).</li>
+<li>How the cost of a manufactured chair is computed (components plus
+work center time).</li>
+<li>How to handle lots and serial numbers, scrap, unbuild and
+subcontracting.</li>
+<li>What the Repair and Maintenance apps are for, and when to propose
+them.</li>
+</ul>
+<hr />
+<h2 id="the-business-process">The business process</h2>
+<p>Maple Seating buys parts (seat, backrest, wheels, frame, gas lift)
+and assembles them into an <strong>Ergo Chair</strong> on its
+<strong>Assembly Bench</strong>. In ERP language:</p>
+<ul>
+<li>A <strong>component</strong> (also called raw material) is something
+consumed during production: the seat, the 5 wheels.</li>
+<li>The <strong>finished product</strong> is what comes out: the Ergo
+Chair.</li>
+<li>The <strong>bill of materials</strong> is the recipe: "to make 1
+Ergo Chair Black, take 1 black seat, 1 black backrest, 5 wheels, 1
+frame, 1 gas lift".</li>
+<li>A <strong>manufacturing order</strong> is one instruction to execute
+the recipe: "make 10 Ergo Chairs Black by Friday".</li>
+</ul>
+<h3 id="how-stock-moves-in-a-manufacturing-order">How stock moves in a
+manufacturing order</h3>
+<p>Odoo never "edits" stock quantities directly: everything is a
+<strong>stock move</strong> from one location to another (see <a
+href="04-inventory.html">chapter 04</a>). Manufacturing uses a special
+<strong>virtual location</strong> called <strong>Production</strong>. A
+virtual location is not a real shelf, it is an accounting trick: stock
+that goes in is consumed, stock that comes out is created.</p>
+<pre><code>            COMPONENTS                                  FINISHED PRODUCT
+  +------------------------+                       +------------------------+
+  | WH/Stock               |                       | WH/Stock               |
+  |  1 seat, 1 backrest,   |   component moves     |                        |
+  |  5 wheels, 1 frame,    | -------------------&gt;  |                        |
+  |  1 gas lift            |        |              |   +1 Ergo Chair Black  |
+  +------------------------+        v              +------------------------+
+                          +--------------------+             ^
+                          |  Production        |             |
+                          |  (virtual location)| ------------+
+                          |  parts are used up |   finished product move
+                          +--------------------+</code></pre>
+<p>When the MO is marked as done, the components' quantity on hand goes
+down and the chair's quantity on hand goes up, in a single step.</p>
+<h3 id="the-life-of-a-manufacturing-order">The life of a manufacturing
+order</h3>
+<pre><code> Draft ---&gt; Confirmed ---&gt; In Progress ---&gt; (To Close) ---&gt; Done
+   |            |               |                             |
+   |  &quot;Confirm&quot; |  components   |  &quot;Start&quot;, or work           |  &quot;Produce&quot;:
+   |            |  reserved     |  orders started, or         |  components consumed,
+   |            |  (readiness   |  quantities entered         |  chair added to stock
+   |            |   Waiting /   |                             |
+   |            |   Ready)      |                             |
+   +------------+---------------+---------- Cancel -----------+</code></pre>
+<ul>
+<li><strong>Draft</strong>: the MO is being prepared; nothing is
+reserved.</li>
+<li><strong>Confirmed</strong>: Odoo creates the component moves, tries
+to <strong>reserve</strong> the components (set them aside so no one
+else uses them), and triggers purchases or sub-MOs if parts are missing.
+The <strong>MO Readiness</strong> shows <em>Waiting</em> or
+<em>Ready</em>.</li>
+<li><strong>In Progress</strong>: production has started.</li>
+<li><strong>To Close</strong>: only when work orders are used; all work
+orders are finished but the MO is not closed yet.</li>
+<li><strong>Done</strong>: stock has moved; the MO is locked.</li>
+</ul>
+<h3 id="picking-components-1-2-or-3-steps">Picking components: 1, 2 or 3
+steps</h3>
+<p>Small workshops take parts directly from stock. Larger ones first
+bring parts to a production area, then put finished goods away.</p>
+<pre><code>1 step:   WH/Stock --------------------------&gt; [MO] --------------------------&gt; WH/Stock
+2 steps:  WH/Stock --pick--&gt; Pre-Production -&gt; [MO] --------------------------&gt; WH/Stock
+3 steps:  WH/Stock --pick--&gt; Pre-Production -&gt; [MO] -&gt; Post-Production --store-&gt; WH/Stock</code></pre>
+<hr />
+<h2 id="key-concepts">Key concepts</h2>
+<table>
+<thead>
+<tr>
+<th>Concept</th>
+<th>What it means</th>
+<th>Where in Odoo (technical model)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Bill of materials (BoM)</td>
+<td>Recipe: components and quantities to produce a given quantity of a
+product</td>
+<td>Manufacturing &gt; Products &gt; Bills of Materials
+(<code>mrp.bom</code>)</td>
+</tr>
+<tr>
+<td>BoM line</td>
+<td>One component and its quantity, optionally only for some
+variants</td>
+<td>Components tab of the BoM (<code>mrp.bom.line</code>)</td>
+</tr>
+<tr>
+<td>By-product</td>
+<td>A secondary output of production (A + B -&gt; C + D)</td>
+<td>By-products tab, needs the By-Products setting
+(<code>mrp.bom.byproduct</code>)</td>
+</tr>
+<tr>
+<td>BoM Type</td>
+<td><em>Manufacture this product</em>, <em>Kit</em>, or
+<em>Subcontracting</em> (with <code>mrp_subcontracting</code>)</td>
+<td>Field <code>type</code> on <code>mrp.bom</code>
+(<code>normal</code>, <code>phantom</code>,
+<code>subcontract</code>)</td>
+</tr>
+<tr>
+<td>Manufacturing order (MO)</td>
+<td>Instruction to produce a quantity of a product with a given BoM</td>
+<td>Manufacturing &gt; Operations &gt; Manufacturing Orders
+(<code>mrp.production</code>)</td>
+</tr>
+<tr>
+<td>Work center</td>
+<td>A place, machine or team where work happens, with working hours and
+an hourly cost</td>
+<td>Manufacturing &gt; Configuration &gt; Work Centers
+(<code>mrp.workcenter</code>)</td>
+</tr>
+<tr>
+<td>Operation</td>
+<td>One step of the BoM's routing, done at a work center, with a default
+duration</td>
+<td>Operations tab of the BoM; Configuration &gt; Operations
+(<code>mrp.routing.workcenter</code>)</td>
+</tr>
+<tr>
+<td>Work order</td>
+<td>One operation for one MO, with real time tracking</td>
+<td>Manufacturing &gt; Operations &gt; Work Orders
+(<code>mrp.workorder</code>)</td>
+</tr>
+<tr>
+<td>Time log</td>
+<td>Start/stop records of work on a work order</td>
+<td><code>mrp.workcenter.productivity</code></td>
+</tr>
+<tr>
+<td>Production location</td>
+<td>Virtual location where components are consumed and finished goods
+are created</td>
+<td><code>stock.location</code> with usage <code>production</code></td>
+</tr>
+<tr>
+<td>Unbuild order</td>
+<td>Reverse of an MO: dismantle a finished product back into
+components</td>
+<td>Manufacturing &gt; Operations &gt; Unbuild Orders
+(<code>mrp.unbuild</code>)</td>
+</tr>
+<tr>
+<td>Scrap</td>
+<td>Removing damaged goods from stock into a scrap location</td>
+<td>Manufacturing &gt; Operations &gt; Scrap
+(<code>stock.scrap</code>)</td>
+</tr>
+<tr>
+<td>Lot / serial number</td>
+<td>Batch or unique identifier for traceability</td>
+<td>Manufacturing &gt; Products &gt; Lots/Serial Numbers
+(<code>stock.lot</code>)</td>
+</tr>
+<tr>
+<td>Manufacture route</td>
+<td>Warehouse route whose rule creates MOs when stock is needed</td>
+<td><code>stock.route</code> / <code>stock.rule</code> with action
+<code>manufacture</code></td>
+</tr>
+<tr>
+<td>Repair order</td>
+<td>Fixing a customer's or own product, consuming parts</td>
+<td>Repairs &gt; Orders (<code>repair.order</code>)</td>
+</tr>
+<tr>
+<td>Maintenance request</td>
+<td>Corrective or preventive work on internal equipment</td>
+<td>Maintenance &gt; Maintenance &gt; Maintenance Requests
+(<code>maintenance.request</code>)</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="configuration-that-changes-behavior">Configuration that changes
+behavior</h2>
+<h3
+id="manufacturing-settings-manufacturing--configuration--settings">Manufacturing
+settings (Manufacturing &gt; Configuration &gt; Settings)</h3>
+<table>
+<thead>
+<tr>
+<th>Setting (label)</th>
+<th>Technical name</th>
+<th>Effect</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Work Orders</td>
+<td><code>group_mrp_routings</code></td>
+<td>Enables work centers, operations on BoMs, work orders and time
+tracking. Without it, an MO is one single step.</td>
+</tr>
+<tr>
+<td>Subcontracting</td>
+<td><code>module_mrp_subcontracting</code></td>
+<td>Installs <code>mrp_subcontracting</code>; adds the BoM type
+<em>Subcontracting</em>.</td>
+</tr>
+<tr>
+<td>Unlock Manufacturing Orders</td>
+<td><code>group_unlocked_by_default</code></td>
+<td>Lets users change quantities to consume on a confirmed MO without
+unlocking it first.</td>
+</tr>
+<tr>
+<td>By-Products</td>
+<td><code>group_mrp_byproducts</code></td>
+<td>Adds the By-products tab on BoMs and MOs.</td>
+</tr>
+<tr>
+<td>Barcode, Quality, Master Production Schedule</td>
+<td><code>module_stock_barcode</code>,
+<code>module_quality_control</code>, <code>module_mrp_mps</code></td>
+<td>Shown as upgrade options: <strong>(Enterprise only)</strong>.</td>
+</tr>
+</tbody>
+</table>
+<h3
+id="inventory-settings-that-matter-for-manufacturing-inventory--configuration--settings">Inventory
+settings that matter for manufacturing (Inventory &gt; Configuration
+&gt; Settings)</h3>
+<table>
+<thead>
+<tr>
+<th>Setting</th>
+<th>Technical name</th>
+<th>Effect</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Variants</td>
+<td><code>group_product_variant</code></td>
+<td>Needed to have a BoM per variant or the column <em>Apply on
+Variants</em> on BoM lines.</td>
+</tr>
+<tr>
+<td>Lots &amp; Serial Numbers</td>
+<td><code>group_stock_production_lot</code></td>
+<td>Allows the product field <em>Tracking</em> (By Lots / By Unique
+Serial Number).</td>
+</tr>
+<tr>
+<td>Multi-Step Routes</td>
+<td><code>group_stock_adv_location</code></td>
+<td>Shows the warehouse <em>Manufacture</em> option (1/2/3 steps).</td>
+</tr>
+<tr>
+<td>Replenish on Order (MTO)</td>
+<td><code>replenish_on_order</code></td>
+<td>Activates the <em>Replenish on Order (MTO)</em> route
+(<code>stock.route_warehouse0_mto</code>).</td>
+</tr>
+</tbody>
+</table>
+<h3 id="warehouse-inventory--configuration--warehouses">Warehouse
+(Inventory &gt; Configuration &gt; Warehouses)</h3>
+<ul>
+<li><strong>Manufacture to Resupply</strong>
+(<code>manufacture_to_resupply</code>, on by default): the warehouse may
+manufacture.</li>
+<li><strong>Manufacture</strong> (<code>manufacture_steps</code>):
+<em>Manufacture (1 step)</em> (<code>mrp_one_step</code>), <em>Pick
+components then manufacture (2 steps)</em> (<code>pbm</code>), <em>Pick
+components, manufacture, then store products (3 steps)</em>
+(<code>pbm_sam</code>). 2 and 3 steps create the <em>Pre-Production</em>
+and <em>Post-Production</em> locations.</li>
+</ul>
+<h3 id="on-the-bom-mrpbom">On the BoM (<code>mrp.bom</code>)</h3>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Technical name</th>
+<th>Effect</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Product / Product Variant</td>
+<td><code>product_tmpl_id</code>, <code>product_id</code></td>
+<td>A BoM with a variant only applies to that variant (e.g. Ergo Chair
+Black).</td>
+</tr>
+<tr>
+<td>Quantity</td>
+<td><code>product_qty</code></td>
+<td>The BoM describes components for this quantity (e.g. 1 chair, or 10
+stools).</td>
+</tr>
+<tr>
+<td>BoM Type</td>
+<td><code>type</code></td>
+<td>Manufacture / Kit / Subcontracting (see below).</td>
+</tr>
+<tr>
+<td>Apply on Variants (line)</td>
+<td><code>bom_product_template_attribute_value_ids</code></td>
+<td>Use one BoM for all colors, with color-specific lines.</td>
+</tr>
+<tr>
+<td>Consumed in Operation (line)</td>
+<td><code>operation_id</code></td>
+<td>Which work order consumes the component.</td>
+</tr>
+<tr>
+<td>Manufacturing Readiness</td>
+<td><code>ready_to_produce</code></td>
+<td>MO is <em>Ready</em> when all components are available, or when
+components for the first operation are.</td>
+</tr>
+<tr>
+<td>Manufacturing Lead Time</td>
+<td><code>produce_delay</code></td>
+<td>Days needed to produce; used to schedule MOs.</td>
+</tr>
+<tr>
+<td>Days to prepare</td>
+<td><code>days_to_prepare_mo</code></td>
+<td>Create and confirm MOs this many days earlier to have time to get
+components.</td>
+</tr>
+<tr>
+<td>Batch Size</td>
+<td><code>enable_batch_size</code>, <code>batch_size</code></td>
+<td>Automatically generated MOs are split into this size.</td>
+</tr>
+<tr>
+<td>Cost Share (%) (by-product)</td>
+<td><code>cost_share</code></td>
+<td>Part of the production cost given to a by-product.</td>
+</tr>
+</tbody>
+</table>
+<h3 id="on-the-operation-and-work-center">On the operation and work
+center</h3>
+<ul>
+<li>Operation: <strong>Work Center</strong>, <strong>Duration
+Computation</strong> (<code>time_mode</code>: <em>Fixed</em> or
+<em>Computed</em> from past work orders), <strong>Manual
+Duration</strong> in minutes (<code>time_cycle_manual</code>),
+<strong>Cost based on</strong> (<code>cost_mode</code>: <em>Actual
+time</em> or <em>Theoretical time</em>).</li>
+<li>Work center: <strong>Working Hours</strong>
+(<code>resource_calendar_id</code>), <strong>Time Efficiency</strong>
+(<code>time_efficiency</code>), <strong>Cost per hour</strong>
+(<code>costs_hour</code>), <strong>Setup Time</strong> / <strong>Cleanup
+Time</strong> (<code>time_start</code>, <code>time_stop</code>),
+<strong>OEE Target</strong> (<code>oee_target</code>, Overall Equipment
+Effectiveness, a productivity ratio).</li>
+</ul>
+<h3 id="the-three-bom-types">The three BoM types</h3>
+<table>
+<thead>
+<tr>
+<th>BoM type</th>
+<th>Label</th>
+<th>What happens</th>
+<th>Chair example</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>normal</code></td>
+<td>Manufacture this product</td>
+<td>MOs consume components and produce a stocked product.</td>
+<td>Ergo Chair assembled in the workshop.</td>
+</tr>
+<tr>
+<td><code>phantom</code></td>
+<td>Kit</td>
+<td>No MO and no stock of the kit itself: when you sell or deliver it,
+Odoo moves the components instead.</td>
+<td>"Spare Wheel Set" = 5 wheels sold as one item.</td>
+</tr>
+<tr>
+<td><code>subcontract</code></td>
+<td>Subcontracting</td>
+<td>You buy the finished product from a subcontractor who uses your
+components.</td>
+<td>Task Stool assembled by a partner workshop.</td>
+</tr>
+</tbody>
+</table>
+<h3 id="how-odoo-decides-to-manufacture-200-behavior">How Odoo decides
+to manufacture (20.0 behavior)</h3>
+<p>In 20.0 the <strong>Manufacture</strong> route is a
+<strong>warehouse</strong> route, not a product route
+(<code>product_selectable</code> is False in
+<code>mrp/data/mrp_data.xml</code>). A product is replenished by
+manufacturing as soon as it has a BoM of type <em>Manufacture this
+product</em> and its warehouse has <em>Manufacture to Resupply</em> (see
+<code>_filter_warehouse_routes</code> in
+<code>mrp/models/stock_rule.py</code>). In the same way, <em>Buy</em>
+applies when the product has a vendor. If a product has both, the route
+with the lower sequence wins: Manufacture (5) before Buy (10).</p>
+<ul>
+<li><strong>Make to stock</strong>: a <strong>reordering rule</strong>
+(Inventory &gt; Operations &gt; Procurement &gt; Replenishment) such as
+"min 5, max 20 Ergo Chairs Black" creates MOs when stock falls below
+5.</li>
+<li><strong>Make to order (MTO)</strong>: tick the route <em>Replenish
+on Order (MTO)</em> on the product (Inventory tab, Routes). Each
+confirmed sales order line then creates its own MO, linked to the
+sale.</li>
+</ul>
+<hr />
+<h2 id="typical-client-requirements-and-how-to-meet-them">Typical client
+requirements and how to meet them</h2>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>Requirement (Maple Seating says...)</th>
+<th>Standard answer</th>
+<th>Customization?</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>"Black and grey chairs share 90% of parts; we don't want two
+recipes."</td>
+<td>One BoM on the <em>Ergo Chair</em> template; color-specific lines
+(seat, backrest) use <em>Apply on Variants</em>.</td>
+<td>No</td>
+</tr>
+<tr>
+<td>2</td>
+<td>"We only build a chair when a customer orders it."</td>
+<td>Enable <em>Replenish on Order (MTO)</em>, set the route on the
+product; the BoM triggers Manufacture. SO shows a <em>Manufacturing</em>
+smart button (<code>sale_mrp</code>).</td>
+<td>No</td>
+</tr>
+<tr>
+<td>3</td>
+<td>"Keep 10 stools in stock at all times."</td>
+<td>Reordering rule min/max on the Task Stool.</td>
+<td>No</td>
+</tr>
+<tr>
+<td>4</td>
+<td>"We want to know how long assembly really takes and what it
+costs."</td>
+<td>Enable <em>Work Orders</em>, create work center <em>Assembly
+Bench</em> with <em>Cost per hour</em>, add operations to the BoM,
+start/stop work orders.</td>
+<td>No</td>
+</tr>
+<tr>
+<td>5</td>
+<td>"Each chair needs a serial number for warranty."</td>
+<td>Enable <em>Lots &amp; Serial Numbers</em>, set <em>Tracking</em> to
+<em>By Unique Serial Number</em> on the chair; generate serials on the
+MO.</td>
+<td>No</td>
+</tr>
+<tr>
+<td>6</td>
+<td>"The stool is assembled by a partner; we send them the parts."</td>
+<td>Install Subcontracting, BoM type <em>Subcontracting</em> with the
+partner in <em>Subcontractors</em>, vendor price on the product;
+components resupplied with <em>Resupply Subcontractor on
+Order</em>.</td>
+<td>No</td>
+</tr>
+<tr>
+<td>7</td>
+<td>"We sell a 'Wheel Set' but stock only single wheels."</td>
+<td>Kit BoM. Delivery shows the 5 wheels.</td>
+<td>No</td>
+</tr>
+<tr>
+<td>8</td>
+<td>"Workers must scan parts on a tablet at the bench, with quality
+checks."</td>
+<td>Shop Floor and Quality apps <strong>(Enterprise only)</strong>. In
+Community, work orders are processed from the back-end list.</td>
+<td>Enterprise or custom</td>
+</tr>
+<tr>
+<td>9</td>
+<td>"Plan production on a Gantt chart against forecasts."</td>
+<td>Gantt views and MPS <strong>(Enterprise only)</strong>; Community
+offers calendar views, the <em>Plan</em> button and reordering
+rules.</td>
+<td>Enterprise</td>
+</tr>
+<tr>
+<td>10</td>
+<td>"Engineering changes to BoMs need approval and versioning."</td>
+<td>PLM / ECO <strong>(Enterprise only)</strong>. In Community, archive
+the old BoM and create a new one.</td>
+<td>Enterprise or custom</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="hands-on-exercises">Hands-on exercises</h2>
+<p>Start a fresh demo database with Manufacturing, Sales, Purchase,
+Subcontracting, Repair and Maintenance:</p>
+<div class="sourceCode" id="cb4"><pre
+class="sourceCode bash"><code class="sourceCode bash"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="ex">./odoo-bin</span> <span class="at">-d</span> consult <span class="at">--with-demo</span> <span class="at">-i</span> sale_management,purchase,mrp,mrp_subcontracting,repair,maintenance</span></code></pre></div>
+<p>The bridge modules <code>sale_stock</code>,
+<code>purchase_stock</code>, <code>stock_account</code>,
+<code>sale_mrp</code>, <code>purchase_mrp</code>,
+<code>mrp_account</code>, <code>mrp_subcontracting_account</code> and
+<code>mrp_subcontracting_purchase</code> are installed automatically
+(<code>auto_install</code>). Log in as <code>admin</code> /
+<code>admin</code>. The demo data contains its own products; we create
+Maple Seating records next to them.</p>
+<h3 id="exercise-1---products-and-a-variant-aware-bom">Exercise 1 -
+Products and a variant-aware BoM</h3>
+<ol type="1">
+<li>Inventory &gt; Configuration &gt; Settings: enable
+<strong>Variants</strong>. Save.</li>
+<li>Create components as products (type <em>Goods</em>, <em>Track
+Inventory</em> ticked): "Seat Black", "Seat Grey", "Backrest Black",
+"Backrest Grey", "Wheel", "Frame", "Gas Lift". Set a
+<strong>Cost</strong> on each (e.g. 20, 20, 15, 15, 2, 30, 10).</li>
+<li>Create product "Ergo Chair" (Goods, Track Inventory) with an
+attribute <em>Color</em> = Black, Grey (Attributes &amp; Variants
+tab).</li>
+<li>Manufacturing &gt; Products &gt; Bills of Materials &gt; New.
+Product: Ergo Chair, Quantity 1, BoM Type <em>Manufacture this
+product</em>.</li>
+<li>Components: Seat Black (Apply on Variants: Black), Seat Grey (Grey),
+Backrest Black (Black), Backrest Grey (Grey), Wheel x5, Frame x1, Gas
+Lift x1 (no variant restriction).</li>
+<li>Click the <strong>BoM Overview</strong> smart button and switch the
+variant.</li>
+</ol>
+<p><strong>Expected result:</strong> the overview for Black lists Seat
+Black and Backrest Black plus the 3 shared parts; Grey lists the grey
+parts. One BoM, two recipes.</p>
+<h3 id="exercise-2---a-manufacturing-order-from-draft-to-done">Exercise
+2 - A manufacturing order from Draft to Done</h3>
+<ol type="1">
+<li>Give yourself stock: open each component, use the on-hand quantity
+to set 20 units (or do an inventory adjustment, <a
+href="04-inventory.html">chapter 04</a>). Leave Seat Grey at 0.</li>
+<li>Manufacturing &gt; Operations &gt; Manufacturing Orders &gt; New.
+Product: Ergo Chair (Black), Quantity 2. Click
+<strong>Confirm</strong>.</li>
+<li>Look at the Components tab (<em>To Consume</em>, <em>Consumed</em>)
+and the MO Readiness.</li>
+<li>Click <strong>Produce</strong>.</li>
+<li>Repeat with Ergo Chair (Grey).</li>
+</ol>
+<p><strong>Expected result:</strong> the Black MO is <em>Done</em>; Ergo
+Chair Black on hand is 2, Wheels went from 20 to 10. Click the
+<strong>Product Moves</strong> smart button on the done MO: components
+go from WH/Stock to Production, the chair from Production to WH/Stock.
+The Grey MO stays <em>Waiting</em> because Seat Grey is missing.</p>
+<h3 id="exercise-3---work-center-operations-and-cost">Exercise 3 - Work
+center, operations and cost</h3>
+<ol type="1">
+<li>Manufacturing &gt; Configuration &gt; Settings: enable <strong>Work
+Orders</strong>.</li>
+<li>Manufacturing &gt; Configuration &gt; Work Centers &gt; New:
+"Assembly Bench", Cost per hour 60.</li>
+<li>Open the Ergo Chair BoM &gt; Operations tab: add "Assemble base"
+(Assembly Bench, 20 minutes) and "Mount seat" (Assembly Bench, 10
+minutes).</li>
+<li>On the Ergo Chair product (Black variant), click <strong>Compute
+Price from BoM</strong>.</li>
+<li>Create and confirm an MO for 1 Ergo Chair Black. In the Work Orders
+tab, start and finish each work order (play / Done buttons), then click
+<strong>Produce</strong>.</li>
+<li>Open the MO <strong>Overview</strong> smart button.</li>
+</ol>
+<p><strong>Expected result:</strong> cost from BoM = components (20 + 15
++ 5x2 + 30 + 10 = 85) + 30 minutes x 60/h = 30, so 115. The Overview
+compares expected and real cost; real time comes from your time
+logs.</p>
+<h3 id="exercise-4---make-to-order-from-a-sales-order">Exercise 4 - Make
+to order from a sales order</h3>
+<ol type="1">
+<li>Inventory settings: enable <strong>Replenish on Order
+(MTO)</strong>.</li>
+<li>Ergo Chair product &gt; Inventory tab &gt; Routes: tick
+<em>Replenish on Order (MTO)</em>.</li>
+<li>Sales &gt; create a quotation for any customer: 3 Ergo Chair Black.
+Confirm.</li>
+</ol>
+<p><strong>Expected result:</strong> the sales order shows a
+<strong>Manufacturing</strong> smart button opening a new MO for 3
+chairs; the MO shows a <strong>Sale</strong> smart button. After
+producing it, the delivery becomes ready.</p>
+<h3 id="exercise-5---kit-and-serial-numbers">Exercise 5 - Kit and serial
+numbers</h3>
+<ol type="1">
+<li>Create product "Wheel Set" and a BoM of type <strong>Kit</strong>: 5
+Wheels.</li>
+<li>Sell 2 Wheel Sets and open the delivery.</li>
+<li>Inventory settings: enable <strong>Lots &amp; Serial
+Numbers</strong>. On "Task Stool" (create it with a simple BoM: 1 Seat
+Black, 1 Frame, 1 Gas Lift) set <em>Tracking</em> to <em>By Unique
+Serial Number</em>.</li>
+<li>Create an MO for 3 Task Stools, Confirm, click <strong>Generate
+Serial Numbers</strong>, then <strong>Produce</strong>.</li>
+</ol>
+<p><strong>Expected result:</strong> the delivery lists 10 Wheels, not
+"Wheel Set". The stool MO creates 3 serial numbers, visible under
+Manufacturing &gt; Products &gt; Lots/Serial Numbers with full
+traceability.</p>
+<h3 id="exercise-6---subcontracting-scrap-and-unbuild">Exercise 6 -
+Subcontracting, scrap and unbuild</h3>
+<ol type="1">
+<li>Create a vendor "Oak Workshop" and a new untracked product "Task
+Stool (outsourced)" (to keep it separate from the serial-tracked stool
+of Exercise 5). Create a BoM for it with BoM Type
+<strong>Subcontracting</strong>, Subcontractors: Oak Workshop,
+components 1 Seat Black, 1 Frame, 1 Gas Lift.</li>
+<li>On that product, Purchase tab: add Oak Workshop as vendor with price
+25 (the assembly fee).</li>
+<li>Create a purchase order to Oak Workshop for 2 units, confirm and
+validate the receipt.</li>
+<li>Open a done Ergo Chair MO, Actions (gear) menu &gt;
+<strong>Unbuild</strong>, unbuild 1 chair. Then Actions &gt;
+<strong>Scrap</strong> to scrap 1 Wheel.</li>
+</ol>
+<p><strong>Expected result:</strong> receiving the stools consumes the
+components from the subcontracting location (on the receipt, components
+can be registered). The unbuild order puts the chair's components back
+in stock; the scrap moves 1 Wheel to the Scrap location.</p>
+<hr />
+<h2 id="questions-clients-ask">Questions clients ask</h2>
+<p><strong>Do we need the Manufacturing app if we only assemble
+kits?</strong> No. A Kit BoM is enough. Note that kits still require the
+<code>mrp</code> module, because BoMs live there; you simply never
+create MOs.</p>
+<p><strong>What if we used 6 wheels instead of 5?</strong> Change the
+<em>Consumed</em> quantity on the MO before producing. Odoo shows a
+<strong>Consumption Warning</strong> with <em>Confirm</em>, <em>Update
+Quantities &amp; Validate</em> or <em>Discard</em>. Real consumption is
+what moves stock and cost.</p>
+<p><strong>We made only 8 of the 10 planned chairs today. What
+happens?</strong> Set the quantity being produced to 8 and click
+Produce. Odoo proposes to <strong>Create Backorder</strong> (a new MO
+for the remaining 2) or close the production.</p>
+<p><strong>How is the chair's cost calculated?</strong> With
+<code>mrp_account</code>: real cost of consumed components + work order
+time x work center <em>Cost per hour</em> + any extra unit cost. If the
+product's costing method is <em>Standard Price</em>, stock is valued at
+the product's cost (update it with <em>Compute Price from BoM</em>);
+with <em>Average Cost (AVCO)</em> or <em>FIFO</em>, the MO's real cost
+becomes the chair's value. Accounting entries are created when valuation
+is perpetual (chapter 05).</p>
+<p><strong>Can we see which component batch went into which
+chair?</strong> Yes, if components and chairs are tracked by
+lots/serials. The lot form and the traceability report show upstream and
+downstream moves.</p>
+<p><strong>Can the subcontractor see the orders?</strong>
+<code>mrp_subcontracting</code> provides a portal entry for
+subcontracted manufacturing orders, so a subcontractor with portal
+access can record production.</p>
+<p><strong>Can we plan capacity of our Assembly Bench?</strong> With
+Work Orders enabled, the <em>Plan</em> button schedules work orders on
+the work center's working hours. Visual Gantt planning is
+<strong>(Enterprise only)</strong>.</p>
+<hr />
+<h2 id="common-mistakes">Common mistakes</h2>
+<table>
+<thead>
+<tr>
+<th>Mistake</th>
+<th>Consequence</th>
+<th>Fix</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Creating one BoM per variant and also a template BoM</td>
+<td>Odoo picks an unexpected BoM</td>
+<td>Prefer one template BoM with <em>Apply on Variants</em> lines, or
+clearly one BoM per variant</td>
+</tr>
+<tr>
+<td>Components not tracked in inventory</td>
+<td>Stock never decreases; no shortage warnings</td>
+<td>Tick <em>Track Inventory</em> on components</td>
+</tr>
+<tr>
+<td>Using Kit when you need finished stock</td>
+<td>Chair has no quantity on hand; you can't produce in advance</td>
+<td>Use <em>Manufacture this product</em></td>
+</tr>
+<tr>
+<td>Forgetting the work center cost</td>
+<td>Manufactured cost = components only</td>
+<td>Set <em>Cost per hour</em> on the work center</td>
+</tr>
+<tr>
+<td>Expecting MTO without the MTO route</td>
+<td>SO is delivered from stock or waits; no MO linked</td>
+<td>Activate and set <em>Replenish on Order (MTO)</em></td>
+</tr>
+<tr>
+<td>Product has a vendor and a BoM but client wants to buy it</td>
+<td>Odoo manufactures (Manufacture has priority)</td>
+<td>Remove the BoM, archive it, or adjust routes/rules</td>
+</tr>
+<tr>
+<td>Editing quantities on done MOs</td>
+<td>Inconsistent stock and cost</td>
+<td>Use Unbuild or a new MO; MOs are locked once done</td>
+</tr>
+<tr>
+<td>Promising Shop Floor, Quality, MPS or PLM on Community</td>
+<td>Scope gap discovered late</td>
+<td>Check the edition early; these are <strong>(Enterprise
+only)</strong></td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="self-check">Self-check</h2>
+<ol type="1">
+<li><p>Where do components go when an MO is done, and where does the
+finished product come from?</p>
+<details><summary>Answer</summary>Components move from stock to the virtual <b>Production</b> location (consumed); the finished product moves from Production into stock.</details>
+</li>
+<li><p>What is the difference between a <em>Kit</em> BoM and a
+<em>Manufacture this product</em> BoM?</p>
+<details><summary>Answer</summary>A kit has no MO and no stock of its own: selling it moves its components. A manufactured product is produced through MOs and stocked as a product.</details>
+</li>
+<li><p>How do you make the grey seat appear only in the Grey chair's
+recipe?</p>
+<details><summary>Answer</summary>Enable Variants and set <i>Apply on Variants</i> = Grey on that BoM line (field <code>bom_product_template_attribute_value_ids</code>).</details>
+</li>
+<li><p>Which setting must be enabled to use work centers and work
+orders?</p>
+<details><summary>Answer</summary>Manufacturing settings, <b>Work Orders</b> (<code>group_mrp_routings</code>).</details>
+</li>
+<li><p>In Odoo 20.0, what makes a product be replenished by
+manufacturing?</p>
+<details><summary>Answer</summary>Having a BoM of type <i>Manufacture this product</i> in a warehouse with <i>Manufacture to Resupply</i>. The Manufacture route is a warehouse route; a reordering rule or MTO then triggers the MO.</details>
+</li>
+<li><p>Name the components of a manufactured product's cost with
+<code>mrp_account</code>.</p>
+<details><summary>Answer</summary>Consumed component costs + work order duration x work center cost per hour + extra unit cost (minus any by-product cost share).</details>
+</li>
+<li><p>What does the 3-step manufacturing option add compared to 1
+step?</p>
+<details><summary>Answer</summary>A picking from stock to <i>Pre-Production</i> before the MO, and a transfer from <i>Post-Production</i> back to stock after it.</details>
+</li>
+<li><p>A client wants a partner to assemble stools with Maple Seating's
+parts. Which module and BoM type?</p>
+<details><summary>Answer</summary><code>mrp_subcontracting</code> with BoM type <i>Subcontracting</i>, the partner in <i>Subcontractors</i>, and a vendor price on the product.</details>
+</li>
+</ol>
+<hr />
+<h2 id="repair-and-maintenance-in-brief">Repair and Maintenance in
+brief</h2>
+<h3 id="repair-repair">Repair (<code>repair</code>)</h3>
+<p>The <strong>Repair</strong> app (menu <em>Repairs</em>, model
+<code>repair.order</code>) handles fixing a product, usually a
+customer's. Example: a customer brings back an Ergo Chair with a broken
+gas lift.</p>
+<ul>
+<li>A repair order has states <em>New</em>, <em>Confirmed</em>,
+<em>Done</em>, <em>Cancelled</em>; buttons <em>Confirm Repair</em>,
+<em>End Repair</em>, <em>Quote</em>, <em>Invoice</em>.</li>
+<li>Parts lines have a type <em>Add</em>, <em>Remove</em> or
+<em>Recycle</em> (new gas lift added, broken one removed), and they move
+stock.</li>
+<li><em>Under Warranty</em> marks the repair as free; otherwise
+<em>Quote</em> creates a sales order (Repair depends on
+<code>sale_management</code>) used for invoicing.</li>
+<li>The product's lot/serial number links the repair to the original
+sale.</li>
+<li>Bridges exist: <code>mrp_repair</code>,
+<code>purchase_repair</code>, <code>pos_repair</code>.</li>
+</ul>
+<h3 id="maintenance-maintenance">Maintenance
+(<code>maintenance</code>)</h3>
+<p>The <strong>Maintenance</strong> app looks after <strong>your own
+equipment</strong>, not customers' products. Example: the pneumatic
+screwdriver on the Assembly Bench.</p>
+<ul>
+<li><strong>Equipment</strong> (<code>maintenance.equipment</code>)
+records machines and tools, by category and team.</li>
+<li><strong>Maintenance Requests</strong>
+(<code>maintenance.request</code>) are <em>Corrective</em> (something
+broke) or <em>Preventive</em> (scheduled), and can be <em>Recurrent</em>
+(<em>Repeat Every</em> n days/weeks/...).</li>
+<li>Requests move through stages: <em>New Request</em>, <em>In
+Progress</em>, <em>Repaired</em>, <em>Scrap</em>.</li>
+<li>Menus: Maintenance &gt; Maintenance &gt; Maintenance Requests;
+Maintenance &gt; Equipment; Configuration &gt; Maintenance Teams,
+Equipment Categories.</li>
+<li>Linking equipment to work centers and blocking work orders during
+maintenance needs <code>mrp_maintenance</code> <strong>(Enterprise
+only)</strong>.</li>
+</ul>
+<p><strong>Rule of thumb:</strong> customer's broken chair = Repair; our
+broken machine = Maintenance.</p>
+<hr />
+<h2 id="further-practice">Further practice</h2>
+<ul>
+<li>Odoo documentation, Manufacturing, Repair and Maintenance sections:
+<a
+href="https://www.odoo.com/documentation/master/applications.html">https://www.odoo.com/documentation/master/applications.html</a></li>
+<li>Odoo eLearning courses on Manufacturing: <a
+href="https://www.odoo.com/slides">https://www.odoo.com/slides</a></li>
+<li>Extend the exercises: add a by-product (enable <em>By-Products</em>,
+e.g. "Packaging foam" recovered at assembly with a cost share of 2%),
+switch the warehouse to 3-step manufacturing and follow the extra
+transfers, then set a reordering rule on Task Stool and run the
+scheduler.</li>
+<li>Read the code for the key flows:
+<code>addons/mrp/models/mrp_production.py</code>
+(<code>action_confirm</code>, <code>button_mark_done</code>),
+<code>addons/mrp/models/stock_rule.py</code>
+(<code>_run_manufacture</code>),
+<code>addons/mrp_account/models/mrp_production.py</code>
+(<code>_cal_price</code>).</li>
+<li>Next chapter: <a href="07-other-apps.html">07 - Other Apps</a>.</li>
+</ul>
+</body>
+</html>

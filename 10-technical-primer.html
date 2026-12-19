@@ -1,0 +1,988 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc 3.14" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>10 - Technical Primer for Consultants</title>
+  <style>
+    /* Default styles provided by pandoc.
+    ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+    */
+    html {
+      color: #1a1a1a;
+      color: light-dark(#1a1a1a, #fdfdfd);
+      background-color: #fdfdfd;
+      background-color: light-dark(#fdfdfd, #1a1a1a);
+      color-scheme: light dark;
+    }
+    body {
+      margin: 0 auto;
+      max-width: 36em;
+      padding-left: 50px;
+      padding-right: 50px;
+      padding-top: 50px;
+      padding-bottom: 50px;
+      hyphens: auto;
+      overflow-wrap: break-word;
+      text-rendering: optimizeLegibility;
+      font-kerning: normal;
+    }
+    @media (max-width: 600px) {
+      body {
+        font-size: 0.9em;
+        padding: 12px;
+      }
+      h1 {
+        font-size: 1.8em;
+      }
+    }
+    p {
+      margin: 1em 0;
+    }
+    a, a:visited {
+      color: inherit;
+    }
+    img {
+      max-width: 100%;
+    }
+    svg {
+      height: auto;
+      max-width: 100%;
+    }
+    h1, h2, h3, h4, h5, h6 {
+      margin-top: 1.4em;
+    }
+    h5, h6 {
+      font-size: 1em;
+      font-style: italic;
+    }
+    h6 {
+      font-weight: normal;
+    }
+    ol, ul {
+      padding-left: 1.7em;
+      margin-top: 1em;
+    }
+    li > ol, li > ul {
+      margin-top: 0;
+    }
+    blockquote {
+      margin: 1em 0 1em 1.7em;
+      padding-left: 1em;
+      border-left: 2px solid;
+      border-color: #e6e6e6;
+      border-color: light-dark(#e6e6e6, #4c4c4c);
+      color: #606060;
+      color: light-dark(#606060, #b6b6b6);
+    }
+    code {
+      white-space: pre-wrap;
+      font-family: Menlo, Monaco, Consolas, 'Lucida Console', monospace;
+      font-size: 85%;
+      margin: 0;
+      hyphens: manual;
+    }
+    pre {
+      margin: 1em 0;
+      overflow: auto;
+    }
+    pre code {
+      padding: 0;
+      overflow: visible;
+      overflow-wrap: normal;
+    }
+    .sourceCode {
+     background-color: transparent;
+     overflow: visible;
+    }
+    hr {
+      border: none;
+      border-top: 1px solid currentColor;
+      height: 1px;
+      margin: 1em 0;
+    }
+    table {
+      margin: 1em 0;
+      border-collapse: collapse;
+      width: 100%;
+      overflow-x: auto;
+      display: block;
+      font-variant-numeric: lining-nums tabular-nums;
+    }
+    table caption {
+      margin-bottom: 0.75em;
+    }
+    tbody {
+      margin-top: 0.5em;
+      border-top: 1px solid currentColor;
+      border-bottom: 1px solid currentColor;
+    }
+    th {
+      border-top: 1px solid currentColor;
+      padding: 0.25em 0.5em 0.25em 0.5em;
+    }
+    td {
+      padding: 0.125em 0.5em 0.25em 0.5em;
+    }
+    header {
+      margin-bottom: 4em;
+      text-align: center;
+    }
+    #TOC li {
+      list-style: none;
+    }
+    #TOC ul {
+      padding-left: 1.3em;
+    }
+    #TOC > ul {
+      padding-left: 0;
+    }
+    #TOC a:not(:hover) {
+      text-decoration: none;
+    }
+    span.smallcaps{font-variant: small-caps;}
+    em, em em em, em em em em em {
+      font-style: italic;
+    }
+    em em, em em em em {
+      font-style: normal;
+    }
+    div.columns{display: flex; gap: 1.5em;}
+    div.column{flex: auto;}
+    @media screen {
+    div.columns{gap: min(4vw, 1.5em);}
+    div.column{overflow-x: auto;}
+    }
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    /* The extra [class] is a hack that increases specificity enough to
+       override a similar rule in reveal.js */
+    ul.task-list[class]{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      font-size: inherit;
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1.6em;
+      vertical-align: middle;
+    }
+    /* CSS for syntax highlighting */
+    html { -webkit-text-size-adjust: 100%; }
+    pre > code.sourceCode { white-space: pre; position: relative; }
+    pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+    pre > code.sourceCode > span:empty { height: 1.2em; }
+    .sourceCode { overflow: visible; }
+    code.sourceCode > span { color: inherit; text-decoration: inherit; }
+    div.sourceCode { margin: 1em 0; }
+    pre.sourceCode { margin: 0; }
+    @media screen {
+    div.sourceCode { overflow: auto; }
+    }
+    @media print {
+    pre > code.sourceCode { white-space: pre-wrap; }
+    pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+    }
+    pre.numberSource code
+      { counter-reset: source-line 0; }
+    pre.numberSource code > span
+      { position: relative; left: -4em; counter-increment: source-line; }
+    pre.numberSource code > span > a:first-child::before
+      { content: counter(source-line);
+        position: relative; left: -1em; text-align: right; vertical-align: baseline;
+        border: none; display: inline-block;
+        -webkit-touch-callout: none; -webkit-user-select: none;
+        -khtml-user-select: none; -moz-user-select: none;
+        -ms-user-select: none; user-select: none;
+        padding: 0 4px; width: 4em;
+        color: #aaaaaa;
+      }
+    pre.numberSource { margin-left: 3em; border-left: 1px solid #aaaaaa;  padding-left: 4px; }
+    div.sourceCode
+      {   }
+    @media screen {
+    pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+    }
+    code span.al { color: #ff0000; font-weight: bold; } /* Alert */
+    code span.an { color: #60a0b0; font-weight: bold; font-style: italic; } /* Annotation */
+    code span.at { color: #7d9029; } /* Attribute */
+    code span.bn { color: #40a070; } /* BaseN */
+    code span.bu { color: #008000; } /* BuiltIn */
+    code span.cf { color: #007020; font-weight: bold; } /* ControlFlow */
+    code span.ch { color: #4070a0; } /* Char */
+    code span.cn { color: #880000; } /* Constant */
+    code span.co { color: #60a0b0; font-style: italic; } /* Comment */
+    code span.cv { color: #60a0b0; font-weight: bold; font-style: italic; } /* CommentVar */
+    code span.do { color: #ba2121; font-style: italic; } /* Documentation */
+    code span.dt { color: #902000; } /* DataType */
+    code span.dv { color: #40a070; } /* DecVal */
+    code span.er { color: #ff0000; font-weight: bold; } /* Error */
+    code span.ex { } /* Extension */
+    code span.fl { color: #40a070; } /* Float */
+    code span.fu { color: #06287e; } /* Function */
+    code span.im { color: #008000; font-weight: bold; } /* Import */
+    code span.in { color: #60a0b0; font-weight: bold; font-style: italic; } /* Information */
+    code span.kw { color: #007020; font-weight: bold; } /* Keyword */
+    code span.op { color: #666666; } /* Operator */
+    code span.ot { color: #007020; } /* Other */
+    code span.pp { color: #bc7a00; } /* Preprocessor */
+    code span.sc { color: #4070a0; } /* SpecialChar */
+    code span.ss { color: #bb6688; } /* SpecialString */
+    code span.st { color: #4070a0; } /* String */
+    code span.va { color: #19177c; } /* Variable */
+    code span.vs { color: #4070a0; } /* VerbatimString */
+    code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } /* Warning */
+    @media print {
+      html {
+        color-scheme: light only;
+      }
+      html, body, pre, code {
+        background-color: transparent;
+      }
+      body, a, a:visited, blockquote {
+        color: black;
+      }
+      pre, code {
+        padding: 0;
+      }
+      p, h2, h3 {
+        orphans: 3;
+        widows: 3;
+      }
+      h2, h3, h4 {
+        page-break-after: avoid;
+      }
+    }  </style>
+  <style>
+  :root{--fg:#1f2328;--muted:#59636e;--bg:#fff;--code:#f6f8fa;--border:#d1d9e0;--accent:#714b67}
+  @media (prefers-color-scheme:dark){:root{--fg:#e6edf3;--muted:#9198a1;--bg:#0d1117;--code:#161b22;--border:#30363d;--accent:#c39bd3}}
+  html{background:var(--bg);color:var(--fg)}
+  body{font:16px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif;max-width:980px;margin:0 auto;padding:2rem 1.5rem 4rem;background:var(--bg);color:var(--fg)}
+  header#title-block-header{display:none}
+  h1{color:var(--accent);border-bottom:2px solid var(--accent);padding-bottom:.3em}
+  h2{border-bottom:1px solid var(--border);padding-bottom:.25em;margin-top:2.2em}
+  h3{margin-top:1.6em}
+  a{color:var(--accent)}
+  code{font:0.88em ui-monospace,SFMono-Regular,Menlo,monospace;background:var(--code);padding:.15em .35em;border-radius:4px}
+  pre{background:var(--code);border:1px solid var(--border);border-radius:6px;padding:1em;overflow:auto;line-height:1.45}
+  pre code{background:none;padding:0}
+  table{border-collapse:collapse;width:100%;margin:1em 0;display:block;overflow-x:auto}
+  th,td{border:1px solid var(--border);padding:.45em .75em;text-align:left;vertical-align:top}
+  th{background:var(--code)}
+  blockquote{margin:1em 0;padding:.5em 1em;border-left:4px solid var(--accent);color:var(--muted);background:var(--code);border-radius:0 6px 6px 0}
+  blockquote p{margin:.4em 0}
+  nav#TOC{background:var(--code);border:1px solid var(--border);border-radius:6px;padding:.75em 1.25em;margin:1.5em 0}
+  nav#TOC>ul{margin:0;padding-left:1.1em}
+  nav#TOC ul ul{padding-left:1.2em}
+  nav#TOC::before{content:"Contents";font-weight:600;display:block;margin-bottom:.3em}
+  ul.task-list{list-style:none;padding-left:1em}
+  .docnav{font-size:.9em;margin-bottom:1.5em;color:var(--muted)}
+  .docnav a{margin-right:1em}
+  code span.co{color:var(--muted)}
+  </style>
+</head>
+<body>
+<div class="docnav"><a href="README.html"><b>Learning path</b></a><a href="01-erp-and-odoo-basics.html" title="ERP and Odoo Basics">01</a><a href="02-sales-crm.html" title="Sales and CRM">02</a><a href="03-purchase.html" title="Purchase">03</a><a href="04-inventory.html" title="Inventory">04</a><a href="05-accounting.html" title="Accounting and Invoicing">05</a><a href="06-manufacturing.html" title="Manufacturing">06</a><a href="07-other-apps.html" title="Other Apps">07</a><a href="08-configuration-toolkit.html" title="Configuration Toolkit">08</a><a href="09-implementation-methodology.html" title="Implementation Methodology">09</a><a href="10-technical-primer.html" title="Technical Primer for Consultants">10</a><a href="11-capstone-project.html" title="Capstone Project">11</a><a href="reference/ARCHITECTURE.html">Reference</a></div>
+<header id="title-block-header">
+<h1 class="title">10 - Technical Primer for Consultants</h1>
+</header>
+<nav id="TOC" role="doc-toc">
+<ul>
+<li><a href="#10---technical-primer-for-consultants"
+id="toc-10---technical-primer-for-consultants">10 - Technical Primer for
+Consultants</a>
+<ul>
+<li><a href="#what-you-will-learn" id="toc-what-you-will-learn">What you
+will learn</a></li>
+<li><a href="#1-why-a-consultant-needs-this"
+id="toc-1-why-a-consultant-needs-this">1. Why a consultant needs
+this</a></li>
+<li><a href="#2-how-business-ideas-become-code"
+id="toc-2-how-business-ideas-become-code">2. How business ideas become
+code</a></li>
+<li><a href="#3-exercise-talk-to-odoo-from-python"
+id="toc-3-exercise-talk-to-odoo-from-python">3. Exercise: talk to Odoo
+from Python</a></li>
+<li><a href="#4-exercise-build-your-first-module"
+id="toc-4-exercise-build-your-first-module">4. Exercise: build your
+first module</a></li>
+<li><a href="#5-beginner-mistakes-and-how-to-avoid-them"
+id="toc-5-beginner-mistakes-and-how-to-avoid-them">5. Beginner mistakes
+(and how to avoid them)</a></li>
+<li><a href="#6-when-to-customize-and-how-to-specify-it"
+id="toc-6-when-to-customize-and-how-to-specify-it">6. When to customize,
+and how to specify it</a></li>
+<li><a href="#7-going-deeper-optional"
+id="toc-7-going-deeper-optional">7. Going deeper (optional)</a></li>
+<li><a href="#8-self-check" id="toc-8-self-check">8. Self-check</a></li>
+</ul></li>
+</ul>
+</nav>
+<h1 id="10---technical-primer-for-consultants">10 - Technical Primer for
+Consultants</h1>
+<blockquote>
+<p>Consultant Path, chapter 10 of 11. Previous: <a
+href="09-implementation-methodology.html">09 - Implementation
+Methodology</a>. Next: <a href="11-capstone-project.html">11 - Capstone
+Project</a>. Back to the <a href="README.html">learning path</a>.</p>
+</blockquote>
+<h2 id="what-you-will-learn">What you will learn</h2>
+<ul>
+<li>Why a functional consultant needs basic technical literacy, even
+without coding.</li>
+<li>How business concepts map to code: modules, models, fields,
+views.</li>
+<li>How to explore data from the Odoo shell.</li>
+<li>How a small custom module is built, so you can write precise
+specifications for developers.</li>
+<li>When customization is justified, and how to specify it.</li>
+</ul>
+<h2 id="1-why-a-consultant-needs-this">1. Why a consultant needs
+this</h2>
+<p>You do not need to be a developer. But you will regularly:</p>
+<ul>
+<li>decide whether a requirement needs a developer (see the decision
+guide in <a href="08-configuration-toolkit.html">chapter 08</a>);</li>
+<li>write a <strong>specification</strong> a developer can implement
+without guessing;</li>
+<li>read error messages and logs during testing;</li>
+<li>estimate the upgrade cost of a customization.</li>
+</ul>
+<p>Understanding the basics below makes you much better at all four.
+Developers will also trust your specifications more.</p>
+<h2 id="2-how-business-ideas-become-code">2. How business ideas become
+code</h2>
+<p>If you know any web framework (Django, Rails, Laravel, Express +
+ORM), most of this will feel familiar.</p>
+<table>
+<thead>
+<tr>
+<th>Odoo term</th>
+<th>Programmer analogy</th>
+<th>Example</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Module</strong> (addon)</td>
+<td>A plugin / package</td>
+<td><code>addons/sale/</code>, <code>addons/stock/</code></td>
+</tr>
+<tr>
+<td><strong>Model</strong></td>
+<td>A class mapped to a table (ORM)</td>
+<td><code>class SaleOrder(models.Model): _name = 'sale.order'</code>
+-&gt; table <code>sale_order</code></td>
+</tr>
+<tr>
+<td><strong>Record</strong></td>
+<td>One row / one object</td>
+<td>the sales order <em>S00042</em></td>
+</tr>
+<tr>
+<td><strong>Recordset</strong></td>
+<td>A list of records you can act on all at once</td>
+<td><code>orders = env['sale.order'].search([...])</code></td>
+</tr>
+<tr>
+<td><strong>Field</strong></td>
+<td>A column / attribute</td>
+<td><code>partner_id = fields.Many2one('res.partner')</code></td>
+</tr>
+<tr>
+<td><strong>Many2one / One2many / Many2many</strong></td>
+<td>Foreign key / reverse FK / join table</td>
+<td>order -&gt; customer, order -&gt; lines, product &lt;-&gt; tags</td>
+</tr>
+<tr>
+<td><strong>Domain</strong></td>
+<td>A <code>WHERE</code> clause written as a Python list</td>
+<td><code>[('state', '=', 'sale'), ('amount_total', '&gt;', 1000)]</code></td>
+</tr>
+<tr>
+<td><strong>View</strong></td>
+<td>A UI template described in XML</td>
+<td>form view, list view, kanban, search</td>
+</tr>
+<tr>
+<td><strong>Action</strong></td>
+<td>"What happens when you click": open a list, run code...</td>
+<td><code>ir.actions.act_window</code></td>
+</tr>
+<tr>
+<td><strong>Menu</strong></td>
+<td>An entry in the app menu that triggers an action</td>
+<td><code>&lt;menuitem .../&gt;</code></td>
+</tr>
+<tr>
+<td><strong>XML id</strong></td>
+<td>A stable name for a record shipped by a module</td>
+<td><code>base.main_company</code>, <code>sale.action_orders</code></td>
+</tr>
+<tr>
+<td><strong>Inheritance</strong> (<code>_inherit</code>)</td>
+<td>Monkey-patching a class <em>properly</em>: add fields or override
+methods of another module's model</td>
+<td><code>sale_stock</code> adds delivery info to
+<code>sale.order</code></td>
+</tr>
+<tr>
+<td><strong>Environment</strong> (<code>env</code>)</td>
+<td>The current user, language, company and DB cursor</td>
+<td><code>self.env.user</code>,
+<code>self.env['res.partner']</code></td>
+</tr>
+</tbody>
+</table>
+<p>The single most important idea: <strong>modules extend each
+other</strong>. The <code>sale</code> module defines
+<code>sale.order</code>. The <code>sale_stock</code> module
+<em>inherits</em> it and adds "create a delivery when confirmed". The
+<code>sale_management</code> module adds quotation templates. In the
+database there is still only one <code>sale_order</code> table and one
+<code>SaleOrder</code> class, assembled from all installed modules. That
+is why reading Odoo code often means jumping between modules.</p>
+<p>A tiny taste of the ORM:</p>
+<div class="sourceCode" id="cb1"><pre
+class="sourceCode python"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> odoo <span class="im">import</span> Command</span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a>partners <span class="op">=</span> env[<span class="st">&#39;res.partner&#39;</span>].search([(<span class="st">&#39;is_company&#39;</span>, <span class="st">&#39;=&#39;</span>, <span class="va">True</span>)], limit<span class="op">=</span><span class="dv">5</span>)</span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> partner <span class="kw">in</span> partners:</span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(partner.name, partner.country_id.name)   <span class="co"># follow a Many2one like an attribute</span></span>
+<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a>order <span class="op">=</span> env[<span class="st">&#39;sale.order&#39;</span>].create({</span>
+<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a>    <span class="st">&#39;partner_id&#39;</span>: partners[<span class="dv">0</span>].<span class="bu">id</span>,</span>
+<span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a>    <span class="st">&#39;order_line&#39;</span>: [Command.create({<span class="st">&#39;product_id&#39;</span>: <span class="dv">1</span>, <span class="st">&#39;product_uom_qty&#39;</span>: <span class="dv">3</span>})],</span>
+<span id="cb1-10"><a href="#cb1-10" aria-hidden="true" tabindex="-1"></a>})</span>
+<span id="cb1-11"><a href="#cb1-11" aria-hidden="true" tabindex="-1"></a>order.action_confirm()                              <span class="co"># business methods live on the model</span></span></code></pre></div>
+<h2 id="3-exercise-talk-to-odoo-from-python">3. Exercise: talk to Odoo
+from Python</h2>
+<p>The <strong>Odoo shell</strong> is a Python prompt connected to your
+database, with <code>env</code> (and <code>self</code> = the admin user)
+ready to use. It is the fastest way to learn the ORM.</p>
+<div class="sourceCode" id="cb2"><pre class="sourceCode sh"><code class="sourceCode bash"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="ex">./odoo-bin</span> shell <span class="at">-d</span> consult</span></code></pre></div>
+<p>Try these one at a time and look at the results:</p>
+<div class="sourceCode" id="cb3"><pre
+class="sourceCode python"><code class="sourceCode python"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="op">&gt;&gt;&gt;</span> env.user.name</span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a><span class="op">&gt;&gt;&gt;</span> orders <span class="op">=</span> env[<span class="st">&#39;sale.order&#39;</span>].search([], order<span class="op">=</span><span class="st">&#39;id desc&#39;</span>, limit<span class="op">=</span><span class="dv">3</span>)</span>
+<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a><span class="op">&gt;&gt;&gt;</span> orders.mapped(<span class="st">&#39;name&#39;</span>)</span>
+<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a><span class="op">&gt;&gt;&gt;</span> order <span class="op">=</span> orders[<span class="dv">0</span>]</span>
+<span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1"></a><span class="op">&gt;&gt;&gt;</span> order.partner_id.name, order.amount_total, order.state</span>
+<span id="cb3-6"><a href="#cb3-6" aria-hidden="true" tabindex="-1"></a><span class="op">&gt;&gt;&gt;</span> <span class="cf">for</span> line <span class="kw">in</span> order.order_line:</span>
+<span id="cb3-7"><a href="#cb3-7" aria-hidden="true" tabindex="-1"></a>...     <span class="bu">print</span>(line.product_id.display_name, line.product_uom_qty, line.qty_delivered)</span>
+<span id="cb3-8"><a href="#cb3-8" aria-hidden="true" tabindex="-1"></a><span class="op">&gt;&gt;&gt;</span> order.picking_ids          <span class="co"># deliveries (field added by sale_stock)</span></span>
+<span id="cb3-9"><a href="#cb3-9" aria-hidden="true" tabindex="-1"></a><span class="op">&gt;&gt;&gt;</span> order.invoice_ids          <span class="co"># invoices (field added by sale)</span></span>
+<span id="cb3-10"><a href="#cb3-10" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-11"><a href="#cb3-11" aria-hidden="true" tabindex="-1"></a><span class="op">&gt;&gt;&gt;</span> env[<span class="st">&#39;stock.quant&#39;</span>].search([(<span class="st">&#39;product_id&#39;</span>, <span class="st">&#39;=&#39;</span>, order.order_line[<span class="dv">0</span>].product_id.<span class="bu">id</span>)]).mapped(</span>
+<span id="cb3-12"><a href="#cb3-12" aria-hidden="true" tabindex="-1"></a>...     <span class="kw">lambda</span> q: (q.location_id.complete_name, q.quantity))</span>
+<span id="cb3-13"><a href="#cb3-13" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-14"><a href="#cb3-14" aria-hidden="true" tabindex="-1"></a><span class="op">&gt;&gt;&gt;</span> env[<span class="st">&#39;res.partner&#39;</span>].search_count([(<span class="st">&#39;customer_rank&#39;</span>, <span class="st">&#39;&gt;&#39;</span>, <span class="dv">0</span>)])</span></code></pre></div>
+<p>Changes made in the shell are <strong>not saved</strong> unless you
+call <code>env.cr.commit()</code>. That is good for experiments: quit
+with <code>Ctrl+D</code> and nothing changed.</p>
+<p>Find where a field comes from:</p>
+<div class="sourceCode" id="cb4"><pre class="sourceCode sh"><code class="sourceCode bash"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="fu">grep</span> <span class="at">-rn</span> <span class="st">&quot;qty_delivered = fields&quot;</span> addons/</span></code></pre></div>
+<h2 id="4-exercise-build-your-first-module">4. Exercise: build your
+first module</h2>
+<p>Goal: a tiny <strong>Equipment Loan</strong> app that tracks which
+contact borrowed which laptop or projector. You will create a new model,
+its screens, a menu, access rights, and you will <strong>extend</strong>
+the existing Contact form.</p>
+<h3 id="where-to-put-it">Where to put it</h3>
+<p>Never put your own code inside <code>addons/</code> of this
+repository. Create a separate folder next to it:</p>
+<pre><code>~/odoo-dev/
+  odoo/                    &lt;- this repository
+  my-addons/
+    equipment_loan/        &lt;- your module</code></pre>
+<h3 id="the-files">The files</h3>
+<p>A complete copy of this module, test included, is in
+<code>doc/onboarding/examples/equipment_loan/</code>. You can copy that
+folder into <code>my-addons/</code> instead of typing the files.</p>
+<pre><code>equipment_loan/
+├── __init__.py
+├── __manifest__.py
+├── models/
+│   ├── __init__.py
+│   ├── office_equipment.py
+│   └── res_partner.py
+├── security/
+│   └── ir.access.csv
+└── views/
+    ├── office_equipment_views.xml
+    ├── res_partner_views.xml
+    └── equipment_loan_menus.xml</code></pre>
+<blockquote>
+<p><code>./odoo-bin scaffold equipment_loan ../my-addons</code>
+generates a skeleton, but its security file still uses the old
+<code>ir.model.access.csv</code> format, which this version replaced.
+Use the files below instead.</p>
+</blockquote>
+<p><strong><code>__manifest__.py</code></strong> - the module's ID card.
+<code>depends</code> lists modules that must be installed first;
+<code>data</code> lists the files to load, <strong>in
+order</strong>.</p>
+<div class="sourceCode" id="cb7"><pre
+class="sourceCode python"><code class="sourceCode python"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a>{</span>
+<span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a>    <span class="st">&#39;name&#39;</span>: <span class="st">&quot;Equipment Loan&quot;</span>,</span>
+<span id="cb7-3"><a href="#cb7-3" aria-hidden="true" tabindex="-1"></a>    <span class="st">&#39;version&#39;</span>: <span class="st">&#39;1.0&#39;</span>,</span>
+<span id="cb7-4"><a href="#cb7-4" aria-hidden="true" tabindex="-1"></a>    <span class="st">&#39;summary&#39;</span>: <span class="st">&quot;Track which contact borrowed which piece of office equipment&quot;</span>,</span>
+<span id="cb7-5"><a href="#cb7-5" aria-hidden="true" tabindex="-1"></a>    <span class="st">&#39;depends&#39;</span>: [<span class="st">&#39;base&#39;</span>],</span>
+<span id="cb7-6"><a href="#cb7-6" aria-hidden="true" tabindex="-1"></a>    <span class="st">&#39;data&#39;</span>: [</span>
+<span id="cb7-7"><a href="#cb7-7" aria-hidden="true" tabindex="-1"></a>        <span class="st">&#39;security/ir.access.csv&#39;</span>,</span>
+<span id="cb7-8"><a href="#cb7-8" aria-hidden="true" tabindex="-1"></a>        <span class="st">&#39;views/office_equipment_views.xml&#39;</span>,</span>
+<span id="cb7-9"><a href="#cb7-9" aria-hidden="true" tabindex="-1"></a>        <span class="st">&#39;views/res_partner_views.xml&#39;</span>,</span>
+<span id="cb7-10"><a href="#cb7-10" aria-hidden="true" tabindex="-1"></a>        <span class="st">&#39;views/equipment_loan_menus.xml&#39;</span>,</span>
+<span id="cb7-11"><a href="#cb7-11" aria-hidden="true" tabindex="-1"></a>    ],</span>
+<span id="cb7-12"><a href="#cb7-12" aria-hidden="true" tabindex="-1"></a>    <span class="st">&#39;application&#39;</span>: <span class="va">True</span>,</span>
+<span id="cb7-13"><a href="#cb7-13" aria-hidden="true" tabindex="-1"></a>    <span class="st">&#39;license&#39;</span>: <span class="st">&#39;LGPL-3&#39;</span>,</span>
+<span id="cb7-14"><a href="#cb7-14" aria-hidden="true" tabindex="-1"></a>}</span></code></pre></div>
+<p><strong><code>__init__.py</code></strong> and
+<strong><code>models/__init__.py</code></strong> - plain Python imports
+so the model files get loaded.</p>
+<div class="sourceCode" id="cb8"><pre
+class="sourceCode python"><code class="sourceCode python"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a><span class="co"># equipment_loan/__init__.py</span></span>
+<span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> . <span class="im">import</span> models</span></code></pre></div>
+<div class="sourceCode" id="cb9"><pre
+class="sourceCode python"><code class="sourceCode python"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a><span class="co"># equipment_loan/models/__init__.py</span></span>
+<span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> . <span class="im">import</span> office_equipment</span>
+<span id="cb9-3"><a href="#cb9-3" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> . <span class="im">import</span> res_partner</span></code></pre></div>
+<p><strong><code>models/office_equipment.py</code></strong> - a
+<strong>new model</strong>. Each field becomes a column in table
+<code>office_equipment</code>, created automatically.</p>
+<div class="sourceCode" id="cb10"><pre
+class="sourceCode python"><code class="sourceCode python"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> odoo <span class="im">import</span> api, fields, models</span>
+<span id="cb10-2"><a href="#cb10-2" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> odoo.exceptions <span class="im">import</span> UserError</span>
+<span id="cb10-3"><a href="#cb10-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-4"><a href="#cb10-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-5"><a href="#cb10-5" aria-hidden="true" tabindex="-1"></a><span class="kw">class</span> OfficeEquipment(models.Model):</span>
+<span id="cb10-6"><a href="#cb10-6" aria-hidden="true" tabindex="-1"></a>    _name <span class="op">=</span> <span class="st">&#39;office.equipment&#39;</span></span>
+<span id="cb10-7"><a href="#cb10-7" aria-hidden="true" tabindex="-1"></a>    _description <span class="op">=</span> <span class="st">&quot;Office Equipment&quot;</span></span>
+<span id="cb10-8"><a href="#cb10-8" aria-hidden="true" tabindex="-1"></a>    _order <span class="op">=</span> <span class="st">&#39;name, id&#39;</span></span>
+<span id="cb10-9"><a href="#cb10-9" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-10"><a href="#cb10-10" aria-hidden="true" tabindex="-1"></a>    name <span class="op">=</span> fields.Char(required<span class="op">=</span><span class="va">True</span>)</span>
+<span id="cb10-11"><a href="#cb10-11" aria-hidden="true" tabindex="-1"></a>    serial_number <span class="op">=</span> fields.Char()</span>
+<span id="cb10-12"><a href="#cb10-12" aria-hidden="true" tabindex="-1"></a>    purchase_price <span class="op">=</span> fields.Float()</span>
+<span id="cb10-13"><a href="#cb10-13" aria-hidden="true" tabindex="-1"></a>    state <span class="op">=</span> fields.Selection(</span>
+<span id="cb10-14"><a href="#cb10-14" aria-hidden="true" tabindex="-1"></a>        [(<span class="st">&#39;available&#39;</span>, <span class="st">&quot;Available&quot;</span>), (<span class="st">&#39;lent&#39;</span>, <span class="st">&quot;Lent&quot;</span>)],</span>
+<span id="cb10-15"><a href="#cb10-15" aria-hidden="true" tabindex="-1"></a>        default<span class="op">=</span><span class="st">&#39;available&#39;</span>,</span>
+<span id="cb10-16"><a href="#cb10-16" aria-hidden="true" tabindex="-1"></a>        required<span class="op">=</span><span class="va">True</span>,</span>
+<span id="cb10-17"><a href="#cb10-17" aria-hidden="true" tabindex="-1"></a>    )</span>
+<span id="cb10-18"><a href="#cb10-18" aria-hidden="true" tabindex="-1"></a>    borrower_id <span class="op">=</span> fields.Many2one(<span class="st">&#39;res.partner&#39;</span>, string<span class="op">=</span><span class="st">&quot;Borrower&quot;</span>)</span>
+<span id="cb10-19"><a href="#cb10-19" aria-hidden="true" tabindex="-1"></a>    loan_date <span class="op">=</span> fields.Date()</span>
+<span id="cb10-20"><a href="#cb10-20" aria-hidden="true" tabindex="-1"></a>    days_on_loan <span class="op">=</span> fields.Integer(compute<span class="op">=</span><span class="st">&#39;_compute_days_on_loan&#39;</span>)</span>
+<span id="cb10-21"><a href="#cb10-21" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-22"><a href="#cb10-22" aria-hidden="true" tabindex="-1"></a>    <span class="at">@api.depends</span>(<span class="st">&#39;loan_date&#39;</span>)</span>
+<span id="cb10-23"><a href="#cb10-23" aria-hidden="true" tabindex="-1"></a>    <span class="kw">def</span> _compute_days_on_loan(<span class="va">self</span>):</span>
+<span id="cb10-24"><a href="#cb10-24" aria-hidden="true" tabindex="-1"></a>        today <span class="op">=</span> fields.Date.context_today(<span class="va">self</span>)</span>
+<span id="cb10-25"><a href="#cb10-25" aria-hidden="true" tabindex="-1"></a>        <span class="cf">for</span> equipment <span class="kw">in</span> <span class="va">self</span>:</span>
+<span id="cb10-26"><a href="#cb10-26" aria-hidden="true" tabindex="-1"></a>            <span class="cf">if</span> equipment.loan_date:</span>
+<span id="cb10-27"><a href="#cb10-27" aria-hidden="true" tabindex="-1"></a>                equipment.days_on_loan <span class="op">=</span> (today <span class="op">-</span> equipment.loan_date).days</span>
+<span id="cb10-28"><a href="#cb10-28" aria-hidden="true" tabindex="-1"></a>            <span class="cf">else</span>:</span>
+<span id="cb10-29"><a href="#cb10-29" aria-hidden="true" tabindex="-1"></a>                equipment.days_on_loan <span class="op">=</span> <span class="dv">0</span></span>
+<span id="cb10-30"><a href="#cb10-30" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-31"><a href="#cb10-31" aria-hidden="true" tabindex="-1"></a>    <span class="kw">def</span> action_lend(<span class="va">self</span>):</span>
+<span id="cb10-32"><a href="#cb10-32" aria-hidden="true" tabindex="-1"></a>        <span class="cf">for</span> equipment <span class="kw">in</span> <span class="va">self</span>:</span>
+<span id="cb10-33"><a href="#cb10-33" aria-hidden="true" tabindex="-1"></a>            <span class="cf">if</span> <span class="kw">not</span> equipment.borrower_id:</span>
+<span id="cb10-34"><a href="#cb10-34" aria-hidden="true" tabindex="-1"></a>                <span class="cf">raise</span> UserError(<span class="va">self</span>.env._(<span class="st">&quot;Choose a borrower before lending </span><span class="sc">%s</span><span class="st">.&quot;</span>, equipment.name))</span>
+<span id="cb10-35"><a href="#cb10-35" aria-hidden="true" tabindex="-1"></a>        <span class="va">self</span>.write({<span class="st">&#39;state&#39;</span>: <span class="st">&#39;lent&#39;</span>, <span class="st">&#39;loan_date&#39;</span>: fields.Date.context_today(<span class="va">self</span>)})</span>
+<span id="cb10-36"><a href="#cb10-36" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-37"><a href="#cb10-37" aria-hidden="true" tabindex="-1"></a>    <span class="kw">def</span> action_return(<span class="va">self</span>):</span>
+<span id="cb10-38"><a href="#cb10-38" aria-hidden="true" tabindex="-1"></a>        <span class="va">self</span>.write({<span class="st">&#39;state&#39;</span>: <span class="st">&#39;available&#39;</span>, <span class="st">&#39;borrower_id&#39;</span>: <span class="va">False</span>, <span class="st">&#39;loan_date&#39;</span>: <span class="va">False</span>})</span></code></pre></div>
+<p>Things to notice:</p>
+<ul>
+<li><code>self</code> is a <strong>recordset</strong> (possibly many
+records), so methods loop with <code>for equipment in self</code>.</li>
+<li><code>days_on_loan</code> is a <strong>computed field</strong>: not
+stored, recalculated when read.</li>
+<li><code>UserError</code> shows a friendly error dialog to the user and
+cancels the whole operation (the database transaction is rolled
+back).</li>
+<li><code>action_lend</code> / <code>action_return</code> will be called
+by buttons.</li>
+</ul>
+<p><strong><code>models/res_partner.py</code></strong> -
+<strong>extending an existing model</strong>. No <code>_name</code>,
+only <code>_inherit</code>: we add a field to the Contacts model defined
+in <code>base</code>.</p>
+<div class="sourceCode" id="cb11"><pre
+class="sourceCode python"><code class="sourceCode python"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> odoo <span class="im">import</span> fields, models</span>
+<span id="cb11-2"><a href="#cb11-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb11-3"><a href="#cb11-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb11-4"><a href="#cb11-4" aria-hidden="true" tabindex="-1"></a><span class="kw">class</span> ResPartner(models.Model):</span>
+<span id="cb11-5"><a href="#cb11-5" aria-hidden="true" tabindex="-1"></a>    _inherit <span class="op">=</span> <span class="st">&#39;res.partner&#39;</span></span>
+<span id="cb11-6"><a href="#cb11-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb11-7"><a href="#cb11-7" aria-hidden="true" tabindex="-1"></a>    equipment_ids <span class="op">=</span> fields.One2many(<span class="st">&#39;office.equipment&#39;</span>, <span class="st">&#39;borrower_id&#39;</span>, string<span class="op">=</span><span class="st">&quot;Borrowed Equipment&quot;</span>)</span></code></pre></div>
+<p>A <code>One2many</code> stores nothing itself: it is the "reverse" of
+the <code>borrower_id</code> Many2one.</p>
+<p><strong><code>security/ir.access.csv</code></strong> - who may do
+what. <strong>Without this, nobody can see your model</strong> (Odoo
+denies by default).</p>
+<div class="sourceCode" id="cb12"><pre
+class="sourceCode csv"><code class="sourceCode csv"><span id="cb12-1"><a href="#cb12-1" aria-hidden="true" tabindex="-1"></a>id,<span class="va">name,</span><span class="st">model_id,</span><span class="bu">group_id/id,</span><span class="pp">operation,</span><span class="ch">domain</span></span>
+<span id="cb12-2"><a href="#cb12-2" aria-hidden="true" tabindex="-1"></a>access_office_equipment_user,<span class="va">office.equipment.user,</span><span class="st">office.equipment,</span><span class="bu">base.group_user,</span><span class="pp">crud,</span></span></code></pre></div>
+<p>This grants internal users (<code>base.group_user</code>)
+<strong>c</strong>reate, <strong>r</strong>ead, <strong>u</strong>pdate,
+<strong>d</strong>elete on <code>office.equipment</code>.</p>
+<p><strong><code>views/office_equipment_views.xml</code></strong> - the
+screens. Each <code>&lt;record&gt;</code> creates a row in the database
+(an <code>ir.ui.view</code> or an action) with a stable XML id.</p>
+<div class="sourceCode" id="cb13"><pre
+class="sourceCode xml"><code class="sourceCode xml"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1"></a><span class="fu">&lt;?xml</span> <span class="ot">version=</span><span class="st">&quot;1.0&quot;</span> <span class="ot">encoding=</span><span class="st">&quot;utf-8&quot;</span><span class="fu">?&gt;</span></span>
+<span id="cb13-2"><a href="#cb13-2" aria-hidden="true" tabindex="-1"></a>&lt;<span class="kw">odoo</span>&gt;</span>
+<span id="cb13-3"><a href="#cb13-3" aria-hidden="true" tabindex="-1"></a>    &lt;<span class="kw">record</span> <span class="ot">id=</span><span class="st">&quot;office_equipment_view_list&quot;</span> <span class="ot">model=</span><span class="st">&quot;ir.ui.view&quot;</span>&gt;</span>
+<span id="cb13-4"><a href="#cb13-4" aria-hidden="true" tabindex="-1"></a>        &lt;<span class="kw">field</span> <span class="ot">name=</span><span class="st">&quot;name&quot;</span>&gt;office.equipment.list&lt;/<span class="kw">field</span>&gt;</span>
+<span id="cb13-5"><a href="#cb13-5" aria-hidden="true" tabindex="-1"></a>        &lt;<span class="kw">field</span> <span class="ot">name=</span><span class="st">&quot;model&quot;</span>&gt;office.equipment&lt;/<span class="kw">field</span>&gt;</span>
+<span id="cb13-6"><a href="#cb13-6" aria-hidden="true" tabindex="-1"></a>        &lt;<span class="kw">field</span> <span class="ot">name=</span><span class="st">&quot;arch&quot;</span> <span class="ot">type=</span><span class="st">&quot;xml&quot;</span>&gt;</span>
+<span id="cb13-7"><a href="#cb13-7" aria-hidden="true" tabindex="-1"></a>            &lt;<span class="kw">list</span> <span class="ot">decoration-muted=</span><span class="st">&quot;state == &#39;available&#39;&quot;</span>&gt;</span>
+<span id="cb13-8"><a href="#cb13-8" aria-hidden="true" tabindex="-1"></a>                &lt;<span class="kw">field</span> <span class="ot">name=</span><span class="st">&quot;name&quot;</span>/&gt;</span>
+<span id="cb13-9"><a href="#cb13-9" aria-hidden="true" tabindex="-1"></a>                &lt;<span class="kw">field</span> <span class="ot">name=</span><span class="st">&quot;serial_number&quot;</span>/&gt;</span>
+<span id="cb13-10"><a href="#cb13-10" aria-hidden="true" tabindex="-1"></a>                &lt;<span class="kw">field</span> <span class="ot">name=</span><span class="st">&quot;borrower_id&quot;</span>/&gt;</span>
+<span id="cb13-11"><a href="#cb13-11" aria-hidden="true" tabindex="-1"></a>                &lt;<span class="kw">field</span> <span class="ot">name=</span><span class="st">&quot;loan_date&quot;</span>/&gt;</span>
+<span id="cb13-12"><a href="#cb13-12" aria-hidden="true" tabindex="-1"></a>                &lt;<span class="kw">field</span> <span class="ot">name=</span><span class="st">&quot;state&quot;</span>/&gt;</span>
+<span id="cb13-13"><a href="#cb13-13" aria-hidden="true" tabindex="-1"></a>            &lt;/<span class="kw">list</span>&gt;</span>
+<span id="cb13-14"><a href="#cb13-14" aria-hidden="true" tabindex="-1"></a>        &lt;/<span class="kw">field</span>&gt;</span>
+<span id="cb13-15"><a href="#cb13-15" aria-hidden="true" tabindex="-1"></a>    &lt;/<span class="kw">record</span>&gt;</span>
+<span id="cb13-16"><a href="#cb13-16" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb13-17"><a href="#cb13-17" aria-hidden="true" tabindex="-1"></a>    &lt;<span class="kw">record</span> <span class="ot">id=</span><span class="st">&quot;office_equipment_view_form&quot;</span> <span class="ot">model=</span><span class="st">&quot;ir.ui.view&quot;</span>&gt;</span>
+<span id="cb13-18"><a href="#cb13-18" aria-hidden="true" tabindex="-1"></a>        &lt;<span class="kw">field</span> <span class="ot">name=</span><span class="st">&quot;name&quot;</span>&gt;office.equipment.form&lt;/<span class="kw">field</span>&gt;</span>
+<span id="cb13-19"><a href="#cb13-19" aria-hidden="true" tabindex="-1"></a>        &lt;<span class="kw">field</span> <span class="ot">name=</span><span class="st">&quot;model&quot;</span>&gt;office.equipment&lt;/<span class="kw">field</span>&gt;</span>
+<span id="cb13-20"><a href="#cb13-20" aria-hidden="true" tabindex="-1"></a>        &lt;<span class="kw">field</span> <span class="ot">name=</span><span class="st">&quot;arch&quot;</span> <span class="ot">type=</span><span class="st">&quot;xml&quot;</span>&gt;</span>
+<span id="cb13-21"><a href="#cb13-21" aria-hidden="true" tabindex="-1"></a>            &lt;<span class="kw">form</span>&gt;</span>
+<span id="cb13-22"><a href="#cb13-22" aria-hidden="true" tabindex="-1"></a>                &lt;<span class="kw">header</span>&gt;</span>
+<span id="cb13-23"><a href="#cb13-23" aria-hidden="true" tabindex="-1"></a>                    &lt;<span class="kw">button</span> <span class="ot">name=</span><span class="st">&quot;action_lend&quot;</span> <span class="ot">string=</span><span class="st">&quot;Lend&quot;</span> <span class="ot">type=</span><span class="st">&quot;object&quot;</span> <span class="ot">class=</span><span class="st">&quot;btn-primary&quot;</span></span>
+<span id="cb13-24"><a href="#cb13-24" aria-hidden="true" tabindex="-1"></a>                            <span class="ot">invisible=</span><span class="st">&quot;state != &#39;available&#39;&quot;</span>/&gt;</span>
+<span id="cb13-25"><a href="#cb13-25" aria-hidden="true" tabindex="-1"></a>                    &lt;<span class="kw">button</span> <span class="ot">name=</span><span class="st">&quot;action_return&quot;</span> <span class="ot">string=</span><span class="st">&quot;Return&quot;</span> <span class="ot">type=</span><span class="st">&quot;object&quot;</span></span>
+<span id="cb13-26"><a href="#cb13-26" aria-hidden="true" tabindex="-1"></a>                            <span class="ot">invisible=</span><span class="st">&quot;state != &#39;lent&#39;&quot;</span>/&gt;</span>
+<span id="cb13-27"><a href="#cb13-27" aria-hidden="true" tabindex="-1"></a>                    &lt;<span class="kw">field</span> <span class="ot">name=</span><span class="st">&quot;state&quot;</span> <span class="ot">widget=</span><span class="st">&quot;statusbar&quot;</span>/&gt;</span>
+<span id="cb13-28"><a href="#cb13-28" aria-hidden="true" tabindex="-1"></a>                &lt;/<span class="kw">header</span>&gt;</span>
+<span id="cb13-29"><a href="#cb13-29" aria-hidden="true" tabindex="-1"></a>                &lt;<span class="kw">sheet</span>&gt;</span>
+<span id="cb13-30"><a href="#cb13-30" aria-hidden="true" tabindex="-1"></a>                    &lt;<span class="kw">group</span>&gt;</span>
+<span id="cb13-31"><a href="#cb13-31" aria-hidden="true" tabindex="-1"></a>                        &lt;<span class="kw">group</span>&gt;</span>
+<span id="cb13-32"><a href="#cb13-32" aria-hidden="true" tabindex="-1"></a>                            &lt;<span class="kw">field</span> <span class="ot">name=</span><span class="st">&quot;name&quot;</span>/&gt;</span>
+<span id="cb13-33"><a href="#cb13-33" aria-hidden="true" tabindex="-1"></a>                            &lt;<span class="kw">field</span> <span class="ot">name=</span><span class="st">&quot;serial_number&quot;</span>/&gt;</span>
+<span id="cb13-34"><a href="#cb13-34" aria-hidden="true" tabindex="-1"></a>                            &lt;<span class="kw">field</span> <span class="ot">name=</span><span class="st">&quot;purchase_price&quot;</span>/&gt;</span>
+<span id="cb13-35"><a href="#cb13-35" aria-hidden="true" tabindex="-1"></a>                        &lt;/<span class="kw">group</span>&gt;</span>
+<span id="cb13-36"><a href="#cb13-36" aria-hidden="true" tabindex="-1"></a>                        &lt;<span class="kw">group</span>&gt;</span>
+<span id="cb13-37"><a href="#cb13-37" aria-hidden="true" tabindex="-1"></a>                            &lt;<span class="kw">field</span> <span class="ot">name=</span><span class="st">&quot;borrower_id&quot;</span> <span class="ot">readonly=</span><span class="st">&quot;state == &#39;lent&#39;&quot;</span>/&gt;</span>
+<span id="cb13-38"><a href="#cb13-38" aria-hidden="true" tabindex="-1"></a>                            &lt;<span class="kw">field</span> <span class="ot">name=</span><span class="st">&quot;loan_date&quot;</span> <span class="ot">readonly=</span><span class="st">&quot;1&quot;</span>/&gt;</span>
+<span id="cb13-39"><a href="#cb13-39" aria-hidden="true" tabindex="-1"></a>                            &lt;<span class="kw">field</span> <span class="ot">name=</span><span class="st">&quot;days_on_loan&quot;</span> <span class="ot">invisible=</span><span class="st">&quot;state != &#39;lent&#39;&quot;</span>/&gt;</span>
+<span id="cb13-40"><a href="#cb13-40" aria-hidden="true" tabindex="-1"></a>                        &lt;/<span class="kw">group</span>&gt;</span>
+<span id="cb13-41"><a href="#cb13-41" aria-hidden="true" tabindex="-1"></a>                    &lt;/<span class="kw">group</span>&gt;</span>
+<span id="cb13-42"><a href="#cb13-42" aria-hidden="true" tabindex="-1"></a>                &lt;/<span class="kw">sheet</span>&gt;</span>
+<span id="cb13-43"><a href="#cb13-43" aria-hidden="true" tabindex="-1"></a>            &lt;/<span class="kw">form</span>&gt;</span>
+<span id="cb13-44"><a href="#cb13-44" aria-hidden="true" tabindex="-1"></a>        &lt;/<span class="kw">field</span>&gt;</span>
+<span id="cb13-45"><a href="#cb13-45" aria-hidden="true" tabindex="-1"></a>    &lt;/<span class="kw">record</span>&gt;</span>
+<span id="cb13-46"><a href="#cb13-46" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb13-47"><a href="#cb13-47" aria-hidden="true" tabindex="-1"></a>    &lt;<span class="kw">record</span> <span class="ot">id=</span><span class="st">&quot;office_equipment_view_search&quot;</span> <span class="ot">model=</span><span class="st">&quot;ir.ui.view&quot;</span>&gt;</span>
+<span id="cb13-48"><a href="#cb13-48" aria-hidden="true" tabindex="-1"></a>        &lt;<span class="kw">field</span> <span class="ot">name=</span><span class="st">&quot;name&quot;</span>&gt;office.equipment.search&lt;/<span class="kw">field</span>&gt;</span>
+<span id="cb13-49"><a href="#cb13-49" aria-hidden="true" tabindex="-1"></a>        &lt;<span class="kw">field</span> <span class="ot">name=</span><span class="st">&quot;model&quot;</span>&gt;office.equipment&lt;/<span class="kw">field</span>&gt;</span>
+<span id="cb13-50"><a href="#cb13-50" aria-hidden="true" tabindex="-1"></a>        &lt;<span class="kw">field</span> <span class="ot">name=</span><span class="st">&quot;arch&quot;</span> <span class="ot">type=</span><span class="st">&quot;xml&quot;</span>&gt;</span>
+<span id="cb13-51"><a href="#cb13-51" aria-hidden="true" tabindex="-1"></a>            &lt;<span class="kw">search</span>&gt;</span>
+<span id="cb13-52"><a href="#cb13-52" aria-hidden="true" tabindex="-1"></a>                &lt;<span class="kw">field</span> <span class="ot">name=</span><span class="st">&quot;name&quot;</span>/&gt;</span>
+<span id="cb13-53"><a href="#cb13-53" aria-hidden="true" tabindex="-1"></a>                &lt;<span class="kw">field</span> <span class="ot">name=</span><span class="st">&quot;borrower_id&quot;</span>/&gt;</span>
+<span id="cb13-54"><a href="#cb13-54" aria-hidden="true" tabindex="-1"></a>                &lt;<span class="kw">filter</span> <span class="ot">name=</span><span class="st">&quot;filter_lent&quot;</span> <span class="ot">string=</span><span class="st">&quot;Lent&quot;</span> <span class="ot">domain=</span><span class="st">&quot;[(&#39;state&#39;, &#39;=&#39;, &#39;lent&#39;)]&quot;</span>/&gt;</span>
+<span id="cb13-55"><a href="#cb13-55" aria-hidden="true" tabindex="-1"></a>                &lt;<span class="kw">filter</span> <span class="ot">name=</span><span class="st">&quot;filter_available&quot;</span> <span class="ot">string=</span><span class="st">&quot;Available&quot;</span> <span class="ot">domain=</span><span class="st">&quot;[(&#39;state&#39;, &#39;=&#39;, &#39;available&#39;)]&quot;</span>/&gt;</span>
+<span id="cb13-56"><a href="#cb13-56" aria-hidden="true" tabindex="-1"></a>            &lt;/<span class="kw">search</span>&gt;</span>
+<span id="cb13-57"><a href="#cb13-57" aria-hidden="true" tabindex="-1"></a>        &lt;/<span class="kw">field</span>&gt;</span>
+<span id="cb13-58"><a href="#cb13-58" aria-hidden="true" tabindex="-1"></a>    &lt;/<span class="kw">record</span>&gt;</span>
+<span id="cb13-59"><a href="#cb13-59" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb13-60"><a href="#cb13-60" aria-hidden="true" tabindex="-1"></a>    &lt;<span class="kw">record</span> <span class="ot">id=</span><span class="st">&quot;office_equipment_action&quot;</span> <span class="ot">model=</span><span class="st">&quot;ir.actions.act_window&quot;</span>&gt;</span>
+<span id="cb13-61"><a href="#cb13-61" aria-hidden="true" tabindex="-1"></a>        &lt;<span class="kw">field</span> <span class="ot">name=</span><span class="st">&quot;name&quot;</span>&gt;Equipment&lt;/<span class="kw">field</span>&gt;</span>
+<span id="cb13-62"><a href="#cb13-62" aria-hidden="true" tabindex="-1"></a>        &lt;<span class="kw">field</span> <span class="ot">name=</span><span class="st">&quot;res_model&quot;</span>&gt;office.equipment&lt;/<span class="kw">field</span>&gt;</span>
+<span id="cb13-63"><a href="#cb13-63" aria-hidden="true" tabindex="-1"></a>        &lt;<span class="kw">field</span> <span class="ot">name=</span><span class="st">&quot;view_mode&quot;</span>&gt;list,form&lt;/<span class="kw">field</span>&gt;</span>
+<span id="cb13-64"><a href="#cb13-64" aria-hidden="true" tabindex="-1"></a>    &lt;/<span class="kw">record</span>&gt;</span>
+<span id="cb13-65"><a href="#cb13-65" aria-hidden="true" tabindex="-1"></a>&lt;/<span class="kw">odoo</span>&gt;</span></code></pre></div>
+<ul>
+<li><code>type="object"</code> buttons call the Python method with the
+same <code>name</code>.</li>
+<li><code>invisible="..."</code> / <code>readonly="..."</code> are
+Python-like expressions evaluated on the current record.</li>
+</ul>
+<p><strong><code>views/res_partner_views.xml</code></strong> -
+<strong>extending an existing view</strong>. We take the Contact form
+from <code>base</code> and add a tab before the <em>Notes</em> tab,
+finding it by its <code>name</code>.</p>
+<div class="sourceCode" id="cb14"><pre
+class="sourceCode xml"><code class="sourceCode xml"><span id="cb14-1"><a href="#cb14-1" aria-hidden="true" tabindex="-1"></a><span class="fu">&lt;?xml</span> <span class="ot">version=</span><span class="st">&quot;1.0&quot;</span> <span class="ot">encoding=</span><span class="st">&quot;utf-8&quot;</span><span class="fu">?&gt;</span></span>
+<span id="cb14-2"><a href="#cb14-2" aria-hidden="true" tabindex="-1"></a>&lt;<span class="kw">odoo</span>&gt;</span>
+<span id="cb14-3"><a href="#cb14-3" aria-hidden="true" tabindex="-1"></a>    &lt;<span class="kw">record</span> <span class="ot">id=</span><span class="st">&quot;res_partner_view_form_inherit_equipment_loan&quot;</span> <span class="ot">model=</span><span class="st">&quot;ir.ui.view&quot;</span>&gt;</span>
+<span id="cb14-4"><a href="#cb14-4" aria-hidden="true" tabindex="-1"></a>        &lt;<span class="kw">field</span> <span class="ot">name=</span><span class="st">&quot;name&quot;</span>&gt;res.partner.form.inherit.equipment.loan&lt;/<span class="kw">field</span>&gt;</span>
+<span id="cb14-5"><a href="#cb14-5" aria-hidden="true" tabindex="-1"></a>        &lt;<span class="kw">field</span> <span class="ot">name=</span><span class="st">&quot;model&quot;</span>&gt;res.partner&lt;/<span class="kw">field</span>&gt;</span>
+<span id="cb14-6"><a href="#cb14-6" aria-hidden="true" tabindex="-1"></a>        &lt;<span class="kw">field</span> <span class="ot">name=</span><span class="st">&quot;inherit_id&quot;</span> <span class="ot">ref=</span><span class="st">&quot;base.view_partner_form&quot;</span>/&gt;</span>
+<span id="cb14-7"><a href="#cb14-7" aria-hidden="true" tabindex="-1"></a>        &lt;<span class="kw">field</span> <span class="ot">name=</span><span class="st">&quot;arch&quot;</span> <span class="ot">type=</span><span class="st">&quot;xml&quot;</span>&gt;</span>
+<span id="cb14-8"><a href="#cb14-8" aria-hidden="true" tabindex="-1"></a>            &lt;<span class="kw">page</span> <span class="ot">name=</span><span class="st">&quot;internal_notes&quot;</span> <span class="ot">position=</span><span class="st">&quot;before&quot;</span>&gt;</span>
+<span id="cb14-9"><a href="#cb14-9" aria-hidden="true" tabindex="-1"></a>                &lt;<span class="kw">page</span> <span class="ot">name=</span><span class="st">&quot;borrowed_equipment&quot;</span> <span class="ot">string=</span><span class="st">&quot;Borrowed Equipment&quot;</span>&gt;</span>
+<span id="cb14-10"><a href="#cb14-10" aria-hidden="true" tabindex="-1"></a>                    &lt;<span class="kw">field</span> <span class="ot">name=</span><span class="st">&quot;equipment_ids&quot;</span> <span class="ot">readonly=</span><span class="st">&quot;1&quot;</span>&gt;</span>
+<span id="cb14-11"><a href="#cb14-11" aria-hidden="true" tabindex="-1"></a>                        &lt;<span class="kw">list</span>&gt;</span>
+<span id="cb14-12"><a href="#cb14-12" aria-hidden="true" tabindex="-1"></a>                            &lt;<span class="kw">field</span> <span class="ot">name=</span><span class="st">&quot;name&quot;</span>/&gt;</span>
+<span id="cb14-13"><a href="#cb14-13" aria-hidden="true" tabindex="-1"></a>                            &lt;<span class="kw">field</span> <span class="ot">name=</span><span class="st">&quot;serial_number&quot;</span>/&gt;</span>
+<span id="cb14-14"><a href="#cb14-14" aria-hidden="true" tabindex="-1"></a>                            &lt;<span class="kw">field</span> <span class="ot">name=</span><span class="st">&quot;loan_date&quot;</span>/&gt;</span>
+<span id="cb14-15"><a href="#cb14-15" aria-hidden="true" tabindex="-1"></a>                        &lt;/<span class="kw">list</span>&gt;</span>
+<span id="cb14-16"><a href="#cb14-16" aria-hidden="true" tabindex="-1"></a>                    &lt;/<span class="kw">field</span>&gt;</span>
+<span id="cb14-17"><a href="#cb14-17" aria-hidden="true" tabindex="-1"></a>                &lt;/<span class="kw">page</span>&gt;</span>
+<span id="cb14-18"><a href="#cb14-18" aria-hidden="true" tabindex="-1"></a>            &lt;/<span class="kw">page</span>&gt;</span>
+<span id="cb14-19"><a href="#cb14-19" aria-hidden="true" tabindex="-1"></a>        &lt;/<span class="kw">field</span>&gt;</span>
+<span id="cb14-20"><a href="#cb14-20" aria-hidden="true" tabindex="-1"></a>    &lt;/<span class="kw">record</span>&gt;</span>
+<span id="cb14-21"><a href="#cb14-21" aria-hidden="true" tabindex="-1"></a>&lt;/<span class="kw">odoo</span>&gt;</span></code></pre></div>
+<p><strong><code>views/equipment_loan_menus.xml</code></strong> - menus.
+The top-level menu becomes a new app on the home screen. It is loaded
+<strong>last</strong> because it refers to the action defined
+earlier.</p>
+<div class="sourceCode" id="cb15"><pre
+class="sourceCode xml"><code class="sourceCode xml"><span id="cb15-1"><a href="#cb15-1" aria-hidden="true" tabindex="-1"></a><span class="fu">&lt;?xml</span> <span class="ot">version=</span><span class="st">&quot;1.0&quot;</span> <span class="ot">encoding=</span><span class="st">&quot;utf-8&quot;</span><span class="fu">?&gt;</span></span>
+<span id="cb15-2"><a href="#cb15-2" aria-hidden="true" tabindex="-1"></a>&lt;<span class="kw">odoo</span>&gt;</span>
+<span id="cb15-3"><a href="#cb15-3" aria-hidden="true" tabindex="-1"></a>    &lt;<span class="kw">menuitem</span> <span class="ot">id=</span><span class="st">&quot;equipment_loan_menu_root&quot;</span> <span class="ot">name=</span><span class="st">&quot;Equipment Loan&quot;</span> <span class="ot">sequence=</span><span class="st">&quot;100&quot;</span>/&gt;</span>
+<span id="cb15-4"><a href="#cb15-4" aria-hidden="true" tabindex="-1"></a>    &lt;<span class="kw">menuitem</span> <span class="ot">id=</span><span class="st">&quot;equipment_loan_menu_equipment&quot;</span> <span class="ot">name=</span><span class="st">&quot;Equipment&quot;</span></span>
+<span id="cb15-5"><a href="#cb15-5" aria-hidden="true" tabindex="-1"></a>              <span class="ot">parent=</span><span class="st">&quot;equipment_loan_menu_root&quot;</span> <span class="ot">action=</span><span class="st">&quot;office_equipment_action&quot;</span>/&gt;</span>
+<span id="cb15-6"><a href="#cb15-6" aria-hidden="true" tabindex="-1"></a>&lt;/<span class="kw">odoo</span>&gt;</span></code></pre></div>
+<h3 id="install-and-try-it">Install and try it</h3>
+<div class="sourceCode" id="cb16"><pre
+class="sourceCode sh"><code class="sourceCode bash"><span id="cb16-1"><a href="#cb16-1" aria-hidden="true" tabindex="-1"></a><span class="bu">cd</span> ~/odoo-dev/odoo</span>
+<span id="cb16-2"><a href="#cb16-2" aria-hidden="true" tabindex="-1"></a><span class="ex">./odoo-bin</span> <span class="at">-d</span> consult <span class="at">--addons-path</span><span class="op">=</span>odoo/addons,addons,../my-addons <span class="at">-i</span> equipment_loan <span class="at">--dev</span><span class="op">=</span>all</span></code></pre></div>
+<ol type="1">
+<li>Reload the browser: an <strong>Equipment Loan</strong> app appears.
+Create a laptop.</li>
+<li>Click <strong>Lend</strong> without a borrower: you get the
+<code>UserError</code> message.</li>
+<li>Pick a borrower, click <strong>Lend</strong>: the status bar moves
+to <em>Lent</em>.</li>
+<li>Open that contact in the <strong>Contacts</strong> app: the new
+<strong>Borrowed Equipment</strong> tab lists the laptop.</li>
+</ol>
+<h3 id="change-it-the-edit--update-loop">Change it: the edit / update
+loop</h3>
+<p>Add a field <code>notes = fields.Text()</code> to
+<code>OfficeEquipment</code> and show it in the form view. Then:</p>
+<table>
+<thead>
+<tr>
+<th>You changed...</th>
+<th>What to do</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Python method code only</td>
+<td>With <code>--dev=all</code> the server restarts by itself. Reload
+the page.</td>
+</tr>
+<tr>
+<td>A view (XML)</td>
+<td>With <code>--dev=all</code>, just reload the page.</td>
+</tr>
+<tr>
+<td>A <strong>field</strong> (added/removed/renamed), the manifest,
+security, or data files</td>
+<td><strong>Update the module</strong>: stop the server, run again with
+<code>-u equipment_loan</code> instead of <code>-i</code>.</td>
+</tr>
+</tbody>
+</table>
+<p><code>-u</code> (update) is the step beginners forget most. If
+"nothing happened", update the module.</p>
+<h3 id="add-a-test">Add a test</h3>
+<p>Create <code>equipment_loan/tests/__init__.py</code> with
+<code>from . import test_office_equipment</code> and
+<code>equipment_loan/tests/test_office_equipment.py</code>:</p>
+<div class="sourceCode" id="cb17"><pre
+class="sourceCode python"><code class="sourceCode python"><span id="cb17-1"><a href="#cb17-1" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> odoo.exceptions <span class="im">import</span> UserError</span>
+<span id="cb17-2"><a href="#cb17-2" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> odoo.tests <span class="im">import</span> TransactionCase, tagged</span>
+<span id="cb17-3"><a href="#cb17-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb17-4"><a href="#cb17-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb17-5"><a href="#cb17-5" aria-hidden="true" tabindex="-1"></a><span class="at">@tagged</span>(<span class="st">&#39;post_install&#39;</span>, <span class="st">&#39;-at_install&#39;</span>)</span>
+<span id="cb17-6"><a href="#cb17-6" aria-hidden="true" tabindex="-1"></a><span class="kw">class</span> TestOfficeEquipment(TransactionCase):</span>
+<span id="cb17-7"><a href="#cb17-7" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb17-8"><a href="#cb17-8" aria-hidden="true" tabindex="-1"></a>    <span class="at">@classmethod</span></span>
+<span id="cb17-9"><a href="#cb17-9" aria-hidden="true" tabindex="-1"></a>    <span class="kw">def</span> setUpClass(cls):</span>
+<span id="cb17-10"><a href="#cb17-10" aria-hidden="true" tabindex="-1"></a>        <span class="bu">super</span>().setUpClass()</span>
+<span id="cb17-11"><a href="#cb17-11" aria-hidden="true" tabindex="-1"></a>        cls.borrower <span class="op">=</span> cls.env[<span class="st">&#39;res.partner&#39;</span>].create({<span class="st">&#39;name&#39;</span>: <span class="st">&quot;Alice&quot;</span>})</span>
+<span id="cb17-12"><a href="#cb17-12" aria-hidden="true" tabindex="-1"></a>        cls.laptop <span class="op">=</span> cls.env[<span class="st">&#39;office.equipment&#39;</span>].create({<span class="st">&#39;name&#39;</span>: <span class="st">&quot;Laptop 1&quot;</span>})</span>
+<span id="cb17-13"><a href="#cb17-13" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb17-14"><a href="#cb17-14" aria-hidden="true" tabindex="-1"></a>    <span class="kw">def</span> test_lend_requires_borrower(<span class="va">self</span>):</span>
+<span id="cb17-15"><a href="#cb17-15" aria-hidden="true" tabindex="-1"></a>        <span class="cf">with</span> <span class="va">self</span>.assertRaises(UserError):</span>
+<span id="cb17-16"><a href="#cb17-16" aria-hidden="true" tabindex="-1"></a>            <span class="va">self</span>.laptop.action_lend()</span>
+<span id="cb17-17"><a href="#cb17-17" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb17-18"><a href="#cb17-18" aria-hidden="true" tabindex="-1"></a>    <span class="kw">def</span> test_lend_and_return(<span class="va">self</span>):</span>
+<span id="cb17-19"><a href="#cb17-19" aria-hidden="true" tabindex="-1"></a>        <span class="va">self</span>.laptop.borrower_id <span class="op">=</span> <span class="va">self</span>.borrower</span>
+<span id="cb17-20"><a href="#cb17-20" aria-hidden="true" tabindex="-1"></a>        <span class="va">self</span>.laptop.action_lend()</span>
+<span id="cb17-21"><a href="#cb17-21" aria-hidden="true" tabindex="-1"></a>        <span class="va">self</span>.assertEqual(<span class="va">self</span>.laptop.state, <span class="st">&#39;lent&#39;</span>)</span>
+<span id="cb17-22"><a href="#cb17-22" aria-hidden="true" tabindex="-1"></a>        <span class="va">self</span>.assertIn(<span class="va">self</span>.laptop, <span class="va">self</span>.borrower.equipment_ids)</span>
+<span id="cb17-23"><a href="#cb17-23" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb17-24"><a href="#cb17-24" aria-hidden="true" tabindex="-1"></a>        <span class="va">self</span>.laptop.action_return()</span>
+<span id="cb17-25"><a href="#cb17-25" aria-hidden="true" tabindex="-1"></a>        <span class="va">self</span>.assertEqual(<span class="va">self</span>.laptop.state, <span class="st">&#39;available&#39;</span>)</span>
+<span id="cb17-26"><a href="#cb17-26" aria-hidden="true" tabindex="-1"></a>        <span class="va">self</span>.assertFalse(<span class="va">self</span>.laptop.borrower_id)</span></code></pre></div>
+<p>Run it on a separate throwaway database:</p>
+<div class="sourceCode" id="cb18"><pre
+class="sourceCode sh"><code class="sourceCode bash"><span id="cb18-1"><a href="#cb18-1" aria-hidden="true" tabindex="-1"></a><span class="ex">./odoo-bin</span> <span class="at">-d</span> test_equipment <span class="at">--addons-path</span><span class="op">=</span>odoo/addons,addons,../my-addons <span class="dt">\</span></span>
+<span id="cb18-2"><a href="#cb18-2" aria-hidden="true" tabindex="-1"></a>    <span class="at">-i</span> equipment_loan <span class="at">--test-enable</span> <span class="at">--stop-after-init</span></span></code></pre></div>
+<p>Look for <code>0 failed, 0 error(s) of 2 tests</code> near the end of
+the log.</p>
+<h2 id="5-beginner-mistakes-and-how-to-avoid-them">5. Beginner mistakes
+(and how to avoid them)</h2>
+<table>
+<thead>
+<tr>
+<th>Mistake</th>
+<th>Symptom</th>
+<th>Fix</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Forgot to update the module after adding a field</td>
+<td><code>field "notes" does not exist</code> / column missing</td>
+<td>Restart with <code>-u your_module</code>.</td>
+</tr>
+<tr>
+<td>No access rights for a new model</td>
+<td>Menu missing, or "You are not allowed to access..."</td>
+<td>Add a row to <code>security/ir.access.csv</code> and list the file
+in the manifest.</td>
+</tr>
+<tr>
+<td>Module folder not in <code>--addons-path</code></td>
+<td>Module not found / not in the Apps list</td>
+<td>Add its <strong>parent</strong> folder to
+<code>--addons-path</code>, then Apps -&gt; <em>Update Apps
+List</em>.</td>
+</tr>
+<tr>
+<td>File not listed in manifest <code>data</code></td>
+<td>Your view or menu never appears</td>
+<td>Add it to <code>data</code>, in the right order.</td>
+</tr>
+<tr>
+<td>Python file not imported in <code>__init__.py</code></td>
+<td>Model does not exist</td>
+<td>Import it in <code>models/__init__.py</code>.</td>
+</tr>
+<tr>
+<td>Treating <code>self</code> as a single record</td>
+<td><code>Expected singleton</code> error</td>
+<td>Loop with <code>for rec in self:</code> or call
+<code>self.ensure_one()</code>.</td>
+</tr>
+<tr>
+<td>Editing core files in <code>addons/</code></td>
+<td>Changes lost on update, merge conflicts</td>
+<td>Extend with <code>_inherit</code> in your own module.</td>
+</tr>
+<tr>
+<td>Calling <code>env.cr.commit()</code> in code</td>
+<td>Data half-saved on errors, broken tests</td>
+<td>Never commit manually; Odoo commits at the end of each request.</td>
+</tr>
+<tr>
+<td>Writing SQL by hand</td>
+<td>Cache shows stale data, security bypassed</td>
+<td>Use the ORM (<code>search</code>, <code>create</code>,
+<code>write</code>).</td>
+</tr>
+</tbody>
+</table>
+<h2 id="6-when-to-customize-and-how-to-specify-it">6. When to customize,
+and how to specify it</h2>
+<p>Customization (a custom module) is the <strong>last</strong> option,
+after standard features, configuration and no-code automation. It is
+justified when:</p>
+<ul>
+<li>the requirement is a real business differentiator or a legal
+obligation, and</li>
+<li>no standard feature, setting, automation rule or process change
+covers it, and</li>
+<li>the client accepts the cost: development, testing, and maintenance
+at <strong>every</strong> version upgrade.</li>
+</ul>
+<p>A good specification for a developer contains:</p>
+<table>
+<thead>
+<tr>
+<th>Section</th>
+<th>Content</th>
+<th>Example (Maple Seating)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Business need</td>
+<td>Who needs what, and why</td>
+<td>"Showroom staff must see which chairs are on loan to customers for
+trials."</td>
+</tr>
+<tr>
+<td>Current standard behavior</td>
+<td>What Odoo does today, which you checked</td>
+<td>"No standard notion of a trial loan."</td>
+</tr>
+<tr>
+<td>Expected behavior</td>
+<td>Step by step, from the user's point of view</td>
+<td>"Button <em>Lend</em> on a chair; requires a borrower; sets status
+<em>Lent</em>..."</td>
+</tr>
+<tr>
+<td>Data</td>
+<td>New fields, their type, mandatory or not, who can edit</td>
+<td>"Borrower (contact, mandatory to lend), Loan date (date,
+read-only)."</td>
+</tr>
+<tr>
+<td>Access</td>
+<td>Which user groups can read / edit</td>
+<td>"All internal users can read and edit."</td>
+</tr>
+<tr>
+<td>Screens</td>
+<td>Which views change; sketch or screenshot</td>
+<td>"New app menu; new tab on the contact form."</td>
+</tr>
+<tr>
+<td>Acceptance tests</td>
+<td>Concrete scenarios with expected results</td>
+<td>"Lend without borrower -&gt; error message."</td>
+</tr>
+<tr>
+<td>Out of scope</td>
+<td>What is explicitly not included</td>
+<td>"No email reminders in this phase."</td>
+</tr>
+</tbody>
+</table>
+<p>The Equipment Loan module in section 4 is exactly the implementation
+of the example column above. Compare them: a precise specification maps
+almost line by line to code.</p>
+<h2 id="7-going-deeper-optional">7. Going deeper (optional)</h2>
+<p>If you want to go further on the technical side, read in this
+order:</p>
+<ol type="1">
+<li><a href="reference/ARCHITECTURE.html">Architecture Overview</a> -
+how the server, ORM, modules and web client fit together.</li>
+<li><a href="reference/DEVELOPER_GUIDELINES.html">Developer
+Guidelines</a> - coding rules, tests, git workflow.</li>
+<li><a href="reference/DEPLOYMENT.html">Run and Deploy Guide</a> - local
+setup, production deployment, backups, deploying only some apps.</li>
+<li>Official tutorial "Server framework 101": <a
+href="https://www.odoo.com/documentation/master/developer/tutorials/server_framework_101.html">https://www.odoo.com/documentation/master/developer/tutorials/server_framework_101.html</a></li>
+</ol>
+<h2 id="8-self-check">8. Self-check</h2>
+<ol type="1">
+<li>What is the difference between <code>_name</code> and
+<code>_inherit</code> in a model class?
+<details><summary>Answer</summary><code>_name</code> defines a new model (a new table). <code>_inherit</code> alone extends an existing model defined by another module, adding fields or changing behavior.</details>
+</li>
+<li>A developer added a field but users don't see it after a restart.
+What is the most likely missing step?
+<details><summary>Answer</summary>Updating the module (<code>-u module_name</code>), and adding the field to a view.</details>
+</li>
+<li>Why does a new model need a row in
+<code>security/ir.access.csv</code>?
+<details><summary>Answer</summary>Odoo denies access by default. Without a permission row nobody (except the superuser) can read or edit the model.</details>
+</li>
+<li>Which three questions should be answered before accepting a
+customization?
+<details><summary>Answer</summary>Is it a real business need or legal obligation? Can no standard feature, configuration, automation or process change cover it? Does the client accept the development and upgrade cost?</details>
+</li>
+<li>Name four sections of a good specification.
+<details><summary>Answer</summary>Any four of: business need, current standard behavior, expected behavior, data, access, screens, acceptance tests, out of scope.</details>
+</li>
+</ol>
+</body>
+</html>

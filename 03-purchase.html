@@ -1,0 +1,927 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc 3.14" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>03 - Purchase</title>
+  <style>
+    /* Default styles provided by pandoc.
+    ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+    */
+    html {
+      color: #1a1a1a;
+      color: light-dark(#1a1a1a, #fdfdfd);
+      background-color: #fdfdfd;
+      background-color: light-dark(#fdfdfd, #1a1a1a);
+      color-scheme: light dark;
+    }
+    body {
+      margin: 0 auto;
+      max-width: 36em;
+      padding-left: 50px;
+      padding-right: 50px;
+      padding-top: 50px;
+      padding-bottom: 50px;
+      hyphens: auto;
+      overflow-wrap: break-word;
+      text-rendering: optimizeLegibility;
+      font-kerning: normal;
+    }
+    @media (max-width: 600px) {
+      body {
+        font-size: 0.9em;
+        padding: 12px;
+      }
+      h1 {
+        font-size: 1.8em;
+      }
+    }
+    p {
+      margin: 1em 0;
+    }
+    a, a:visited {
+      color: inherit;
+    }
+    img {
+      max-width: 100%;
+    }
+    svg {
+      height: auto;
+      max-width: 100%;
+    }
+    h1, h2, h3, h4, h5, h6 {
+      margin-top: 1.4em;
+    }
+    h5, h6 {
+      font-size: 1em;
+      font-style: italic;
+    }
+    h6 {
+      font-weight: normal;
+    }
+    ol, ul {
+      padding-left: 1.7em;
+      margin-top: 1em;
+    }
+    li > ol, li > ul {
+      margin-top: 0;
+    }
+    blockquote {
+      margin: 1em 0 1em 1.7em;
+      padding-left: 1em;
+      border-left: 2px solid;
+      border-color: #e6e6e6;
+      border-color: light-dark(#e6e6e6, #4c4c4c);
+      color: #606060;
+      color: light-dark(#606060, #b6b6b6);
+    }
+    code {
+      white-space: pre-wrap;
+      font-family: Menlo, Monaco, Consolas, 'Lucida Console', monospace;
+      font-size: 85%;
+      margin: 0;
+      hyphens: manual;
+    }
+    pre {
+      margin: 1em 0;
+      overflow: auto;
+    }
+    pre code {
+      padding: 0;
+      overflow: visible;
+      overflow-wrap: normal;
+    }
+    .sourceCode {
+     background-color: transparent;
+     overflow: visible;
+    }
+    hr {
+      border: none;
+      border-top: 1px solid currentColor;
+      height: 1px;
+      margin: 1em 0;
+    }
+    table {
+      margin: 1em 0;
+      border-collapse: collapse;
+      width: 100%;
+      overflow-x: auto;
+      display: block;
+      font-variant-numeric: lining-nums tabular-nums;
+    }
+    table caption {
+      margin-bottom: 0.75em;
+    }
+    tbody {
+      margin-top: 0.5em;
+      border-top: 1px solid currentColor;
+      border-bottom: 1px solid currentColor;
+    }
+    th {
+      border-top: 1px solid currentColor;
+      padding: 0.25em 0.5em 0.25em 0.5em;
+    }
+    td {
+      padding: 0.125em 0.5em 0.25em 0.5em;
+    }
+    header {
+      margin-bottom: 4em;
+      text-align: center;
+    }
+    #TOC li {
+      list-style: none;
+    }
+    #TOC ul {
+      padding-left: 1.3em;
+    }
+    #TOC > ul {
+      padding-left: 0;
+    }
+    #TOC a:not(:hover) {
+      text-decoration: none;
+    }
+    span.smallcaps{font-variant: small-caps;}
+    em, em em em, em em em em em {
+      font-style: italic;
+    }
+    em em, em em em em {
+      font-style: normal;
+    }
+    div.columns{display: flex; gap: 1.5em;}
+    div.column{flex: auto;}
+    @media screen {
+    div.columns{gap: min(4vw, 1.5em);}
+    div.column{overflow-x: auto;}
+    }
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    /* The extra [class] is a hack that increases specificity enough to
+       override a similar rule in reveal.js */
+    ul.task-list[class]{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      font-size: inherit;
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1.6em;
+      vertical-align: middle;
+    }
+    @media print {
+      html {
+        color-scheme: light only;
+      }
+      html, body, pre, code {
+        background-color: transparent;
+      }
+      body, a, a:visited, blockquote {
+        color: black;
+      }
+      pre, code {
+        padding: 0;
+      }
+      p, h2, h3 {
+        orphans: 3;
+        widows: 3;
+      }
+      h2, h3, h4 {
+        page-break-after: avoid;
+      }
+    }  </style>
+  <style>
+  :root{--fg:#1f2328;--muted:#59636e;--bg:#fff;--code:#f6f8fa;--border:#d1d9e0;--accent:#714b67}
+  @media (prefers-color-scheme:dark){:root{--fg:#e6edf3;--muted:#9198a1;--bg:#0d1117;--code:#161b22;--border:#30363d;--accent:#c39bd3}}
+  html{background:var(--bg);color:var(--fg)}
+  body{font:16px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif;max-width:980px;margin:0 auto;padding:2rem 1.5rem 4rem;background:var(--bg);color:var(--fg)}
+  header#title-block-header{display:none}
+  h1{color:var(--accent);border-bottom:2px solid var(--accent);padding-bottom:.3em}
+  h2{border-bottom:1px solid var(--border);padding-bottom:.25em;margin-top:2.2em}
+  h3{margin-top:1.6em}
+  a{color:var(--accent)}
+  code{font:0.88em ui-monospace,SFMono-Regular,Menlo,monospace;background:var(--code);padding:.15em .35em;border-radius:4px}
+  pre{background:var(--code);border:1px solid var(--border);border-radius:6px;padding:1em;overflow:auto;line-height:1.45}
+  pre code{background:none;padding:0}
+  table{border-collapse:collapse;width:100%;margin:1em 0;display:block;overflow-x:auto}
+  th,td{border:1px solid var(--border);padding:.45em .75em;text-align:left;vertical-align:top}
+  th{background:var(--code)}
+  blockquote{margin:1em 0;padding:.5em 1em;border-left:4px solid var(--accent);color:var(--muted);background:var(--code);border-radius:0 6px 6px 0}
+  blockquote p{margin:.4em 0}
+  nav#TOC{background:var(--code);border:1px solid var(--border);border-radius:6px;padding:.75em 1.25em;margin:1.5em 0}
+  nav#TOC>ul{margin:0;padding-left:1.1em}
+  nav#TOC ul ul{padding-left:1.2em}
+  nav#TOC::before{content:"Contents";font-weight:600;display:block;margin-bottom:.3em}
+  ul.task-list{list-style:none;padding-left:1em}
+  .docnav{font-size:.9em;margin-bottom:1.5em;color:var(--muted)}
+  .docnav a{margin-right:1em}
+  code span.co{color:var(--muted)}
+  </style>
+</head>
+<body>
+<div class="docnav"><a href="README.html"><b>Learning path</b></a><a href="01-erp-and-odoo-basics.html" title="ERP and Odoo Basics">01</a><a href="02-sales-crm.html" title="Sales and CRM">02</a><a href="03-purchase.html" title="Purchase">03</a><a href="04-inventory.html" title="Inventory">04</a><a href="05-accounting.html" title="Accounting and Invoicing">05</a><a href="06-manufacturing.html" title="Manufacturing">06</a><a href="07-other-apps.html" title="Other Apps">07</a><a href="08-configuration-toolkit.html" title="Configuration Toolkit">08</a><a href="09-implementation-methodology.html" title="Implementation Methodology">09</a><a href="10-technical-primer.html" title="Technical Primer for Consultants">10</a><a href="11-capstone-project.html" title="Capstone Project">11</a><a href="reference/ARCHITECTURE.html">Reference</a></div>
+<header id="title-block-header">
+<h1 class="title">03 - Purchase</h1>
+</header>
+<nav id="TOC" role="doc-toc">
+<ul>
+<li><a href="#03---purchase" id="toc-03---purchase">03 - Purchase</a>
+<ul>
+<li><a href="#what-you-will-learn" id="toc-what-you-will-learn">What you
+will learn</a></li>
+<li><a href="#the-business-process" id="toc-the-business-process">The
+business process</a></li>
+<li><a href="#key-concepts" id="toc-key-concepts">Key concepts</a></li>
+<li><a href="#configuration-that-changes-behavior"
+id="toc-configuration-that-changes-behavior">Configuration that changes
+behavior</a></li>
+<li><a href="#typical-client-requirements-and-how-to-meet-them"
+id="toc-typical-client-requirements-and-how-to-meet-them">Typical client
+requirements and how to meet them</a></li>
+<li><a href="#hands-on-exercises" id="toc-hands-on-exercises">Hands-on
+exercises</a></li>
+<li><a href="#questions-clients-ask"
+id="toc-questions-clients-ask">Questions clients ask</a></li>
+<li><a href="#common-mistakes" id="toc-common-mistakes">Common
+mistakes</a></li>
+<li><a href="#self-check" id="toc-self-check">Self-check</a></li>
+<li><a href="#further-practice" id="toc-further-practice">Further
+practice</a></li>
+</ul></li>
+</ul>
+</nav>
+<h1 id="03---purchase">03 - Purchase</h1>
+<blockquote>
+<p>Consultant Path, chapter 3 of 11. Previous: <a
+href="02-sales-crm.html">02 - Sales and CRM</a>. Next: <a
+href="04-inventory.html">04 - Inventory</a>. Back to the <a
+href="README.html">learning path</a>.</p>
+</blockquote>
+<p>Maple Seating Co. cannot build an Ergo Chair without seats, wheels
+and frames, and it buys all of them from vendors. This chapter covers
+how Odoo handles buying: asking vendors for prices, ordering, receiving
+the goods and paying the vendor's bill, plus the controls that stop the
+company paying for things it never got.</p>
+<h2 id="what-you-will-learn">What you will learn</h2>
+<ul>
+<li>The difference between a request for quotation (RFQ) and a purchase
+order (PO), and the status flow of a <code>purchase.order</code>.</li>
+<li>How vendor pricelists (<code>product.supplierinfo</code>) decide
+which vendor, price and planned date Odoo proposes.</li>
+<li>How to add controls: approval of large orders (double validation),
+locking confirmed orders, and paying bills based on received
+quantities.</li>
+<li>When to use purchase agreements (blanket orders, purchase templates)
+and alternative RFQs (calls for tenders).</li>
+<li>How Purchase connects to Inventory (receipts, reordering rules, the
+"Buy" route, dropshipping), to Accounting (vendor bills), to Sales and
+to Manufacturing.</li>
+<li>Where to find purchase reporting.</li>
+</ul>
+<h2 id="the-business-process">The business process</h2>
+<p>In plain words: someone at Maple Seating notices they need something,
+such as 200 wheels. The buyer asks one or more vendors for a price. That
+request is a <strong>Request for Quotation (RFQ)</strong>. Once the
+buyer accepts a vendor's offer, the RFQ is confirmed and becomes a
+<strong>Purchase Order (PO)</strong>, which is a commitment to buy. The
+vendor delivers the goods and the warehouse records a
+<strong>receipt</strong> (an incoming transfer in Inventory). The vendor
+then sends a <strong>vendor bill</strong> (the vendor's invoice), and
+accounting records and pays it.</p>
+<p>In Odoo, RFQs and POs are the same record
+(<code>purchase.order</code>). Only the status changes:</p>
+<pre><code>  Need detected                      (manual, reordering rule, MTO, sales order, manufacturing order)
+       |
+       v
+  +---------+  Send RFQ   +----------+  Confirm Order  +-------------+   amount over limit and
+  |   RFQ   | ----------&gt; | RFQ Sent | --------------&gt; | To Approve  |   buyer is not a manager
+  | (draft) |             |  (sent)  |        |        | (to approve)|
+  +---------+             +----------+        |        +------+------+
+       |                                      |               | Approve Order (Purchase Administrator)
+       +------------- Confirm Order ----------+               v
+                                              +------&gt; +----------------+
+                                                       | Purchase Order |
+                                                       |   (purchase)   |
+                                                       +-------+--------+
+                                                               |
+                         +-------------------------------------+-------------------------------+
+                         v                                                                     v
+               Receipt (stock.picking)                                            Vendor bill (account.move)
+               Inventory: Validate                                               qty to bill = ordered qty or
+               -&gt; updates &quot;Received&quot; on PO lines                                 received qty (Control Policy)
+                         |                                                                     |
+                         +----------------&gt; 3-way check: PO = receipt = bill &lt;-----------------+</code></pre>
+<p>The status values on a <code>purchase.order</code> are: RFQ
+(<code>draft</code>), RFQ Sent (<code>sent</code>), To Approve
+(<code>to approve</code>), Purchase Order (<code>purchase</code>) and
+Cancelled (<code>cancel</code>). Two separate statuses follow what
+happens after confirmation: <strong>Receipt Status</strong> (Not
+Received / Partially Received / Fully Received) and <strong>Billing
+Status</strong> (<code>invoice_status</code>: Nothing to Bill / Waiting
+Bills / Fully Billed).</p>
+<h2 id="key-concepts">Key concepts</h2>
+<table>
+<thead>
+<tr>
+<th>Concept</th>
+<th>What it means</th>
+<th>Where in Odoo (technical model name)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Request for Quotation (RFQ)</td>
+<td>A draft order sent to a vendor to ask for price and delivery date.
+No commitment yet.</td>
+<td>Purchase &gt; Orders &gt; Requests for Quotation
+(<code>purchase.order</code>, state
+<code>draft</code>/<code>sent</code>)</td>
+</tr>
+<tr>
+<td>Purchase Order (PO)</td>
+<td>A confirmed RFQ: you are committed to buy. Triggers the receipt when
+Inventory is installed.</td>
+<td>Purchase &gt; Orders &gt; Purchase Orders
+(<code>purchase.order</code>, state <code>purchase</code>)</td>
+</tr>
+<tr>
+<td>PO line</td>
+<td>One product, quantity and price on the order. Tracks Received and
+Billed quantities.</td>
+<td><code>purchase.order.line</code></td>
+</tr>
+<tr>
+<td>Vendor</td>
+<td>A contact you buy from. Any contact can be a vendor.</td>
+<td>Purchase &gt; Orders &gt; Vendors (<code>res.partner</code>)</td>
+</tr>
+<tr>
+<td>Vendor pricelist</td>
+<td>"Vendor X sells product Y at price P from quantity Q, delivered in N
+days."</td>
+<td>Purchase &gt; Configuration &gt; Vendor Pricelists, or the product's
+Purchase tab (<code>product.supplierinfo</code>)</td>
+</tr>
+<tr>
+<td>Lead time</td>
+<td>Days between confirming the PO and receiving the goods. Odoo uses it
+to compute the expected arrival date.</td>
+<td><code>product.supplierinfo</code> field <code>delay</code> ("Lead
+Time")</td>
+</tr>
+<tr>
+<td>Control Policy</td>
+<td>Whether you bill what you ordered or what you received.</td>
+<td>Product form, Purchase tab (<code>product.template</code> field
+<code>purchase_method</code>)</td>
+</tr>
+<tr>
+<td>Receipt</td>
+<td>The incoming transfer that brings goods into the warehouse.</td>
+<td>Inventory (<code>stock.picking</code>, created by
+<code>purchase_stock</code>)</td>
+</tr>
+<tr>
+<td>Vendor bill</td>
+<td>The vendor's invoice, recorded in accounting.</td>
+<td>Invoicing &gt; Vendors &gt; Bills (<code>account.move</code>, type
+<code>in_invoice</code>)</td>
+</tr>
+<tr>
+<td>Purchase agreement</td>
+<td>A framework deal with a vendor: blanket order (agreed prices over a
+period) or purchase template.</td>
+<td>Purchase &gt; Orders &gt; Purchase Agreements
+(<code>purchase.requisition</code>, module
+<code>purchase_requisition</code>)</td>
+</tr>
+<tr>
+<td>Alternative RFQs / call for tenders</td>
+<td>Several linked RFQs for the same need, sent to different vendors so
+you can compare them.</td>
+<td>Alternatives tab on the RFQ (<code>purchase.order.group</code>,
+module <code>purchase_alternative</code>)</td>
+</tr>
+<tr>
+<td>Reordering rule</td>
+<td>"When stock falls below min, buy up to max." Can create RFQs
+automatically.</td>
+<td>Inventory &gt; Operations &gt; Procurement &gt; Replenishment
+(<code>stock.warehouse.orderpoint</code>)</td>
+</tr>
+<tr>
+<td>Route</td>
+<td>A set of rules that says how a product is obtained (Buy,
+Manufacture, Dropship, Replenish on Order (MTO)).</td>
+<td>Product form, Inventory tab, "Routes"
+(<code>stock.route</code>)</td>
+</tr>
+<tr>
+<td>Purchase analysis</td>
+<td>Pivot/graph report on purchase lines: amounts, quantities
+ordered/received/billed, days to receive.</td>
+<td>Purchase &gt; Reporting &gt; Purchase
+(<code>purchase.report</code>)</td>
+</tr>
+</tbody>
+</table>
+<h2 id="configuration-that-changes-behavior">Configuration that changes
+behavior</h2>
+<p>Most settings are in <strong>Purchase &gt; Configuration &gt;
+Settings</strong> (you need the Purchase "Administrator" access right).
+Some live in Inventory settings.</p>
+<table>
+<thead>
+<tr>
+<th>Setting (label)</th>
+<th>Technical name</th>
+<th>What it changes</th>
+<th>Enable it when</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Purchase Order Approval + Minimum Amount</td>
+<td><code>po_order_approval</code>,
+<code>po_double_validation_amount</code> (company field, default 5,000;
+the setting stores <code>po_double_validation</code> =
+<code>two_step</code> on the company)</td>
+<td>Orders whose total (taxes included, converted to company currency)
+is at or above the minimum amount go to <strong>To Approve</strong>
+instead of being confirmed. Only members of
+<code>purchase.group_purchase_manager</code> (Purchase "Administrator")
+see the <strong>Approve Order</strong> button. A manager who confirms an
+order skips the approval.</td>
+<td>The client wants a second pair of eyes on large spends.</td>
+</tr>
+<tr>
+<td>Lock Confirmed Orders</td>
+<td><code>lock_confirmed_po</code> (company field <code>po_lock</code> =
+<code>lock</code>)</td>
+<td>Confirmed POs are locked and cannot be edited. An administrator can
+click <strong>Unlock</strong>. Locked orders cannot be cancelled.</td>
+<td>Audit or compliance needs: what was sent to the vendor must not
+change silently.</td>
+</tr>
+<tr>
+<td>Warnings</td>
+<td><code>group_warning_purchase</code> (group
+<code>purchase.group_warning_purchase</code>)</td>
+<td>Lets you write a warning message on a vendor or product that shows
+on the PO.</td>
+<td>"Warn buyers that vendor X is on credit hold."</td>
+</tr>
+<tr>
+<td>Purchase Agreements</td>
+<td><code>module_purchase_requisition</code></td>
+<td>Installs <code>purchase_requisition</code>: blanket orders and
+purchase templates.</td>
+<td>The client negotiates yearly prices or reorders the same basket
+often.</td>
+</tr>
+<tr>
+<td>Purchase Alternative</td>
+<td><code>module_purchase_alternative</code></td>
+<td>Installs <code>purchase_alternative</code>: create alternative RFQs
+and compare product lines across vendors.</td>
+<td>The client runs calls for tenders or always asks 2-3 vendors.</td>
+</tr>
+<tr>
+<td>Receipt Reminder</td>
+<td><code>group_send_reminder</code> (group
+<code>purchase.group_send_reminder</code>, on by default)</td>
+<td>Allows automatic e-mail reminders to the vendor before the expected
+receipt date (configured per vendor).</td>
+<td>Vendors are often late.</td>
+</tr>
+<tr>
+<td>3-way matching</td>
+<td><code>module_account_3way_match</code></td>
+<td>(Enterprise only) Adds a "should be paid" check on bills based on
+receipts.</td>
+<td>Strict accounts-payable control. In Community, use the Control
+Policy plus the <strong>Bill Matching</strong> smart button
+instead.</td>
+</tr>
+<tr>
+<td>Variants / Variant Grid Entry</td>
+<td><code>group_product_variant</code>,
+<code>module_purchase_product_matrix</code></td>
+<td>Buy products with attributes; the grid adds several variants at
+once.</td>
+<td>Maple buys grey and black seat covers.</td>
+</tr>
+<tr>
+<td>Units of Measure and Packagings</td>
+<td><code>group_uom</code></td>
+<td>Shows units on documents. There is no separate "purchase unit" field
+on the product: each vendor pricelist line has its own unit
+(<code>product.supplierinfo</code> field <code>uom_id</code>, for
+example a "Box of 50" unit), while the product keeps its stock unit
+(<code>uom_id</code>) and optional extra <strong>Packagings</strong>
+(<code>uom_ids</code>).</td>
+<td>Vendor sells by box, you count by piece.</td>
+</tr>
+<tr>
+<td>Dropshipping</td>
+<td><code>module_stock_dropshipping</code> (shown when Sales is
+installed; also in Inventory settings)</td>
+<td>Installs <code>stock_dropshipping</code> and the "Dropship"
+route.</td>
+<td>Vendor ships directly to the customer.</td>
+</tr>
+<tr>
+<td>Replenish on Order (MTO)</td>
+<td><code>replenish_on_order</code> (Inventory managers only)</td>
+<td>Activates the "Replenish on Order (MTO)" route: a confirmed sales
+order triggers a PO (or MO) for exactly that need.</td>
+<td>Made-to-order or expensive items you do not stock.</td>
+</tr>
+<tr>
+<td>Days to Purchase (Inventory settings)</td>
+<td><code>days_to_purchase</code> (company field)</td>
+<td>Extra days added before the order date, to give buyers time to
+confirm. Used in scheduling.</td>
+<td>Purchasing is slow to approve orders.</td>
+</tr>
+</tbody>
+</table>
+<p>Product-level options, on the product form:</p>
+<ul>
+<li><strong>Purchase tab</strong>: the vendor list
+(<code>seller_ids</code>: vendor, price, quantity, lead time) and the
+<strong>Control Policy</strong> (<code>purchase_method</code>): "On
+ordered quantities" or "On received quantities". For goods the default
+is "On received quantities", for services it is "On ordered
+quantities".</li>
+<li><strong>Inventory tab, Routes</strong>: tick <strong>Buy</strong>
+(<code>purchase_stock.route_warehouse0_buy</code>) so that replenishment
+creates RFQs. Tick <strong>Dropship</strong> or <strong>Replenish on
+Order (MTO)</strong> where needed.</li>
+<li><strong>Services</strong> (with <code>sale_purchase</code>): the
+field <strong>Create on Order</strong> (<code>service_tracking</code>)
+can be set to "Subcontracting RFQ", so selling the service creates an
+RFQ to the service's vendor.</li>
+</ul>
+<p>How Odoo picks the vendor line: when a product is added to an RFQ,
+Odoo looks at the vendor pricelist lines for that vendor and checks the
+quantity (<code>min_qty</code>), the validity dates
+(<code>date_start</code>/<code>date_end</code>) and the unit. The
+matching line with the best priority (<code>sequence</code>) gives the
+price, and its <code>delay</code> gives the expected arrival date.
+Automatic replenishment uses the first valid vendor line to decide which
+vendor gets the RFQ.</p>
+<h2 id="typical-client-requirements-and-how-to-meet-them">Typical client
+requirements and how to meet them</h2>
+<ol type="1">
+<li><strong>"Wheels are cheaper if we buy 500 or more."</strong>
+Standard. Add two vendor pricelist lines for the wheel vendor: quantity
+1 at 1.20, quantity 500 at 0.95. The PO line price changes when the
+quantity crosses 500. No customization.</li>
+<li><strong>"Orders above 5,000 must be approved by the operations
+manager."</strong> Standard. Enable Purchase Order Approval with Minimum
+Amount 5,000. Give the operations manager the Purchase "Administrator"
+right and buyers the "User" right. Note: there is only one approval
+level and one amount for the company. Approval chains by amount,
+department or category need customization (or the Enterprise Approvals
+app).</li>
+<li><strong>"We only pay for what actually arrived."</strong> Standard.
+Keep components on Control Policy "On received quantities". The bill
+created from the PO then proposes the received quantity only. The full
+automatic "do not pay" status is the 3-way matching option (Enterprise
+only).</li>
+<li><strong>"We negotiated a yearly price for frames with one
+supplier."</strong> Standard. Create a blanket order (Purchase
+Agreements). When you <strong>Confirm</strong> it, Odoo creates vendor
+pricelist lines at the agreed prices, and every new PO for that vendor
+uses them. The agreement shows how much has been ordered so far.</li>
+<li><strong>"For seats, we always ask three vendors and pick the
+best."</strong> Standard. Use Purchase Alternative: from the first RFQ,
+<strong>Create Alternative</strong> for each other vendor, then
+<strong>Compare Product Lines</strong> and <strong>Choose</strong> the
+best line per product. When you confirm one, Odoo asks whether to
+<strong>Cancel Alternatives</strong> or <strong>Keep
+Alternatives</strong>.</li>
+<li><strong>"Never run out of wheels; buy automatically."</strong>
+Standard. Give the product a vendor and the <strong>Buy</strong> route,
+and create a reordering rule (min/max) with trigger "Auto". The
+scheduler creates or adds to an RFQ. Details are in chapter 04.</li>
+<li><strong>"Desk lamps we resell are shipped by the vendor straight to
+our customer."</strong> Standard. Install Dropshipping and tick the
+Dropship route on the product. Confirming the sales order creates an RFQ
+whose delivery address is the customer. No stock goes through the
+warehouse.</li>
+<li><strong>"When the workshop is short of frames for a manufacturing
+order, purchasing should know which order needs them."</strong> Standard
+with <code>purchase_mrp</code>: POs generated for manufacturing needs
+show a link to the manufacturing order (smart button) and the reverse.
+Details are in the Manufacturing chapter.</li>
+<li><strong>"Some on-site Assembly service is done by a freelance
+installer."</strong> Standard with <code>sale_purchase</code>: set the
+Assembly service product's <strong>Create on Order</strong> to
+"Subcontracting RFQ" and add the freelancer as vendor. Each confirmed
+sales order line creates an RFQ to the freelancer.</li>
+<li><strong>"Our PO PDF must show our internal project code and a
+special legal clause."</strong> Partly standard. Terms and conditions
+can be added as a note on the order. A new field on the PO and on its
+printed layout needs a small customization (or Studio, Enterprise
+only).</li>
+</ol>
+<h2 id="hands-on-exercises">Hands-on exercises</h2>
+<p>Start a demo database with all modules used in this chapter:</p>
+<pre><code>./odoo-bin -d consult --with-demo -i purchase_stock,purchase_requisition,purchase_alternative,stock_dropshipping,sale_management</code></pre>
+<p><code>stock_dropshipping</code> also installs
+<code>sale_purchase</code>, <code>sale_stock</code> and
+<code>sale_purchase_stock</code>. Log in as <code>admin</code> /
+<code>admin</code>. First, rename the company to Maple Seating Co.
+(Settings &gt; Users &amp; Companies &gt; Companies) and create these
+products in Purchase &gt; Products &gt; Products, product type
+<strong>Goods</strong> with inventory tracked: "Seat Cushion", "Caster
+Wheel", "Steel Frame".</p>
+<h3 id="exercise-1---vendor-pricelists-and-the-rfq-to-po-flow">Exercise
+1 - Vendor pricelists and the RFQ-to-PO flow</h3>
+<ol type="1">
+<li>Create two vendors from Purchase &gt; Orders &gt; Vendors: "Comfy
+Seats Ltd" and "RollFast Wheels".</li>
+<li>Open "Caster Wheel", Purchase tab. Add RollFast Wheels with quantity
+1, price 1.20, lead time 7; add a second line for RollFast Wheels with
+quantity 500, price 0.95, lead time 10.</li>
+<li>Purchase &gt; Orders &gt; Requests for Quotation &gt;
+<strong>New</strong>. Vendor: RollFast Wheels. Add Caster Wheel,
+quantity 100. Note the price and expected arrival date. Change the
+quantity to 600.</li>
+<li>Click <strong>Send RFQ</strong> (then send or close the e-mail
+dialog), then <strong>Confirm Order</strong>.</li>
+</ol>
+<p><strong>Expected result:</strong> the price goes from 1.20 to 0.95
+when the quantity reaches 600, and the expected arrival date moves
+accordingly. After confirmation the status is "Purchase Order", and a
+<strong>Receipt</strong> smart button appears.</p>
+<h3
+id="exercise-2---receipt-control-policy-and-the-vendor-bill">Exercise 2
+- Receipt, control policy and the vendor bill</h3>
+<ol type="1">
+<li>On the Caster Wheel product, check that the Control Policy is "On
+received quantities".</li>
+<li>Open the PO from Exercise 1, click <strong>Receive</strong>, set the
+received quantity to 400 instead of 600 and <strong>Validate</strong>.
+When asked, choose to create a backorder (a second receipt for the
+remaining 200).</li>
+<li>Go back to the PO: the "Received" column shows 400.</li>
+<li>In Purchase &gt; Orders &gt; Purchase Orders, select the PO in the
+list and click <strong>Create Bills</strong>.</li>
+<li>Repeat steps 1-4 on a new PO with a product whose Control Policy is
+"On ordered quantities" and compare.</li>
+</ol>
+<p><strong>Expected result:</strong> the first bill proposes 400 wheels
+(received), not 600. The PO Billing Status stays "Waiting Bills" until
+the remaining 200 are received and billed. With "On ordered quantities",
+the bill proposes the full ordered quantity even before any receipt.</p>
+<h3 id="exercise-3---double-validation">Exercise 3 - Double
+validation</h3>
+<ol type="1">
+<li>Purchase &gt; Configuration &gt; Settings: enable <strong>Purchase
+Order Approval</strong>, Minimum Amount 5,000. Save.</li>
+<li>Settings &gt; Users &amp; Companies &gt; Users: create the user
+"Buyer Maple" with Purchase access "User" and Inventory access "User".
+Give the user a password so you can log in as them.</li>
+<li>Log in as Buyer Maple. Create an RFQ to Comfy Seats Ltd for 200 Seat
+Cushion at 30.00 and click <strong>Confirm Order</strong>.</li>
+<li>Log back in as admin, open the order and click <strong>Approve
+Order</strong>.</li>
+</ol>
+<p><strong>Expected result:</strong> as Buyer Maple the order goes to
+status "To Approve" (total 6,000 plus tax is above 5,000) and no receipt
+is created. After admin approves, it becomes a Purchase Order and the
+receipt appears. An order of 100 cushions (3,000) would have been
+confirmed directly.</p>
+<h3 id="exercise-4---blanket-order-and-call-for-tenders">Exercise 4 -
+Blanket order and call for tenders</h3>
+<ol type="1">
+<li>Purchase &gt; Orders &gt; Purchase Agreements &gt;
+<strong>New</strong>. Agreement Type: Blanket Order. Vendor: Comfy Seats
+Ltd. Line: Seat Cushion, quantity 1,000, unit price 27.00. Click
+<strong>Confirm</strong>.</li>
+<li>Open the Seat Cushion product, Purchase tab: a new vendor line at
+27.00 is there.</li>
+<li>Create a new RFQ to Comfy Seats Ltd for 50 cushions and select the
+agreement in the <strong>Agreement</strong> field.</li>
+<li>Create a vendor "Budget Foam Inc" and a new RFQ for it with 50 Seat
+Cushion at 25.00. Open the <strong>Alternatives</strong> tab, click
+<strong>Create Alternative</strong>, choose Comfy Seats Ltd and keep
+"Copy Products" ticked.</li>
+<li>Click <strong>Compare Product Lines</strong>, then
+<strong>Choose</strong> the cheapest line. Confirm the chosen RFQ.</li>
+</ol>
+<p><strong>Expected result:</strong> the blanket order line price
+(27.00) is used automatically on the RFQ to Comfy Seats, and the
+agreement shows the ordered quantity. In the comparison, both vendors'
+lines are side by side. Confirming one RFQ opens a dialog offering
+<strong>Cancel Alternatives</strong> or <strong>Keep
+Alternatives</strong>.</p>
+<h3
+id="exercise-5---replenishment-mto-and-dropshipping-triggers">Exercise 5
+- Replenishment, MTO and dropshipping triggers</h3>
+<ol type="1">
+<li>On "Steel Frame", tick the <strong>Buy</strong> route (Inventory
+tab) and make sure a vendor is set on the Purchase tab.</li>
+<li>Inventory &gt; Operations &gt; Procurement &gt; Replenishment:
+create a rule for Steel Frame with min 20, max 50. Click
+<strong>Order</strong> on the line.</li>
+<li>Create a product "Desk Lamp" (Goods, can be sold and purchased),
+vendor Comfy Seats Ltd, and tick the <strong>Dropship</strong>
+route.</li>
+<li>In Sales, create a quotation for a customer (for example Azure
+Interior) with 2 Desk Lamps and confirm it.</li>
+</ol>
+<p><strong>Expected result:</strong> step 2 creates an RFQ for 50 Steel
+Frames (on hand is 0, so Odoo orders up to max) with the reordering rule
+as source. Step 4 creates an RFQ to Comfy Seats Ltd whose delivery goes
+to the customer; once confirmed, a dropship transfer is visible in
+Inventory &gt; Operations &gt; Transfers &gt; Dropships.</p>
+<h3 id="exercise-6---purchase-reporting">Exercise 6 - Purchase
+reporting</h3>
+<ol type="1">
+<li>Purchase &gt; Reporting &gt; Purchase. Switch to the pivot
+view.</li>
+<li>Group rows by Vendor and columns by Product. Add the measures "Qty
+Ordered", "Qty Received", "Qty Billed" and "Days to Receive".</li>
+</ol>
+<p><strong>Expected result:</strong> you see, per vendor, what was
+ordered, received and billed, and the average delay. Any gap between Qty
+Received and Qty Billed is a bill to chase or a receipt to check.</p>
+<h2 id="questions-clients-ask">Questions clients ask</h2>
+<p><strong>Is an RFQ a different document from a purchase
+order?</strong> No. It is the same record. "RFQ" is the draft status;
+after <strong>Confirm Order</strong> the same record (same reference,
+for example P00012) becomes a Purchase Order.</p>
+<p><strong>Can we change a PO after confirming it?</strong> Yes, unless
+Lock Confirmed Orders is enabled. Increasing a quantity updates the
+receipt. If orders are locked, a Purchase Administrator must
+<strong>Unlock</strong> first. A PO with a posted bill cannot be
+cancelled until the bill is cancelled.</p>
+<p><strong>Why did Odoo propose the wrong vendor or price?</strong> Odoo
+uses the vendor pricelist lines: their order (priority), minimum
+quantity, validity dates and unit. Check the product's Purchase tab. An
+expired date or a quantity below the minimum makes Odoo fall back to
+another line or to no price at all.</p>
+<p><strong>Can the vendor's invoice be checked against what we
+received?</strong> Yes. With Control Policy "On received quantities", a
+bill created from the PO only proposes received quantities, and the PO
+shows Received and Billed per line. The automated "should be paid"
+status from 3-way matching is Enterprise only.</p>
+<p><strong>Can one bill cover several POs, or one PO have several
+bills?</strong> Both. Select several POs from the same vendor in the
+list and click <strong>Create Bills</strong>, or add PO lines to a draft
+bill with the <strong>Auto-Complete</strong> field. Partial deliveries
+naturally lead to several bills per PO.</p>
+<p><strong>Do I have to create every PO by hand?</strong> No. Reordering
+rules, the MTO route, manufacturing needs (with
+<code>purchase_mrp</code>), dropshipping and subcontracted services
+(with <code>sale_purchase</code>) all create RFQs automatically. Buyers
+then review and confirm them. If an RFQ for that vendor is still in
+draft, Odoo adds the new need to it instead of creating another one.</p>
+<p><strong>Can we have different approval levels per
+department?</strong> Not in standard Community: one threshold per
+company, one approver group. More complex rules need customization.</p>
+<h2 id="common-mistakes">Common mistakes</h2>
+<table>
+<thead>
+<tr>
+<th>Mistake</th>
+<th>Consequence</th>
+<th>Avoid it by</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Setting stocked components to Control Policy "On ordered
+quantities"</td>
+<td>Bills for goods that never arrived get paid.</td>
+<td>Use "On received quantities" for goods. Keep "ordered" for services
+and prepayments.</td>
+</tr>
+<tr>
+<td>No vendor on a product that has the Buy route</td>
+<td>Replenishment cannot create an RFQ and raises an exception in the
+replenishment report.</td>
+<td>Always fill the Purchase tab vendor line when you tick Buy.</td>
+</tr>
+<tr>
+<td>Forgetting the lead time (or leaving 1 day)</td>
+<td>Expected dates are wrong, and reordering triggers too late, so you
+run out of stock.</td>
+<td>Ask the client for real vendor lead times and enter them on each
+vendor line.</td>
+</tr>
+<tr>
+<td>Testing double validation as admin</td>
+<td>The order confirms directly because managers skip approval, so you
+conclude "approval does not work".</td>
+<td>Test with a user who only has the Purchase "User" right.</td>
+</tr>
+<tr>
+<td>Using a purchase template when the client meant a blanket order</td>
+<td>No vendor price lines are created, so negotiated prices are not
+applied.</td>
+<td>Blanket order = agreed prices with one vendor over a period.
+Template = a reusable list of products and quantities.</td>
+</tr>
+<tr>
+<td>Creating the vendor bill from scratch instead of from the PO</td>
+<td>No link between bill and PO: Billed quantities stay at 0 and the PO
+stays "Waiting Bills" forever.</td>
+<td>Create bills from the PO list (<strong>Create Bills</strong>), the
+<strong>Upload Bill</strong> button, or the bill's
+<strong>Auto-Complete</strong> field.</td>
+</tr>
+<tr>
+<td>Leaving many alternative RFQs open</td>
+<td>Duplicate orders sent, confusing reports.</td>
+<td>When confirming the winner, choose <strong>Cancel
+Alternatives</strong>.</td>
+</tr>
+</tbody>
+</table>
+<h2 id="self-check">Self-check</h2>
+<ol type="1">
+<li>What is the technical difference between an RFQ and a PO in
+Odoo?</li>
+</ol>
+<details><summary>Answer</summary>
+None in terms of model: both are `purchase.order`. Only the `state` differs: `draft`/`sent` for an RFQ, `purchase` for a confirmed purchase order.
+</details>
+
+<ol start="2" type="1">
+<li>A buyer with the Purchase "User" right confirms a 4,000 order, with
+the approval minimum set at 5,000. What happens? And for 7,000?</li>
+</ol>
+<details><summary>Answer</summary>
+4,000: the order is confirmed directly (below the threshold). 7,000: it goes to "To Approve" and a Purchase Administrator must click Approve Order. The comparison uses the total including taxes.
+</details>
+
+<ol start="3" type="1">
+<li>Which three fields of a vendor pricelist line most influence the
+RFQ, and how?</li>
+</ol>
+<details><summary>Answer</summary>
+Price (`price`) gives the unit price; Quantity (`min_qty`) says from which quantity that price applies; Lead Time (`delay`) sets the expected arrival date. Validity dates and priority also matter.
+</details>
+
+<ol start="4" type="1">
+<li>600 wheels ordered, 400 received, Control Policy "On received
+quantities". How many does a bill created from the PO propose?</li>
+</ol>
+<details><summary>Answer</summary>
+400. The quantity to bill is received minus already billed. With "On ordered quantities" it would be 600.
+</details>
+
+<ol start="5" type="1">
+<li>What does confirming a blanket order do that a purchase template
+does not?</li>
+</ol>
+<details><summary>Answer</summary>
+It creates vendor pricelist lines (`product.supplierinfo`) with the agreed prices, so new POs to that vendor use them automatically. It also tracks ordered quantities against the agreement. A template only pre-fills products and quantities on new RFQs.
+</details>
+
+<ol start="6" type="1">
+<li>Name three things that can create an RFQ automatically and the
+module each needs.</li>
+</ol>
+<details><summary>Answer</summary>
+Reordering rules or MTO with the Buy route (`purchase_stock`), a manufacturing order's component needs (`purchase_mrp`), a sales order for a dropshipped product (`stock_dropshipping`), a sold service set to "Subcontracting RFQ" (`sale_purchase`).
+</details>
+
+<ol start="7" type="1">
+<li>Is 3-way matching available in Community?</li>
+</ol>
+<details><summary>Answer</summary>
+The automated option (`module_account_3way_match`) is Enterprise only. In Community you get the building blocks: Control Policy on received quantities, Received/Billed quantities on PO lines, Billing Status and the Bill Matching smart button.
+</details>
+
+<ol start="8" type="1">
+<li>In a dropship flow, where do the goods go and which documents
+exist?</li>
+</ol>
+<details><summary>Answer</summary>
+From the vendor straight to the customer, never into Maple's warehouse. There is a sales order, a purchase order to the vendor and one dropship transfer (vendor to customer), plus the customer invoice and vendor bill.
+</details>
+
+<h2 id="further-practice">Further practice</h2>
+<ul>
+<li>Redo Exercise 2 with partial receipts and two bills, and watch the
+PO Billing Status go from "Waiting Bills" to "Fully Billed".</li>
+<li>Install <code>purchase_mrp</code> (<code>-i purchase_mrp</code>),
+create a bill of materials for Ergo Chair using Steel Frame, set Steel
+Frame to Buy, and confirm a manufacturing order without stock: follow
+the links between the MO and the generated RFQ.</li>
+<li>Set up the Assembly service with <strong>Create on Order</strong> =
+"Subcontracting RFQ" and a freelancer vendor, sell 3 hours, and find the
+RFQ created.</li>
+<li>Open a vendor's form and look at the purchase statistics and receipt
+reminder options. With Inventory installed, check the vendor's On-Time
+Delivery Rate after a late receipt.</li>
+<li>Read the Purchase section of the official documentation: <a
+href="https://www.odoo.com/documentation/master/applications.html">https://www.odoo.com/documentation/master/applications.html</a>,
+and follow the Purchase courses on Odoo eLearning: <a
+href="https://www.odoo.com/slides">https://www.odoo.com/slides</a></li>
+<li>Continue with <a href="04-inventory.html">04 - Inventory</a>, where
+receipts, routes and reordering rules are covered in detail.</li>
+</ul>
+</body>
+</html>
